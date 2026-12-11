@@ -1,6 +1,6 @@
 /**
- * Recreates Reference A's dual-line staggered character-swap hover link animation
- * while preserving clean screen-reader semantics via aria-label / sr-only text.
+ * Recreates Reference A's 3D vertical staggered character-swap hover link animation
+ * while preserving clean screen-reader semantics via aria-label.
  */
 export default function HoverCharLink({
   as: Component = 'button',

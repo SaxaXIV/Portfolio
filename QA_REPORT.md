@@ -10,7 +10,10 @@
 
 | Metric / Audit | Verified Result |
 | :--- | :--- |
-| **Lighthouse CLI (Final Redesigned Build)** | **Performance `99`** (`FCP: 1.5 s`, `LCP: 1.5 s`, `TBT: 50 ms`, `CLS: 0`), **Accessibility `100`**, **Best Practices `100`**, **SEO `100`** |
+| **Lighthouse CLI (Final Post-Edit Build)** | **Performance `93`** (`FCP: 2.2 s`, `LCP: 2.2 s`, `TBT: 140 ms`, `CLS: 0`), **Accessibility `98`**, **Best Practices `100`**, **SEO `100`** |
+| **Opening Preloader & Click Transitions** | `#030303` dark preloader wordmark clip-path reveal + bottom progress bar + curtain wipe on fresh load; `TransitionContext` + `TransitionOverlay` radial ink click pulse + directional wipe transitions between sections & dossiers |
+| **Pinned Horizontal Services Scroll** | 4-panel horizontal ScrollTrigger track (`lg+`) with live `theme-2` (Design `#efeeeb / #2b5164`) -> `theme-3` (Engineering & QA `#f2ebde / #90211d`) transitions, rotating pixel-asterisk bridge box, & compact `2×4` mobile grid |
+| **Strict Unlock-Gated Archive (`#more-experiences`)** | Absent from DOM at `00 / 14` & `01 / 14`; mounts strictly below `#collection` and above `<footer>` at `14 / 14` with all 9 exact entries, directional wipe highlight, & eager `3:2` floating preview; removed immediately upon Reset |
 | **Recruiter 30-Second Access** | Immediate navigation & hero action buttons to Featured Projects (`#projects`), BiteBalance (`bitebalancever17.netlify.app`), Techedify QA Internship, ATS Résumé (`public/resume.pdf` — `70,634` bytes), and Contact without completing the collectible card game |
 | **Outside Slide-to-Rip Collectible Packs** | Starts cleanly at `00 / 14` (`saxa_xiv_collection_v2`); outer dark-and-gold tear strip (`SLIDE TO RIP →`) unlocks on drag without duplicate counting, persists in `localStorage`, and unlocks **THE GOLDEN XIV** (`SAXA-XIV-Golden-Card.png`, `1,578,483` bytes) at `14 / 14` |
 | **Scroll-Driven Theme Architecture** | Verified dynamic `<html data-theme>` transitions (`theme-1` Swiss Paper -> `theme-2` Warm Stone & Slate-Teal -> `theme-3` Warm Cream & Deep Crimson -> `theme-collection` Museum Stone) + Lenis + GSAP ScrollTrigger |
@@ -36,7 +39,7 @@
 | **QA-11** | Negative `localStorage` Edge Cases | Unavailable storage, throwing getters/setters, malformed JSON, & duplicate/invalid IDs fail safely | `readPersistedCollection` sanitized `[999, -1, 'abc', 1.5, 2, 2, 14]` to `[2, 14]` & handled `null`, throwing storage, and `'{bad-json'` safely | **PASS** (Node unit check) | `ALL_STORAGE_EDGE_CASES_PASSED` (`src/utils/collectionStorage.js`) |
 | **QA-12** | Responsive Verification across 8 Viewports | Zero clipping, zero nav overlap, zero horizontal overflow across desktop/tablet/mobile | All 8 viewports passed (`scrollWidth <= innerWidth`) after fixing `768×1024` header & `375`–`430px` mobile nav clipping and vertical tag wrapping | **PASS** (Fixed & Re-verified) | `final-hero-mobile.png`, `final-collection-mobile.png` |
 | **QA-13** | Reduced Motion & Keyboard Focus | Visible focus rings on `Tab`, `Escape` closing, `prefers-reduced-motion` safety | Keyboard focus & `Escape` verified in Chromium; `@media (prefers-reduced-motion: reduce)` & `useReducedMotion` guard animations & Lenis (`emulateMedia` not exposed in sandbox browser) | **PARTIAL** | `src/styles/index.css`, `src/hooks/useReducedMotion.js` |
-| **QA-14** | Lighthouse Final Audit (`http://localhost:4173`) | Scores >= 90 across Performance, Accessibility, Best Practices, SEO | **Performance: 99, Accessibility: 100, Best Practices: 100, SEO: 100** | **PASS** | Headless Chrome Lighthouse CLI |
+| **QA-14** | Lighthouse Final Audit (`http://localhost:4173`) | Scores >= 90 across Performance, Accessibility, Best Practices, SEO | **Performance: 93, Accessibility: 98, Best Practices: 100, SEO: 100** | **PASS** | Headless Chrome Lighthouse CLI (`CLS: 0`, `TBT: 140 ms`) |
 
 ---
 

@@ -104,41 +104,41 @@ export default function EditorialFooter() {
               {PROFILE.contact.description}
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => openCard('lets-connect', null, 'expand')}
-                className="inline-flex items-center gap-1.5 border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2.5 font-serif text-lg italic text-[var(--bg-page)] transition hover:opacity-85"
-              >
-                <ArrowUpRight className="h-4 w-4" />
-                <span>Contact me</span>
-              </button>
+            <button
+              type="button"
+              onClick={() => openCard('lets-connect', null, 'expand')}
+              className="group inline-flex items-center gap-2 rounded-[4px] bg-[var(--ink-primary)] px-5 py-2.5 font-serif text-lg italic text-[var(--bg-page)] transition hover:opacity-85"
+            >
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span>Contact me</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => openCard('the-credentials', null, 'expand')}
-                className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-primary)] transition hover:border-[var(--ink-primary)]"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                <span>View Résumé</span>
-              </button>
+            <button
+              type="button"
+              onClick={() => openCard('the-credentials', null, 'expand')}
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-primary)] transition hover:border-[var(--ink-primary)]"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>View Résumé</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                className="inline-flex items-center gap-1.5 border border-[#C99A00] bg-[#F5C400]/15 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#7D5E00] transition hover:bg-[#F5C400] hover:text-[#030303]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>{pdfDone ? 'PDF Downloaded!' : 'Download PDF'}</span>
-              </button>
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C99A00] bg-[#FFFDF5] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#7A5C00] transition hover:bg-[#F5C400] hover:text-[#030303]"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>{pdfDone ? 'PDF Downloaded!' : 'Download PDF'}</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 border border-[var(--border-hairline)] px-3 py-2.5 font-mono text-xs text-[var(--ink-secondary)] transition hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
-              >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#C99A00]" /> : <Copy className="h-3.5 w-3.5" />}
-                <span>{copied ? 'Email Copied!' : PROFILE.contact.email}</span>
-              </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--border-hairline)] px-3 py-2.5 font-mono text-xs text-[var(--ink-secondary)] transition hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
+            >
+              {copied ? <Check className="h-3.5 w-3.5 text-[#C99A00]" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copied ? 'Email Copied!' : PROFILE.contact.email}</span>
+            </button>
             </div>
           </div>
         </div>

@@ -2,15 +2,16 @@ import { useState } from 'react';
 import { Layers, Volume2, VolumeX } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { useCollection } from '../context/CollectionContext';
+import { useTransition } from '../context/TransitionContext';
 import HoverCharLink from './HoverCharLink';
 
 const NAV_ITEMS = [
-  { num: '01.', label: 'Home', target: '#top' },
-  { num: '02.', label: 'Projects', target: '#projects' },
-  { num: '03.', label: 'Collection', target: '#collection', filter: 'All' },
-  { num: '04.', label: 'About', target: '#about' },
-  { num: '05.', label: 'Résumé', target: '#resume' },
-  { num: '06.', label: 'Contact', target: '#contact' },
+  { num: '01.', label: 'Home', target: '#top', transitionLabel: 'SAXA XIV' },
+  { num: '02.', label: 'Projects', target: '#projects', transitionLabel: 'SELECTED WORK' },
+  { num: '03.', label: 'About', target: '#about', transitionLabel: 'ABOUT ME' },
+  { num: '04.', label: 'Collection', target: '#collection', filter: 'All', transitionLabel: 'THE ARCHIVE' },
+  { num: '05.', label: 'Résumé', target: '#resume', cardSlug: 'the-credentials', transitionLabel: 'THE CREDENTIALS' },
+  { num: '06.', label: 'Contact', target: '#contact', transitionLabel: 'LET’S CONNECT' },
 ];
 
 export default function Navbar() {
@@ -22,79 +23,104 @@ export default function Navbar() {
     toggleSound,
     setIsDrawerOpen,
     setActiveFilter,
+    openCard,
     closeDetail,
   } = useCollection();
 
+  const { triggerTransition } = useTransition();
   const [activeNav, setActiveNav] = useState('Home');
 
-  const handleNavClick = (item) => {
+  const handleNavClick = (item, e) => {
     setActiveNav(item.label);
-    closeDetail();
-    if (item.filter) {
-      setActiveFilter(item.filter);
-    }
-    const el = document.querySelector(item.target);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    triggerTransition({
+      label: item.transitionLabel,
+      clickEvent: e,
+      onMidpoint: () => {
+        if (item.cardSlug) {
+          openCard(item.cardSlug, null, 'expand', { collectOnOpen: false });
+          return;
+        }
+        closeDetail();
+        if (item.filter) {
+          setActiveFilter(item.filter);
+        }
+        const el = document.querySelector(item.target);
+        if (el) {
+          el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+      },
+    });
   };
-
-  const progressPct = Math.round((collectedCount / totalCount) * 100);
 
   return (
     <>
-      {/* Desktop Header inspired by Reference A (fixed clean editorial bar) */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-page)]/95 backdrop-blur-md transition-colors duration-500">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-10">
-          {/* Brand */}
-          <button
-            type="button"
-            onClick={() => handleNavClick(NAV_ITEMS[0])}
-            className="flex shrink-0 items-center gap-2.5 text-left"
-          >
-            <span className="flex h-8 w-8 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface)] font-mono text-[11px] font-semibold tracking-wider text-[var(--ink-primary)]">
-              XIV
-            </span>
-            <span className="font-serif text-xl tracking-tight text-[var(--ink-primary)]">
-              {PROFILE.brand}
-            </span>
-          </button>
+      {/* Reference A Transparent Floating 3-Track Header on Desktop (lg+), clean frosted bar on Mobile */}
+      <header
+        className="sticky top-0 z-40 w-full backdrop-blur-md transition-colors duration-500 lg:backdrop-blur-none"
+        style={{ backgroundColor: 'color-mix(in srgb, var(--bg-page) 88%, transparent)' }}
+      >
+        <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 lg:h-[92px] lg:grid-cols-[2fr_4.5fr_1.5fr] lg:px-10">
+          {/* Left Track: Brand on mobile, 01. Home on Desktop */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={(e) => handleNavClick(NAV_ITEMS[0], e)}
+              className="flex shrink-0 items-center gap-2 text-left lg:hidden"
+              aria-label="SAXA XIV — Back to top"
+            >
+              <span className="font-serif text-xl italic tracking-tight text-[var(--ink-primary)]">
+                {PROFILE.brand}
+              </span>
+            </button>
 
-          {/* Reference A numbered italic links with dual-line character swap */}
-          <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
-            {NAV_ITEMS.map((item) => (
+            <div className="hidden lg:block">
+              <HoverCharLink
+                type="button"
+                prefix={NAV_ITEMS[0].num}
+                text={NAV_ITEMS[0].label}
+                onClick={(e) => handleNavClick(NAV_ITEMS[0], e)}
+                className={`whitespace-nowrap text-[21px] text-[var(--ink-primary)] transition-opacity ${
+                  activeNav === 'Home' ? 'opacity-100' : 'opacity-65 hover:opacity-100'
+                }`}
+              />
+            </div>
+          </div>
+
+          {/* Center Track: Reference A Numbered Italic Links */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center justify-center gap-6 lg:flex xl:gap-8"
+          >
+            {NAV_ITEMS.slice(1).map((item) => (
               <HoverCharLink
                 key={item.label}
                 type="button"
                 prefix={item.num}
                 text={item.label}
-                onClick={() => handleNavClick(item)}
-                className="whitespace-nowrap text-[17px] text-[var(--ink-primary)]"
+                onClick={(e) => handleNavClick(item, e)}
+                className={`whitespace-nowrap text-[21px] text-[var(--ink-primary)] transition-opacity ${
+                  activeNav === item.label ? 'opacity-100' : 'opacity-65 hover:opacity-100'
+                }`}
               />
             ))}
           </nav>
 
-          {/* Right Controls: Collection Progress + Sound Toggle */}
-          <div className="flex shrink-0 items-center gap-2.5">
+          {/* Right Track: Quiet Collection Counter + Crisp Square Sound Toggle */}
+          <div className="flex shrink-0 items-center justify-end gap-2">
             <button
               type="button"
               onClick={() => setIsDrawerOpen(true)}
               aria-label={`${String(collectedCount).padStart(2, '0')} / ${totalCount} Experiences Collected — Open Drawer`}
-              className={`relative flex items-center gap-2 overflow-hidden whitespace-nowrap border px-3 py-1.5 font-mono text-xs transition ${
+              className={`relative flex items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-[4px] border px-2.5 py-1.5 font-mono text-[11px] tracking-[0.12em] transition ${
                 isGoldenUnlocked
                   ? 'border-[#C99A00] bg-[#F5C400] font-semibold text-[#030303]'
-                  : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[#C99A00]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 text-[var(--ink-primary)] backdrop-blur-sm hover:border-[var(--border-strong)]'
               }`}
             >
-              <Layers className="h-3.5 w-3.5 text-[#C99A00]" />
+              <Layers className="h-3 w-3 text-[#C99A00]" />
               <span>
                 {String(collectedCount).padStart(2, '0')} / {totalCount}
               </span>
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 h-[2px] bg-[#C99A00] transition-all duration-300"
-                style={{ width: `${progressPct}%` }}
-              />
             </button>
 
             <button
@@ -103,22 +129,23 @@ export default function Navbar() {
               aria-pressed={soundEnabled}
               aria-label={soundEnabled ? 'Mute interface sound effects' : 'Enable interface sound effects'}
               title={soundEnabled ? 'Mute sound' : 'Enable sound'}
-              className={`flex h-9 w-9 shrink-0 items-center justify-center border transition ${
+              className={`flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[4px] border transition ${
                 soundEnabled
                   ? 'border-[#C99A00] bg-[#F5C400]/20 text-[var(--ink-primary)]'
-                  : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 text-[var(--ink-secondary)] backdrop-blur-sm hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
               }`}
             >
-              {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile & Tablet Fixed Bottom Frosted Navigation Bar (Reference A signature mobile nav) */}
+      {/* Mobile & Tablet Fixed Bottom Frosted Navigation Bar (Zero-clipping layout) */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-page)]/95 px-2.5 py-2 shadow-lg backdrop-blur-lg lg:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-center rounded-[4px] border border-[var(--border-strong)] px-2.5 py-2 shadow-lg backdrop-blur-lg lg:hidden"
+        style={{ backgroundColor: 'color-mix(in srgb, var(--bg-page) 94%, transparent)' }}
       >
         <div className="flex w-full items-center justify-between gap-1 overflow-x-auto px-1 py-1 no-scrollbar sm:justify-around sm:gap-4">
           {NAV_ITEMS.map((item) => {
@@ -127,7 +154,7 @@ export default function Navbar() {
               <button
                 key={item.label}
                 type="button"
-                onClick={() => handleNavClick(item)}
+                onClick={(e) => handleNavClick(item, e)}
                 className="relative shrink-0 px-0.5 font-serif text-[13.5px] italic text-[var(--ink-primary)] sm:text-base"
               >
                 {item.label}

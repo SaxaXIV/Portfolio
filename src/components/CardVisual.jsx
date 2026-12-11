@@ -181,7 +181,7 @@ function EditorialSvgArtwork({ cardId }) {
   }
 }
 
-export default function CardVisual({ card, className = '' }) {
+export default function CardVisual({ card, className = '', eager = false }) {
   const asset = getMediaAsset(card.mediaKey);
   const imgRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
@@ -199,12 +199,12 @@ export default function CardVisual({ card, className = '' }) {
           ref={imgRef}
           src={asset.src}
           alt={`${card.title} — ${card.category}`}
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
           onLoad={() => setLoaded(true)}
           className={`h-full w-full object-cover ${
             card.mediaPosition || 'object-center'
           } transition-all duration-700 group-hover:scale-[1.04] ${
-            loaded ? 'opacity-100' : 'opacity-0'
+            loaded || eager ? 'opacity-100' : 'opacity-0'
           }`}
         />
       </div>

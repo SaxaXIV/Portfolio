@@ -3,14 +3,18 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Crown, X } from 'lucide-react';
 import { CollectionProvider, useCollection } from './context/CollectionContext';
+import { TransitionProvider } from './context/TransitionContext';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import Preloader from './components/Preloader';
+import TransitionOverlay from './components/TransitionOverlay';
+import FloatingScrollbar from './components/FloatingScrollbar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProjectsShowcase from './components/ProjectsShowcase';
 import EditorialStory from './components/EditorialStory';
 import CardGallery from './components/CardGallery';
+import UnlockedArchiveList from './components/UnlockedArchiveList';
 import EditorialFooter from './components/EditorialFooter';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,6 +30,7 @@ function PortfolioShell() {
     activeCard,
     isDrawerOpen,
     isGoldenOpen,
+    isGoldenUnlocked,
     justUnlockedGolden,
     dismissGoldenBanner,
     openGoldenCard,
@@ -71,7 +76,7 @@ function PortfolioShell() {
       triggers.forEach((t) => t.kill());
       document.documentElement.setAttribute('data-theme', 'theme-1');
     };
-  }, []);
+  }, [isGoldenUnlocked]);
 
   useEffect(() => {
     if (preloaderDone) {
@@ -86,20 +91,23 @@ function PortfolioShell() {
     <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--ink-primary)] transition-colors duration-500">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:bg-[#030303] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:bg-[#030303] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
 
       {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
+      <TransitionOverlay />
+      <FloatingScrollbar />
 
       <Navbar />
 
       <main id="main-content">
-        <Hero />
+        <Hero ready={preloaderDone} />
         <ProjectsShowcase />
         <EditorialStory />
         <CardGallery />
+        <UnlockedArchiveList />
       </main>
 
       <EditorialFooter />
@@ -114,7 +122,7 @@ function PortfolioShell() {
       {justUnlockedGolden && (
         <div
           role="status"
-          className="fixed bottom-20 right-4 z-40 max-w-sm border border-[#C99A00] bg-[#0D0B06] p-4 text-white shadow-2xl md:bottom-6"
+          className="fixed bottom-20 right-4 z-40 max-w-sm rounded-[4px] border border-[#C99A00] bg-[#0D0B06] p-4 text-white shadow-2xl lg:bottom-6"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
@@ -124,6 +132,9 @@ function PortfolioShell() {
                   14 / 14 Complete
                 </p>
                 <p className="font-serif text-lg text-white">THE GOLDEN XIV Unlocked!</p>
+                <p className="mt-0.5 font-mono text-[10px] text-white/65">
+                  Master Archive unlocked below Collection.
+                </p>
                 <button
                   type="button"
                   onClick={openGoldenCard}
@@ -151,7 +162,9 @@ function PortfolioShell() {
 export default function App() {
   return (
     <CollectionProvider>
-      <PortfolioShell />
+      <TransitionProvider>
+        <PortfolioShell />
+      </TransitionProvider>
     </CollectionProvider>
   );
 }
