@@ -1,7 +1,7 @@
 import { Award, GraduationCap, Palette } from 'lucide-react';
 
 export default function ScholarDetail({ card }) {
-  const { primaryEducation, secondaryEducation } = card.detail;
+  const { primaryEducation, highSchool, secondaryEducation } = card.detail;
 
   return (
     <div className="space-y-8">
@@ -49,6 +49,24 @@ export default function ScholarDetail({ card }) {
           ))}
         </ul>
       </div>
+
+      {highSchool && (
+        <div className="border border-black/10 bg-[#FFFFFF] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#595959]">
+                High School // {highSchool.years}
+              </p>
+              <h4 className="mt-0.5 font-serif text-xl text-[#030303]">
+                {highSchool.institution}
+              </h4>
+            </div>
+            <span className="border border-black/15 bg-[#F7F6F2] px-3 py-1 font-mono text-xs text-[#030303]">
+              {highSchool.program}
+            </span>
+          </div>
+        </div>
+      )}
 
       <div className="border border-black/10 bg-[#F7F6F2] p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">

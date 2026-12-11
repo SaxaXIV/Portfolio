@@ -2,12 +2,18 @@ export const PROFILE = {
   brand: 'SAXA XIV',
   portfolioLabel: 'PORTFOLIO / 2026',
   concept: 'The Experience Collection',
+  portfolioUrl: 'https://kyledimayugav2.netlify.app',
+  previousPortfolioUrl: 'https://kyledimayuga.netlify.app',
   owner: {
     firstName: 'Joshua Kyle',
     lastName: 'C. Dimayuga',
     fullName: 'Joshua Kyle C. Dimayuga',
     titleLine: 'Web Developer | UI/UX Designer | QA Tester',
   },
+  primaryHeadline: 'Building Experiences.',
+  secondaryHeadline: 'Through clean code, modern design, and creative problem-solving.',
+  professionalSummary:
+    'Information Systems student with hands-on software quality assurance experience and a foundation in frontend and backend web development, database management, UI/UX design, and animation.',
   headlines: {
     primary: 'Building Experiences.',
     secondary: 'Through clean code, modern design, and creative problem-solving.',
@@ -20,6 +26,14 @@ export const PROFILE = {
     'Creative Professional',
     'Certified Coffee Master',
     'Professional Animator',
+  ],
+  coreStrengths: [
+    'Leadership',
+    'Communication',
+    'Teamwork',
+    'Adaptability',
+    'Flexibility',
+    'Working Under Pressure',
   ],
   stats: [
     { value: '6+ Years', label: 'Working' },

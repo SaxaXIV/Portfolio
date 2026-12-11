@@ -54,6 +54,24 @@ export default function DeveloperDetail({ card }) {
               ))}
             </div>
           </div>
+
+          {detail.coreStrengths?.length > 0 && (
+            <div>
+              <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#717171]">
+                Core Strengths
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {detail.coreStrengths.map((strength) => (
+                  <span
+                    key={strength}
+                    className="border border-black/15 bg-[#F7F6F2] px-3 py-1 font-mono text-xs text-[#030303]"
+                  >
+                    {strength}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

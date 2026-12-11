@@ -3,6 +3,7 @@ import { Briefcase, Clapperboard, Film, Tv } from 'lucide-react';
 export default function AnimatorDetail({ card }) {
   const {
     role,
+    years,
     description,
     attributionNote,
     tvShows,
@@ -26,7 +27,7 @@ export default function AnimatorDetail({ card }) {
             </div>
           </div>
           <span className="border border-white/20 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#F5C400]">
-            International Studio Pipeline
+            {years ? `${years} · ` : ''}International Studio Pipeline
           </span>
         </div>
 

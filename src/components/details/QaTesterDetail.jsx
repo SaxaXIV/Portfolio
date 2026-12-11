@@ -2,8 +2,15 @@ import { useState } from 'react';
 import { ArrowRight, ChevronDown, ShieldCheck, Terminal } from 'lucide-react';
 
 export default function QaTesterDetail({ card }) {
-  const { company, role, applicationUnderTest, confidentialityNote, workflow, testingCategories } =
-    card.detail;
+  const {
+    company,
+    role,
+    years,
+    applicationUnderTest,
+    confidentialityNote,
+    workflow,
+    testingCategories,
+  } = card.detail;
   const [openIds, setOpenIds] = useState(['manual']);
 
   const toggleCategory = (id) => {
@@ -18,7 +25,10 @@ export default function QaTesterDetail({ card }) {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#90211D]/15 pb-3 font-mono text-xs">
           <div className="flex items-center gap-2 text-[#90211D]">
             <Terminal className="h-4 w-4" />
-            <span>QA_INTERNSHIP // {company.toUpperCase()}</span>
+            <span>
+              QA_INTERNSHIP // {company.toUpperCase()}
+              {years ? ` (${years})` : ''}
+            </span>
           </div>
           <span className="border border-[#90211D]/40 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#90211D]">
             AUT: {applicationUnderTest}

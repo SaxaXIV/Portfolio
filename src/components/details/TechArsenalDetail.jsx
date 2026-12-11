@@ -1,7 +1,20 @@
 import { useState } from 'react';
-import { Cloud, Code2, Cpu, Database, Layout, Palette, Rocket, Server } from 'lucide-react';
+import {
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  Layout,
+  Palette,
+  Rocket,
+  Server,
+  ShieldCheck,
+  Wrench,
+} from 'lucide-react';
 
 const CATEGORY_ICONS = {
+  qa: ShieldCheck,
+  'qa-tools': Wrench,
   frontend: Layout,
   backend: Server,
   database: Database,
@@ -23,7 +36,7 @@ export default function TechArsenalDetail({ card }) {
         <p className="max-w-2xl text-sm text-[#4A4A4A]">{intro}</p>
         <div className="inline-flex items-center gap-2 self-start border border-black/15 bg-[#F7F6F2] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#2B5164]">
           <Rocket className="h-3.5 w-3.5" />
-          <span>6 Equipped Slots</span>
+          <span>{categories.length} Equipped Slots</span>
         </div>
       </div>
 

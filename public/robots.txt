@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# After deploying to Netlify or Vercel, replace with your live absolute sitemap URL:
-# Sitemap: https://your-domain.example/sitemap.xml
+Sitemap: https://kyledimayugav2.netlify.app/sitemap.xml

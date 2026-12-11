@@ -47,16 +47,16 @@ export const EXPERIENCE_CARDS = [
     title: 'The Developer',
     serifAccent: 'Identity',
     shortDescription:
-      'Adaptable IT professional uniting clean software engineering, localized UX research, and creative discipline.',
+      'Information Systems student uniting software quality assurance, full-stack web development, UI/UX, and animation.',
     rarity: 'STANDARD',
-    disciplines: ['Web Development', 'Design'],
+    disciplines: ['Web Development', 'Design', 'Quality Assurance'],
     mediaKey: 'profile1.jpg',
     mediaPosition: 'object-top',
     cardAccent: '#D8B45A',
     detail: {
       name: 'Joshua Kyle C. Dimayuga',
       summary:
-        'Adaptable and detail-oriented professional with a strong foundation in Information Technology and a background in creative problem-solving. Proven ability to understand both technical systems and user needs, enabling effective communication across teams and stakeholders. Experienced in fast-paced environments, delivering high-quality outputs with accuracy and consistency.',
+        'Information Systems student with hands-on software quality assurance experience and a foundation in frontend and backend web development, database management, UI/UX design, and animation. Experienced in functional testing, defect reporting, and API response validation. Brings strong communication, adaptability, leadership, and attention to detail from technical and service environments.',
       competencies: [
         {
           title: 'Problem Solving',
@@ -76,6 +76,14 @@ export const EXPERIENCE_CARDS = [
         },
       ],
       personalLabels: ['Coffee Master', "Dean's Lister", 'Musician', 'RPG Gamer'],
+      coreStrengths: [
+        'Leadership',
+        'Communication',
+        'Teamwork',
+        'Adaptability',
+        'Flexibility',
+        'Working Under Pressure',
+      ],
     },
   },
   {
@@ -87,15 +95,15 @@ export const EXPERIENCE_CARDS = [
     title: 'The Scholar',
     serifAccent: 'Honors',
     shortDescription:
-      'BS Information Technology at De La Salle-College of Saint Benilde with consecutive Dean’s List distinction.',
+      'BS Information Systems at De La Salle-College of Saint Benilde with consecutive Dean’s List distinction.',
     rarity: 'EPIC',
     disciplines: ['Web Development', 'Animation'],
     mediaKey: null,
     detail: {
       primaryEducation: {
         institution: 'De La Salle-College of Saint Benilde',
-        degree: 'Bachelor of Science in Information Technology',
-        years: '2018–2026',
+        degree: 'Bachelor of Science in Information Systems',
+        years: '2018–Present | Expected Graduation: February 2027',
         achievements: [
           "Consistent Dean's Lister for three consecutive semesters",
           'GPA 3.700 — 1st Semester, 2024–2025',
@@ -107,6 +115,11 @@ export const EXPERIENCE_CARDS = [
           { term: '2nd Semester, 2024–2025', gpa: '3.416', status: "Dean's List" },
           { term: '3rd Semester, 2023–2024', gpa: '3.470', status: "Dean's List" },
         ],
+      },
+      highSchool: {
+        institution: 'Tabernacle of Faith Christian Academy',
+        program: 'Secondary Education',
+        years: '2009–2013',
       },
       secondaryEducation: {
         institution: 'Toon City Academy',
@@ -125,48 +138,74 @@ export const EXPERIENCE_CARDS = [
     title: 'The Tech Arsenal',
     serifAccent: 'Loadout',
     shortDescription:
-      'An organized technical inventory spanning modern frontend frameworks, backend APIs, cloud databases, and animation craft.',
+      'An organized technical inventory spanning software QA, frontend frameworks, backend APIs, cloud databases, and animation craft.',
     rarity: 'RARE',
-    disciplines: ['Web Development', 'Design', 'Animation'],
+    disciplines: ['Web Development', 'Design', 'Animation', 'Quality Assurance'],
     mediaKey: null,
     detail: {
       intro:
-        'A structured inventory of technologies and creative disciplines applied across academic builds, internships, and production environments.',
+        'A structured inventory of technologies, QA practices, and creative disciplines applied across academic builds, internships, and production environments.',
       categories: [
+        {
+          id: 'qa',
+          name: 'Quality Assurance',
+          slot: 'SLOT 01 // TESTING',
+          items: [
+            'Manual Testing',
+            'Functional Testing',
+            'Regression Testing',
+            'Smoke & Sanity Testing',
+            'Exploratory Testing',
+            'Defect Reporting',
+          ],
+        },
+        {
+          id: 'qa-tools',
+          name: 'QA Tools',
+          slot: 'SLOT 02 // DIAGNOSTICS',
+          items: [
+            'TestRail',
+            'Jira',
+            'Google Chrome',
+            'Chrome DevTools',
+            'Network Inspection',
+            'JSON Validation',
+          ],
+        },
         {
           id: 'frontend',
           name: 'Frontend',
-          slot: 'SLOT 01 // INTERFACE',
-          items: ['HTML5', 'CSS3', 'JavaScript ES6+', 'React.js', 'Tailwind CSS', 'Bootstrap'],
+          slot: 'SLOT 03 // INTERFACE',
+          items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React.js', 'Tailwind CSS', 'Bootstrap'],
         },
         {
           id: 'backend',
           name: 'Backend',
-          slot: 'SLOT 02 // SERVICES',
+          slot: 'SLOT 04 // SERVICES',
           items: ['Node.js', 'Express.js', 'Django', 'REST APIs'],
         },
         {
           id: 'database',
-          name: 'Database and Cloud',
-          slot: 'SLOT 03 // DATA LAYER',
-          items: ['Supabase', 'Firebase', 'SQL Management'],
+          name: 'Database & Cloud',
+          slot: 'SLOT 05 // DATA LAYER',
+          items: ['SQL', 'Supabase', 'Firebase'],
         },
         {
           id: 'deployment',
           name: 'Deployment',
-          slot: 'SLOT 04 // DELIVERY',
+          slot: 'SLOT 06 // DELIVERY',
           items: ['Netlify', 'Vercel'],
         },
         {
           id: 'design',
-          name: 'Design and Creative',
-          slot: 'SLOT 05 // CRAFT',
-          items: ['UI/UX Design', 'Digital Animation', 'Traditional Animation'],
+          name: 'Design & Creative',
+          slot: 'SLOT 07 // CRAFT',
+          items: ['UI/UX Design', 'Traditional Animation', 'Digital Animation'],
         },
         {
           id: 'programming',
           name: 'Programming',
-          slot: 'SLOT 06 // LANGUAGE',
+          slot: 'SLOT 08 // LANGUAGE',
           items: ['C#'],
         },
       ],
@@ -181,20 +220,20 @@ export const EXPERIENCE_CARDS = [
     title: 'Coffee Master',
     serifAccent: 'Leadership',
     shortDescription:
-      'Six years at Starbucks Coffee Company delivering precision operations, conflict resolution, and certified product leadership.',
+      'Six years at Rustan Coffee Corporation (Starbucks Coffee Philippines) delivering quality standards, operations, and barista training.',
     rarity: 'RARE',
     disciplines: ['Design'],
     mediaKey: 'starbucks.jpg',
     mediaPosition: 'object-top',
     cardAccent: '#C89B54',
     detail: {
-      company: 'Starbucks Coffee Company',
-      role: 'Coffee Master / Barista',
+      company: 'Rustan Coffee Corporation (Starbucks Coffee Philippines)',
+      role: 'Coffee Master / Barista Trainer',
       years: '2020–2026',
       achievements: [
         'Earned Coffee Master certification, demonstrating advanced product knowledge and leadership.',
         'Managed high-volume transactions and inventory while maintaining strict quality standards.',
-        'Consistently resolved customer conflict and optimized workflow efficiency during peak hours.',
+        'Resolved customer concerns, supported workflow efficiency, and trained team members in service standards.',
       ],
       transferableSkills: [
         'Customer Experience',
@@ -238,8 +277,9 @@ export const EXPERIENCE_CARDS = [
     mediaKey: null,
     detail: {
       role: 'Animator / Technical Artist',
+      years: '2014–2016',
       description:
-        'Applied rigorous attention to detail and met tight production deadlines for international studios.',
+        'Contributed animation craft and commercial production assets while meeting demanding international studio deadlines.',
       attributionNote:
         'Contributed as an Animator / Technical Artist within larger studio production pipelines; full series and commercial productions belong to their respective studios and rights holders.',
       tvShows: [
@@ -311,6 +351,7 @@ export const EXPERIENCE_CARDS = [
     detail: {
       company: 'Techedify',
       role: 'Quality Assurance Intern',
+      years: '2026',
       applicationUnderTest: 'SparkEd',
       confidentialityNote:
         'Public portfolio summary only — confidential company documentation, internal credentials, student records, private environments, and proprietary screenshots are excluded.',
@@ -515,8 +556,10 @@ export const EXPERIENCE_CARDS = [
     mediaKey: null,
     detail: {
       project: 'SAXA XIV — The Experience Collection',
+      liveUrl: 'https://kyledimayugav2.netlify.app',
+      ojtUrl: 'https://kyledimayuga.netlify.app',
       summary:
-        'A personal portfolio pairing Swiss editorial typography, scroll-triggered theme transitions, and smooth Lenis motion with an interactive 14-card collectible trading-card archive and unlockable Golden XIV reward.',
+        'Personal portfolio pairing Swiss editorial typography, scroll-triggered theme transitions, and Lenis motion with an interactive 14-card collectible archive — evolving from the earlier OJT Web Design Project (responsive website with animations and SEO optimization using HTML5, CSS3, JavaScript, and UI/UX design).',
       technologies: [
         'React',
         'Vite',
@@ -693,12 +736,12 @@ export const EXPERIENCE_CARDS = [
       name: 'Joshua Kyle C. Dimayuga',
       professionalTitle: 'Web Developer | UI/UX Designer | QA Tester',
       highlights: [
-        'BS Information Technology — De La Salle-College of Saint Benilde',
-        "Three consecutive Dean's List semesters",
-        'GPA range: 3.416–3.700',
-        'Certified Coffee Master — Starbucks Coffee Company',
-        'Professional Animation Credits',
-        'Quality Assurance Internship — Techedify',
+        'BS Information Systems — De La Salle-College of Saint Benilde (2018–Present · Expected Feb 2027)',
+        "Dean's Lister — 3 consecutive semesters (GPA 3.416–3.700)",
+        'Quality Assurance Intern — Techedify (2026 · SparkEd)',
+        'Coffee Master / Barista Trainer — Rustan Coffee Corporation (Starbucks Coffee Philippines, 2020–2026)',
+        'Animator / Technical Artist — Professional Animation & Media (2014–2016)',
+        'Secondary Education — Tabernacle of Faith Christian Academy (2009–2013)',
       ],
     },
   },
