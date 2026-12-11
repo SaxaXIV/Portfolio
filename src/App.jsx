@@ -5,6 +5,7 @@ import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import RecruiterBrief from './components/RecruiterBrief';
 import CardGallery from './components/CardGallery';
 import QuickSections from './components/QuickSections';
 import FloatingDock from './components/FloatingDock';
@@ -12,6 +13,7 @@ import FloatingDock from './components/FloatingDock';
 const CardDetailModal = lazy(() => import('./components/CardDetailModal'));
 const CollectionDrawer = lazy(() => import('./components/CollectionDrawer'));
 const GoldenCardModal = lazy(() => import('./components/GoldenCardModal'));
+const PackRipModal = lazy(() => import('./components/PackRipModal'));
 
 function PortfolioShell() {
   const [preloaderDone, setPreloaderDone] = useState(false);
@@ -33,6 +35,7 @@ function PortfolioShell() {
 
       <main id="main-content">
         <Hero />
+        <RecruiterBrief />
         <CardGallery />
         <QuickSections />
       </main>
@@ -40,6 +43,7 @@ function PortfolioShell() {
       <FloatingDock />
 
       <Suspense fallback={null}>
+        <PackRipModal />
         <CardDetailModal />
         <CollectionDrawer />
         <GoldenCardModal />

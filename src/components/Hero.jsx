@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ArrowDownRight, Download, FileText } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { getMediaAsset, RESUME_DOWNLOAD_FILENAME, RESUME_PDF_PATH } from '../data/assets';
+import { getMediaAsset } from '../data/assets';
 import { useCollection } from '../context/CollectionContext';
 import { useFinePointer, useReducedMotion } from '../hooks/useReducedMotion';
+import { downloadResumePdf } from '../utils/downloadResume';
 import MagneticButton from './MagneticButton';
 
 const HERO_FAN_CARDS = [
@@ -213,7 +214,7 @@ export default function Hero() {
 
               <MagneticButton
                 type="button"
-                onClick={() => openCard('the-credentials')}
+                onClick={() => openCard('the-credentials', null, 'expand', { bypassPack: true })}
                 className="inline-flex items-center gap-2 rounded border border-[#303030] bg-[#111111] px-5 py-3 font-display text-sm font-medium text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
               >
                 <FileText className="h-4 w-4 text-[#F5C400]" />
@@ -221,9 +222,8 @@ export default function Hero() {
               </MagneticButton>
 
               <MagneticButton
-                as="a"
-                href={RESUME_PDF_PATH}
-                download={RESUME_DOWNLOAD_FILENAME}
+                type="button"
+                onClick={downloadResumePdf}
                 className="inline-flex items-center gap-2 rounded border border-[#303030] bg-transparent px-4 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#B89A55] transition hover:border-[#B89A55] hover:text-[#FFE082]"
               >
                 <Download className="h-4 w-4" />

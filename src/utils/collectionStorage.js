@@ -1,10 +1,15 @@
-export const COLLECTION_STORAGE_KEY = 'saxa_xiv_collection_v1';
+export const COLLECTION_STORAGE_KEY = 'saxa_xiv_collection_v2';
+const LEGACY_STORAGE_KEY = 'saxa_xiv_collection_v1';
 
 export function readPersistedCollection(storage, validIds, totalCards) {
   const fallback = { collectedIds: [], completedAt: null, storageHealthy: true };
   if (!storage) return { ...fallback, storageHealthy: false };
 
   try {
+    // Clean up legacy v1 key so fresh collector packs start uncollected unless earned under v2
+    if (typeof storage.removeItem === 'function') {
+      storage.removeItem(LEGACY_STORAGE_KEY);
+    }
     const raw = storage.getItem(COLLECTION_STORAGE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw);

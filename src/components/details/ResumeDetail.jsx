@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Download, Eye, Maximize2, X } from 'lucide-react';
+import { Check, CheckCircle2, Download, Eye, Loader2, Maximize2, X } from 'lucide-react';
 import { getMediaAsset, RESUME_DOWNLOAD_FILENAME, RESUME_PDF_PATH } from '../../data/assets';
+import { downloadResumePdf } from '../../utils/downloadResume';
 
 export default function ResumeDetail({ card }) {
   const { name, professionalTitle, highlights } = card.detail;
   const previewAsset = getMediaAsset('resume-preview.png');
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
+  const [downloadState, setDownloadState] = useState('idle'); // idle | downloading | done
   const sheetRef = useRef(null);
 
   useEffect(() => {
@@ -23,6 +25,13 @@ export default function ResumeDetail({ card }) {
 
   const scrollToSheet = () => {
     sheetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleDownloadPdf = async () => {
+    setDownloadState('downloading');
+    await downloadResumePdf();
+    setDownloadState('done');
+    setTimeout(() => setDownloadState('idle'), 2600);
   };
 
   return (
@@ -56,14 +65,27 @@ export default function ResumeDetail({ card }) {
             Fullscreen Preview
           </button>
 
-          <a
-            href={RESUME_PDF_PATH}
-            download={RESUME_DOWNLOAD_FILENAME}
-            className="inline-flex items-center gap-2 rounded border border-[#F5C400] bg-[#F5C400] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#080808] transition hover:bg-[#FFE082]"
+          <button
+            type="button"
+            onClick={handleDownloadPdf}
+            disabled={downloadState === 'downloading'}
+            className="inline-flex items-center gap-2 rounded border border-[#F5C400] bg-[#F5C400] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#080808] transition hover:bg-[#FFE082] disabled:opacity-70"
           >
-            <Download className="h-4 w-4" />
-            Download PDF
-          </a>
+            {downloadState === 'downloading' ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : downloadState === 'done' ? (
+              <Check className="h-4 w-4" />
+            ) : (
+              <Download className="h-4 w-4" />
+            )}
+            <span>
+              {downloadState === 'downloading'
+                ? 'Downloading...'
+                : downloadState === 'done'
+                ? 'PDF Downloaded!'
+                : 'Download PDF'}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -84,7 +106,7 @@ export default function ResumeDetail({ card }) {
       <div ref={sheetRef} className="overflow-hidden rounded-xl border border-[#303030] bg-[#111111]">
         <div className="flex items-center justify-between border-b border-[#303030] bg-[#161616] px-5 py-3 font-mono text-xs">
           <span className="uppercase tracking-[0.16em] text-[#B89A55]">
-            {previewAsset.isReal ? 'resume-preview.png' : 'Résumé Document Preview'}
+            {previewAsset.isReal ? 'Résumé Page Preview' : 'Résumé Document Preview'}
           </span>
           <a
             href={RESUME_PDF_PATH}
@@ -97,45 +119,29 @@ export default function ResumeDetail({ card }) {
         </div>
 
         {previewAsset.isReal && previewAsset.src ? (
-          <div className="p-4">
-            <img
-              src={previewAsset.src}
-              alt="Résumé preview of Joshua Kyle C. Dimayuga"
-              className="mx-auto h-auto max-w-full rounded border border-[#303030]"
-            />
+          <div className="bg-[#0B0B0B] p-4 sm:p-6">
+            <button
+              type="button"
+              onClick={() => setFullscreenOpen(true)}
+              aria-label="Open fullscreen résumé PDF preview"
+              className="group relative mx-auto block max-w-2xl overflow-hidden rounded-lg border border-[#303030] shadow-2xl"
+            >
+              <img
+                src={previewAsset.src}
+                alt="Résumé preview of Joshua Kyle C. Dimayuga"
+                className="h-auto w-full object-contain transition duration-300 group-hover:scale-[1.01]"
+              />
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded border border-[#F5C400] bg-[#080808]/90 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#F5C400]">
+                <Maximize2 className="h-3.5 w-3.5" />
+                Click for PDF Viewer
+              </span>
+            </button>
           </div>
         ) : (
           <div className="p-5 sm:p-6">
             <div className="rounded-lg border border-[#303030] bg-[#0B0B0B] p-6">
-              <div className="border-b border-[#303030] pb-4">
-                <h4 className="font-display text-xl font-bold text-[#F5F5F5]">{name}</h4>
-                <p className="text-sm text-[#F5C400]">{professionalTitle}</p>
-                <p className="mt-1 font-mono text-xs text-[#A0A0A0]">
-                  Mandaluyong City, Philippines · kyle.dimayuga18@gmail.com · +63 977 019 1183
-                </p>
-              </div>
-              <div className="mt-4 grid gap-4 text-xs text-[#D4D4D4] sm:grid-cols-2">
-                <div>
-                  <p className="mb-1.5 font-mono uppercase tracking-wider text-[#B89A55]">
-                    Education
-                  </p>
-                  <p className="font-semibold text-[#F5F5F5]">
-                    De La Salle-College of Saint Benilde
-                  </p>
-                  <p>BS Information Technology (2018–2026)</p>
-                  <p>Dean&apos;s Lister × 3 Consecutive Semesters (GPA 3.416–3.700)</p>
-                </div>
-                <div>
-                  <p className="mb-1.5 font-mono uppercase tracking-wider text-[#B89A55]">
-                    Recent Experience
-                  </p>
-                  <p className="font-semibold text-[#F5F5F5]">
-                    Techedify — Quality Assurance Intern (SparkEd)
-                  </p>
-                  <p>Starbucks Coffee Company — Coffee Master (2020–2026)</p>
-                  <p>Animation Credits — TV Series &amp; Commercials</p>
-                </div>
-              </div>
+              <h4 className="font-display text-xl font-bold text-[#F5F5F5]">{name}</h4>
+              <p className="text-sm text-[#F5C400]">{professionalTitle}</p>
             </div>
           </div>
         )}
@@ -154,14 +160,14 @@ export default function ResumeDetail({ card }) {
               Fullscreen Résumé Preview · {RESUME_DOWNLOAD_FILENAME}
             </span>
             <div className="flex items-center gap-2">
-              <a
-                href={RESUME_PDF_PATH}
-                download={RESUME_DOWNLOAD_FILENAME}
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
                 className="inline-flex items-center gap-1.5 rounded border border-[#F5C400] bg-[#F5C400] px-3 py-1.5 font-mono text-xs font-semibold text-[#080808]"
               >
                 <Download className="h-3.5 w-3.5" />
-                Download PDF
-              </a>
+                <span>{downloadState === 'done' ? 'PDF Downloaded!' : 'Download PDF'}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setFullscreenOpen(false)}

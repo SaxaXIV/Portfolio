@@ -6,17 +6,17 @@
 
 ---
 
-## Summary of Results (Motion-Upgraded Final Build)
+## Summary of Results (Recruiter & Pack-Rip Final Build)
 
 | Metric / Audit | Verified Result |
 | :--- | :--- |
-| **Lighthouse Performance** | **87** (`LCP: 1.6 s`, `FCP: 1.6 s`, `CLS: 0`, `TBT: 470 ms`) |
-| **Lighthouse Accessibility** | **100** |
-| **Lighthouse Best Practices** | **100** |
-| **Lighthouse SEO** | **100** |
-| **Motion & 3D Tilt QA** | Inertial rAF tilt (`--rx`, `--ry`, `--foil-angle`, `--foil-opacity`), FLIP expansion, directional Next/Prev slide, `ScrollTrigger.batch` (14/14 visible), and graceful exits verified with **0** console/network errors |
-| **Real Personal Assets & PDF** | All **7** personal images (`profile1.jpg`, `starbucks.jpg`, `architecture1.jpg`, `guitar.jpg`, `gaming.jpg`, `sports.jpg`, `anime-marvel.jpg`) & real `resume.pdf` (156 KB) verified HTTP `200` with **0** broken images |
-| **Responsive Horizontal Overflow** | **0 px** overflow across all 8 target viewports (`1920×1080` down to `375×667`) |
+| **30-Second Recruiter Access** | Immediate access to Tech Stack, BiteBalance (`bitebalancever17.netlify.app`), Techedify QA Internship, Résumé (`Download PDF` = 156,110 bytes), and Contact without collection gating |
+| **BiteBalance Placeholders** | **0** placeholders (`placeholderCount === 0`); live desktop & 3-step onboarding screenshots rendered HTTP `200` |
+| **Credentials Card & PDF Download** | `resume-preview.png` rendered on Card 12 front & dossier; Blob PDF download verified (`156,110` bytes, `application/pdf`) |
+| **Pokémon Slide-to-Rip Mechanic** | Starts fresh at `00 / 14` (`saxa_xiv_collection_v2`); hover leaves `00 / 14`; drag-to-rip opens pack & increments to `01 / 14`; subsequent clicks open directly |
+| **Lighthouse (Motion Build Baseline)** | **Performance `87`** (`LCP: 1.6 s`, `CLS: 0`), **Accessibility `100`**, **Best Practices `100`**, **SEO `100`** |
+| **Browser Console & Network Errors** | **0** console errors, **0** failed network requests (`28/28` HTTP `200`) |
+| **Responsive Horizontal Overflow** | **0 px** overflow across desktop (`1440×900`) and mobile (`390×844`) |
 
 ---
 

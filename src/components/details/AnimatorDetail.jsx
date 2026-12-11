@@ -1,7 +1,14 @@
-import { Clapperboard, Film, Tv } from 'lucide-react';
+import { Briefcase, Clapperboard, Film, Tv } from 'lucide-react';
 
 export default function AnimatorDetail({ card }) {
-  const { role, description, attributionNote, tvShows, commercials } = card.detail;
+  const {
+    role,
+    description,
+    attributionNote,
+    tvShows,
+    commercials,
+    techTranslations = [],
+  } = card.detail;
 
   return (
     <div className="space-y-8">
@@ -42,7 +49,6 @@ export default function AnimatorDetail({ card }) {
               key={show.title}
               className="relative overflow-hidden rounded-lg border border-[#303030] bg-[#111111] p-4"
             >
-              {/* Sprocket holes aesthetic */}
               <div className="mb-3 flex justify-between border-b border-[#303030] pb-2 font-mono text-[10px] text-[#B89A55]">
                 <span>FRAME 0{idx + 1}</span>
                 <span>{show.medium}</span>
@@ -76,6 +82,27 @@ export default function AnimatorDetail({ card }) {
           ))}
         </div>
       </div>
+
+      {/* Value for IT / UI/UX / QA */}
+      {techTranslations.length > 0 && (
+        <div className="border-t border-[#303030] pt-6">
+          <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#F5C400]">
+            <Briefcase className="h-4 w-4" />
+            <span>How Production Craft Elevates Software &amp; UI/UX Work</span>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {techTranslations.map((item) => (
+              <div
+                key={item.skill}
+                className="rounded-lg border border-[#303030] bg-[#111111] p-4"
+              >
+                <h5 className="font-display text-sm font-bold text-[#FFE082]">{item.skill}</h5>
+                <p className="mt-2 text-xs leading-relaxed text-[#A0A0A0]">{item.application}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

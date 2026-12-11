@@ -32,6 +32,7 @@ export function CollectionProvider({ children }) {
   const [onlyUncollected, setOnlyUncollected] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [rippingCard, setRippingCard] = useState(null); // { card, originRect }
   const [transitionMeta, setTransitionMeta] = useState({
     originRect: null,
     direction: 'expand',
@@ -73,36 +74,67 @@ export function CollectionProvider({ children }) {
     [soundEnabled]
   );
 
-  // Collect card whenever a detail route is opened (including direct deep-links or browser back/forward)
-  useEffect(() => {
-    if (activeCard) {
-      collectCard(activeCard.id);
-    }
-  }, [activeCard, collectCard]);
-
   const openCard = useCallback(
-    (cardOrSlug, originRect = null, direction = 'expand') => {
+    (cardOrSlug, originRect = null, direction = 'expand', options = {}) => {
       const slug = typeof cardOrSlug === 'string' ? cardOrSlug : cardOrSlug?.slug;
       const cardObj = EXPERIENCE_CARDS.find((c) => c.slug === slug);
       if (!cardObj) return;
-      playCardOpen(soundEnabled);
+
+      const { bypassPack = false } = options;
+      const alreadyCollected = collectedIds.includes(cardObj.id);
+
       setIsDrawerOpen(false);
-      setTransitionMeta({
-        originRect: originRect
-          ? {
-              left: originRect.left,
-              top: originRect.top,
-              width: originRect.width,
-              height: originRect.height,
-            }
-          : null,
-        direction,
-      });
-      collectCard(cardObj.id);
-      navigateToCard(cardObj.slug);
+
+      const safeOrigin = originRect
+        ? {
+            left: originRect.left,
+            top: originRect.top,
+            width: originRect.width,
+            height: originRect.height,
+          }
+        : null;
+
+      // Recruiter quick-access shortcuts or already-collected cards open directly without forcing a pack rip.
+      // Cards are NEVER marked collected unless intentionally ripped/clicked via the collectible pack flow.
+      if (bypassPack || alreadyCollected) {
+        playCardOpen(soundEnabled);
+        setTransitionMeta({ originRect: safeOrigin, direction });
+        navigateToCard(cardObj.slug);
+        return;
+      }
+
+      // Uncollected card clicked in the gallery / Hero fan -> launch Pokémon-style Slide-to-Rip booster pack!
+      playCardOpen(soundEnabled);
+      setRippingCard({ card: cardObj, originRect: safeOrigin });
     },
-    [collectCard, navigateToCard, soundEnabled]
+    [collectedIds, navigateToCard, soundEnabled]
   );
+
+  const completePackRip = useCallback(
+    (revealedRect = null) => {
+      if (!rippingCard?.card) return;
+      const targetCard = rippingCard.card;
+      const origin = revealedRect
+        ? {
+            left: revealedRect.left,
+            top: revealedRect.top,
+            width: revealedRect.width,
+            height: revealedRect.height,
+          }
+        : rippingCard.originRect;
+
+      setRippingCard(null);
+      collectCard(targetCard.id);
+      setTransitionMeta({ originRect: origin, direction: 'expand' });
+      navigateToCard(targetCard.slug);
+    },
+    [collectCard, navigateToCard, rippingCard]
+  );
+
+  const cancelPackRip = useCallback(() => {
+    playUiTick(soundEnabled);
+    setRippingCard(null);
+  }, [soundEnabled]);
 
   const openGoldenCard = useCallback(() => {
     if (!isGoldenUnlocked) return;
@@ -122,6 +154,7 @@ export function CollectionProvider({ children }) {
     setCollectedIds([]);
     setCompletedAt(null);
     setJustUnlockedGolden(false);
+    setRippingCard(null);
     writePersistedCollection(getSafeStorage(), [], null);
     playUiTick(soundEnabled);
   }, [soundEnabled]);
@@ -156,6 +189,9 @@ export function CollectionProvider({ children }) {
     toggleSound,
     isDrawerOpen,
     setIsDrawerOpen,
+    rippingCard,
+    completePackRip,
+    cancelPackRip,
     transitionMeta,
     activeCard,
     isGoldenOpen,

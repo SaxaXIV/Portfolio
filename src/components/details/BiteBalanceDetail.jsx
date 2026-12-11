@@ -1,7 +1,11 @@
-import { AlertCircle, CheckCircle2, ExternalLink, Layers } from 'lucide-react';
+import { useState } from 'react';
+import { CheckCircle2, ExternalLink, Layers, Maximize2, X } from 'lucide-react';
+import { getMediaAsset } from '../../data/assets';
 
 export default function BiteBalanceDetail({ card }) {
-  const { project, type, liveUrl, summary, stack, sections, noteOnLinks } = card.detail;
+  const { project, type, liveUrl, summary, stack, screenshots = [], sections, noteOnLinks } =
+    card.detail;
+  const [zoomedShot, setZoomedShot] = useState(null);
 
   return (
     <div className="space-y-8">
@@ -51,29 +55,61 @@ export default function BiteBalanceDetail({ card }) {
         </div>
       </div>
 
+      {/* Verified Application Screenshots */}
+      {screenshots.length > 0 && (
+        <div>
+          <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#F5C400]">
+            Application Screenshots
+          </h4>
+          <div className="grid gap-4 md:grid-cols-2">
+            {screenshots.map((shot) => {
+              const asset = getMediaAsset(shot.file);
+              if (!asset.isReal || !asset.src) return null;
+              return (
+                <figure
+                  key={shot.file}
+                  className="overflow-hidden rounded-lg border border-[#303030] bg-[#111111]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setZoomedShot({ ...shot, src: asset.src })}
+                    aria-label={`Enlarge ${shot.title}`}
+                    className="group relative block w-full overflow-hidden border-b border-[#303030] bg-[#080808]"
+                  >
+                    <img
+                      src={asset.src}
+                      alt={shot.title}
+                      loading="lazy"
+                      className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded border border-[#303030] bg-[#080808]/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[#FFE082]">
+                      <Maximize2 className="h-3 w-3" />
+                      Enlarge
+                    </span>
+                  </button>
+                  <figcaption className="p-4">
+                    <p className="font-display text-sm font-bold text-[#F5F5F5]">{shot.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#A0A0A0]">{shot.caption}</p>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Case Study Sections */}
       <div className="grid gap-4 md:grid-cols-2">
         {sections.map((section) => (
           <div
             key={section.heading}
-            className={`rounded-lg border p-5 ${
-              section.isPlaceholder
-                ? 'border-dashed border-[#B89A55]/50 bg-[#12100B]'
-                : 'border-[#303030] bg-[#111111]'
-            }`}
+            className="rounded-lg border border-[#303030] bg-[#111111] p-5"
           >
             <div className="mb-2 flex items-center justify-between gap-2">
               <h5 className="font-display text-base font-bold text-[#F5F5F5]">
                 {section.heading}
               </h5>
-              {section.isPlaceholder ? (
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#B89A55]">
-                  <AlertCircle className="h-3 w-3" />
-                  Placeholder
-                </span>
-              ) : (
-                <CheckCircle2 className="h-4 w-4 text-[#F5C400]" />
-              )}
+              <CheckCircle2 className="h-4 w-4 text-[#F5C400]" />
             </div>
             <p className="text-sm leading-relaxed text-[#A0A0A0]">{section.body}</p>
           </div>
@@ -83,6 +119,38 @@ export default function BiteBalanceDetail({ card }) {
       <p className="rounded border border-[#303030] bg-[#111111] px-4 py-3 font-mono text-xs text-[#A0A0A0]">
         {noteOnLinks}
       </p>
+
+      {/* Enlarged Screenshot Lightbox */}
+      {zoomedShot && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomedShot.title}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setZoomedShot(null);
+          }}
+          className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-[#080808]/95 p-4 backdrop-blur-md"
+        >
+          <div className="mb-3 flex w-full max-w-5xl items-center justify-between">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#F5C400]">
+              {zoomedShot.title}
+            </span>
+            <button
+              type="button"
+              onClick={() => setZoomedShot(null)}
+              aria-label="Close screenshot preview"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#303030] bg-[#111111] text-[#F5F5F5] hover:border-[#F5C400] hover:text-[#F5C400]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <img
+            src={zoomedShot.src}
+            alt={zoomedShot.title}
+            className="max-h-[80vh] w-auto rounded-lg border border-[#303030] object-contain"
+          />
+        </div>
+      )}
     </div>
   );
 }

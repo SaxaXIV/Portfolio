@@ -11,12 +11,21 @@ import {
   Phone,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { RESUME_DOWNLOAD_FILENAME, RESUME_PDF_PATH } from '../data/assets';
 import { useCollection } from '../context/CollectionContext';
+import { downloadResumePdf } from '../utils/downloadResume';
 
 export default function QuickSections() {
   const { openCard } = useCollection();
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [pdfDownloaded, setPdfDownloaded] = useState(false);
+
+  const openDirect = (slug) => openCard(slug, null, 'expand', { bypassPack: true });
+
+  const handleDownloadPdf = async () => {
+    await downloadResumePdf();
+    setPdfDownloaded(true);
+    setTimeout(() => setPdfDownloaded(false), 2600);
+  };
 
   const handleCopy = async () => {
     try {
@@ -88,7 +97,7 @@ export default function QuickSections() {
                   <span className="font-mono text-[11px] text-[#B89A55]">{proj.stack}</span>
                   <button
                     type="button"
-                    onClick={() => openCard(proj.slug)}
+                    onClick={() => openDirect(proj.slug)}
                     className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[#F5C400] hover:underline"
                   >
                     <span>Case Study</span>
@@ -121,14 +130,14 @@ export default function QuickSections() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => openCard('the-developer')}
+                  onClick={() => openDirect('the-developer')}
                   className="rounded border border-[#303030] bg-[#111111] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
                 >
                   Open Profile (01)
                 </button>
                 <button
                   type="button"
-                  onClick={() => openCard('the-scholar')}
+                  onClick={() => openDirect('the-scholar')}
                   className="rounded border border-[#303030] bg-[#111111] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
                 >
                   Education &amp; Honors (02)
@@ -148,17 +157,17 @@ export default function QuickSections() {
                 },
                 {
                   slug: 'coffee-master',
-                  period: '2020–2026',
+                  period: '2020–2026 · TRANSFERABLE LEADERSHIP',
                   role: 'Coffee Master / Barista — Starbucks Coffee Company',
                   summary:
-                    'Earned Coffee Master certification, managed high-volume operations and inventory, resolved customer conflicts, and optimized peak-hour workflows.',
+                    '6 years of high-volume operations, quality consistency, and conflict resolution—translating directly into calm incident triage, stakeholder communication, and spec-driven QA discipline.',
                 },
                 {
                   slug: 'the-animator',
-                  period: 'PRODUCTION',
+                  period: 'PRODUCTION · VISUAL PRECISION',
                   role: 'Animator / Technical Artist — International Studio & Commercials',
                   summary:
-                    'Contributed rigorous detail and deadline reliability across Star vs. the Forces of Evil, Tom and Jerry, Kronk, and national TV spots.',
+                    'Contributed frame-accurate detail under tight deadlines for Star vs. the Forces of Evil, Tom and Jerry, Kronk, and national commercials—sharpening UI motion timing and visual defect detection.',
                 },
               ].map((exp) => (
                 <div
@@ -176,7 +185,7 @@ export default function QuickSections() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => openCard(exp.slug)}
+                    onClick={() => openDirect(exp.slug)}
                     className="inline-flex shrink-0 items-center gap-1 self-start rounded border border-[#303030] bg-[#191919] px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-[#FFE082] transition hover:border-[#F5C400] hover:bg-[#F5C400] hover:text-[#080808] sm:self-center"
                   >
                     <span>Inspect</span>
@@ -211,20 +220,20 @@ export default function QuickSections() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => openCard('the-credentials')}
+                  onClick={() => openDirect('the-credentials')}
                   className="inline-flex items-center gap-2 rounded border border-[#303030] bg-[#191919] px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
                 >
                   <FileText className="h-4 w-4 text-[#F5C400]" />
                   <span>View Résumé</span>
                 </button>
-                <a
-                  href={RESUME_PDF_PATH}
-                  download={RESUME_DOWNLOAD_FILENAME}
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
                   className="inline-flex items-center gap-2 rounded border border-[#F5C400] bg-[#F5C400] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#080808] transition hover:bg-[#FFE082]"
                 >
                   <Download className="h-4 w-4" />
-                  <span>Download PDF</span>
-                </a>
+                  <span>{pdfDownloaded ? 'PDF Downloaded!' : 'Download PDF'}</span>
+                </button>
               </div>
             </div>
 
@@ -299,7 +308,7 @@ export default function QuickSections() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => openCard('lets-connect')}
+                  onClick={() => openDirect('lets-connect')}
                   className="inline-flex items-center gap-1.5 rounded border border-[#F5C400] bg-[#F5C400]/10 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#F5C400] transition hover:bg-[#F5C400] hover:text-[#080808]"
                 >
                   <span>Open Contact Form</span>

@@ -25,6 +25,8 @@ export default function PhotographyDetail({ card }) {
       'sports.jpg',
       'anime-marvel.jpg',
       'resume-preview.png',
+      'bitebalance-desktop.png',
+      'bitebalance-register.png',
     ]).map((item, i) => ({
       id: `extra-${i}`,
       filename: item.filename,

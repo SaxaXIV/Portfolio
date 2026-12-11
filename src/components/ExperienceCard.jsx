@@ -1,4 +1,4 @@
-import { CheckCircle2, Sparkles } from 'lucide-react';
+import { CheckCircle2, Scissors, Sparkles } from 'lucide-react';
 import { RARITY_CONFIG } from '../data/cards';
 import { useCardTilt } from '../hooks/useCardTilt';
 import { useFinePointer, useReducedMotion } from '../hooks/useReducedMotion';
@@ -39,10 +39,14 @@ export default function ExperienceCard({
         type="button"
         onClick={handleClick}
         {...handlers}
-        aria-label={`Inspect ${card.title} (${card.number} of 14, ${rarity.label})`}
+        aria-label={
+          isCollected
+            ? `Inspect ${card.title} (${card.number} of 14, ${rarity.label}, Collected)`
+            : `Rip sealed pack for ${card.title} (${card.number} of 14, ${rarity.label})`
+        }
         className={`card-slab-3d card-chamfer card-stock-texture relative flex aspect-[5/7] min-h-[430px] w-full flex-col overflow-hidden border bg-[#151515] p-2 text-left transition-colors duration-300 sm:min-h-[460px] ${
           isCollected
-            ? 'border-[#F5C400]/80'
+            ? 'border-[#F5C400]/85'
             : `${rarity.borderClass} hover:border-[#F5C400]`
         } shadow-[0_22px_40px_rgba(0,0,0,0.65)]`}
       >
@@ -58,6 +62,20 @@ export default function ExperienceCard({
             aria-hidden="true"
             className="card-prism-foil pointer-events-none absolute inset-0 z-20"
           />
+        )}
+
+        {/* Sealed Booster Pack Crimp Header for Uncollected Cards */}
+        {!isCollected && (
+          <div
+            aria-hidden="true"
+            className="relative z-20 mb-1.5 flex items-center justify-between border-b border-dashed border-[#F5C400]/45 bg-[#1B1609]/90 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-[#FFE082]"
+          >
+            <span className="inline-flex items-center gap-1">
+              <Scissors className="h-2.5 w-2.5 text-[#F5C400]" />
+              Sealed Pack
+            </span>
+            <span className="text-[#F5C400]">Slide to Rip</span>
+          </div>
         )}
 
         {/* Inner Double-Bevel Frame */}
@@ -93,7 +111,6 @@ export default function ExperienceCard({
               <CardVisual card={card} className="h-full w-full" />
             </div>
 
-            {/* Subtle Corner Registration Ticks */}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute left-1.5 top-1.5 h-2 w-2 border-l border-t border-[#F5C400]/60"
@@ -129,8 +146,8 @@ export default function ExperienceCard({
                 <span>Collected</span>
               </span>
             ) : (
-              <span className="text-[#B89A55] transition-colors group-hover:text-[#FFE082]">
-                Open Card →
+              <span className="text-[#FFE082] transition-colors group-hover:text-[#F5C400]">
+                Rip Pack →
               </span>
             )}
           </div>

@@ -204,6 +204,23 @@ export const EXPERIENCE_CARDS = [
         'Leadership',
         'Problem Solving',
       ],
+      techTranslations: [
+        {
+          skill: 'Peak-Hour Triage & Conflict Resolution',
+          application:
+            'Maps directly to calm incident triage, clear bug reproduction under pressure, and constructive cross-team communication between developers and stakeholders.',
+        },
+        {
+          skill: 'Strict Beverage & Inventory Standards',
+          application:
+            'Reinforces QA mindset: repeatable verification against documented specifications, edge-case vigilance, and zero-shortcut execution.',
+        },
+        {
+          skill: 'Coffee Master Product Leadership',
+          application:
+            'Translates to mentoring teammates, translating technical complexity into clear user-facing language, and owning end-to-end delivery quality.',
+        },
+      ],
     },
   },
   {
@@ -257,6 +274,23 @@ export const EXPERIENCE_CARDS = [
           title: 'Hi-Smart Multivitamins',
           format: 'TV Commercial',
           medium: 'Commercial Animation',
+        },
+      ],
+      techTranslations: [
+        {
+          skill: 'Frame-Accurate Visual Scrutiny',
+          application:
+            'Trains the eye to catch subtle layout regressions, broken alignments, and state inconsistencies during UI/UX review and manual QA.',
+        },
+        {
+          skill: 'International Studio Pipeline Discipline',
+          application:
+            'Proves reliability with versioned handoffs, strict production specifications, and hitting sprint or broadcast deadlines consistently.',
+        },
+        {
+          skill: 'Motion Timing & Visual Storytelling',
+          application:
+            'Informs purposeful UI micro-interactions, pacing, and intuitive user flows that communicate system state clearly.',
         },
       ],
     },
@@ -412,54 +446,58 @@ export const EXPERIENCE_CARDS = [
       'A culturally-aware nutrition tracking application with real-time data sync built with React, Node.js, and Supabase.',
     rarity: 'EPIC',
     disciplines: ['Web Development', 'Design'],
-    mediaKey: null,
+    mediaKey: 'bitebalance-desktop.png',
+    mediaPosition: 'object-center',
     cardAccent: '#F5C400',
     detail: {
-      project: 'BiteBalance',
+      project: 'BiteBalance — Filipino Nutrition Tracker',
       type: 'Capstone Project',
       liveUrl: 'https://bitebalancever17.netlify.app',
       summary:
-        'A culturally-aware nutrition tracking application with real-time data sync. Implemented responsive frontend with React and backend services using Supabase.',
+        'A culturally-aware Filipino nutrition tracking web application calibrated with FNRI Philippine food standards, Gemini-powered cultural meal analysis, and personalized calorie targets — built with a responsive React frontend, Node.js services, and Supabase.',
       stack: ['React', 'Node.js', 'Supabase', 'Netlify'],
+      screenshots: [
+        {
+          file: 'bitebalance-desktop.png',
+          title: 'Login Portal & Filipino Culinary Hero',
+          caption:
+            'Desktop split-screen entry pairing scrimmed Filipino culinary imagery and FNRI/Gemini value propositions with a clean Login Portal.',
+        },
+        {
+          file: 'bitebalance-register.png',
+          title: '3-Step Onboarding Wizard',
+          caption:
+            'Guided Account Creation (Step 1 of 3) with top progress indicator, paired form fields, and culturally localized Filipino examples.',
+        },
+      ],
       sections: [
         {
           heading: 'Project Overview',
-          body: 'BiteBalance is a Capstone Project focused on culturally-aware nutrition tracking with real-time data synchronization across sessions. Its frontend was built with React for responsive client interactions and connected to Node.js and Supabase backend services for real-time persistence, deployed via Netlify.',
-          isPlaceholder: false,
+          body: 'BiteBalance is a Capstone Project built for the Filipino lifestyle. It pairs a responsive React interface with Node.js service logic and Supabase real-time data synchronization, calibrated against FNRI Philippine food standards with Gemini-assisted cultural meal analysis and personalized calorie targets.',
         },
         {
           heading: 'Problem Statement',
-          body: '[Editable Content Placeholder — Add specific capstone problem statement, target demographic gaps, and food-database localization challenges documented in your capstone manuscript.]',
-          isPlaceholder: true,
+          body: 'Mainstream nutrition trackers center on Western dishes and generic serving databases, making everyday Filipino meals inaccurate to log and creating friction for local users trying to build sustainable dietary habits.',
         },
         {
           heading: 'Proposed Solution',
-          body: 'Combine a culturally relevant dietary experience with a responsive React client interface and real-time Supabase synchronization so users can log and track nutrition reliably across devices.',
-          isPlaceholder: false,
+          body: 'Deliver a localized nutrition tracking hub calibrated to FNRI Philippine food standards, augmented with Gemini cultural meal insights, a guided 3-step onboarding flow, and real-time Supabase synchronization.',
         },
         {
           heading: 'My Contributions',
-          body: 'Implemented the responsive frontend with React, integrated real-time backend services using Supabase, and contributed to Node.js service logic and Netlify deployment workflows. [Editable Placeholder — Expand with specific modules or sprint ownership if desired.]',
-          isPlaceholder: true,
-        },
-        {
-          heading: 'Application Screenshots',
-          body: '[Editable Content Placeholder — Add verified BiteBalance UI screenshots into src/assets/media/ and reference them here once ready for public showcase.]',
-          isPlaceholder: true,
+          body: 'Engineered the responsive React frontend—including the split-screen authentication portal, 3-step account creation wizard, password visibility controls, and localized Filipino UI copy—integrated Supabase backend services, contributed to Node.js service logic, and deployed the live production build on Netlify.',
         },
         {
           heading: 'User Interface',
-          body: '[Editable Content Placeholder — Document key BiteBalance screen flows, localized UX design decisions, and mobile-first layout patterns.]',
-          isPlaceholder: true,
+          body: 'Desktop uses a balanced 50/50 split pairing dark-scrimmed Filipino food photography and feature callouts against a high-contrast white form panel; mobile collapses cleanly to a single-column portal with clear field labels, validation cues, and accessible contrast.',
         },
         {
           heading: 'Challenges and Lessons Learned',
-          body: '[Editable Content Placeholder — Summarize technical trade-offs encountered with real-time sync, data modeling, and usability testing during the capstone build.]',
-          isPlaceholder: true,
+          body: 'Balancing comprehensive onboarding fields without overwhelming mobile screens (solved via a 3-step progress wizard), aligning local dish tracking with FNRI standards, and designing resilient frontend error handling around external database and verification flows.',
         },
       ],
       noteOnLinks:
-        'Verified capstone live deployment linked above; source repository link omitted until a public URL is provided.',
+        'Verified capstone live deployment is linked above (bitebalancever17.netlify.app).',
     },
   },
   {
@@ -648,6 +686,8 @@ export const EXPERIENCE_CARDS = [
     rarity: 'RARE',
     disciplines: ['Web Development', 'Design', 'Quality Assurance'],
     mediaKey: 'resume-preview.png',
+    mediaPosition: 'object-top',
+    cardAccent: '#F5C400',
     detail: {
       name: 'Joshua Kyle C. Dimayuga',
       professionalTitle: 'Web Developer | UI/UX Designer | QA Tester',
