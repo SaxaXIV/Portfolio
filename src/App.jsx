@@ -1,14 +1,19 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Crown, X } from 'lucide-react';
 import { CollectionProvider, useCollection } from './context/CollectionContext';
+import { useReducedMotion } from './hooks/useReducedMotion';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 import Preloader from './components/Preloader';
-import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import RecruiterBrief from './components/RecruiterBrief';
+import ProjectsShowcase from './components/ProjectsShowcase';
+import EditorialStory from './components/EditorialStory';
 import CardGallery from './components/CardGallery';
-import QuickSections from './components/QuickSections';
-import FloatingDock from './components/FloatingDock';
+import EditorialFooter from './components/EditorialFooter';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CardDetailModal = lazy(() => import('./components/CardDetailModal'));
 const CollectionDrawer = lazy(() => import('./components/CollectionDrawer'));
@@ -16,30 +21,88 @@ const GoldenCardModal = lazy(() => import('./components/GoldenCardModal'));
 
 function PortfolioShell() {
   const [preloaderDone, setPreloaderDone] = useState(false);
-  const { justUnlockedGolden, dismissGoldenBanner, openGoldenCard } = useCollection();
+  const reducedMotion = useReducedMotion();
+  const {
+    activeCard,
+    isDrawerOpen,
+    isGoldenOpen,
+    justUnlockedGolden,
+    dismissGoldenBanner,
+    openGoldenCard,
+  } = useCollection();
+
+  const isScrollLocked = !preloaderDone || Boolean(activeCard) || isDrawerOpen || isGoldenOpen;
+
+  useSmoothScroll({
+    disabled: reducedMotion,
+    locked: isScrollLocked,
+  });
+
+  // Reference A dynamic scroll-driven theme transitions on <html>
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const themedSections = gsap.utils.toArray('[data-scroll-theme]');
+    if (themedSections.length === 0) return undefined;
+
+    if (window.scrollY < 80) {
+      document.documentElement.setAttribute('data-theme', 'theme-1');
+    }
+
+    const triggers = themedSections.map((section) => {
+      const themeName = section.getAttribute('data-scroll-theme') || 'theme-1';
+      return ScrollTrigger.create({
+        trigger: section,
+        start: 'top 52%',
+        end: 'bottom 52%',
+        invalidateOnRefresh: true,
+        onToggle: (self) => {
+          if (self.isActive) {
+            document.documentElement.setAttribute('data-theme', themeName);
+          }
+        },
+      });
+    });
+
+    const handleRefresh = () => ScrollTrigger.refresh();
+    window.addEventListener('load', handleRefresh);
+
+    return () => {
+      window.removeEventListener('load', handleRefresh);
+      triggers.forEach((t) => t.kill());
+      document.documentElement.setAttribute('data-theme', 'theme-1');
+    };
+  }, []);
+
+  useEffect(() => {
+    if (preloaderDone) {
+      ScrollTrigger.refresh();
+      if (window.scrollY < 80) {
+        document.documentElement.setAttribute('data-theme', 'theme-1');
+      }
+    }
+  }, [preloaderDone]);
 
   return (
-    <div className="relative min-h-screen bg-[#080808] text-[#F5F5F5]">
+    <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--ink-primary)] transition-colors duration-500">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded focus:bg-[#F5C400] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#080808]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:bg-[#030303] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
 
       {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
 
-      <CustomCursor />
       <Navbar />
 
       <main id="main-content">
         <Hero />
-        <RecruiterBrief />
+        <ProjectsShowcase />
+        <EditorialStory />
         <CardGallery />
-        <QuickSections />
       </main>
 
-      <FloatingDock />
+      <EditorialFooter />
 
       <Suspense fallback={null}>
         <CardDetailModal />
@@ -51,7 +114,7 @@ function PortfolioShell() {
       {justUnlockedGolden && (
         <div
           role="status"
-          className="fixed bottom-20 right-4 z-40 max-w-sm rounded-xl border border-[#F5C400] bg-[#161207]/95 p-4 shadow-[0_0_32px_rgba(245,196,0,0.28)] backdrop-blur-md"
+          className="fixed bottom-20 right-4 z-40 max-w-sm border border-[#C99A00] bg-[#0D0B06] p-4 text-white shadow-2xl md:bottom-6"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
@@ -60,13 +123,11 @@ function PortfolioShell() {
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5C400]">
                   14 / 14 Complete
                 </p>
-                <p className="font-display text-sm font-bold text-[#F5F5F5]">
-                  THE GOLDEN XIV Unlocked!
-                </p>
+                <p className="font-serif text-lg text-white">THE GOLDEN XIV Unlocked!</p>
                 <button
                   type="button"
                   onClick={openGoldenCard}
-                  className="mt-2 rounded bg-[#F5C400] px-3 py-1 font-mono text-[11px] font-semibold text-[#080808] hover:bg-[#FFE082]"
+                  className="mt-2 bg-[#F5C400] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#030303] hover:bg-[#FFE082]"
                 >
                   Inspect &amp; Download PNG
                 </button>
@@ -76,7 +137,7 @@ function PortfolioShell() {
               type="button"
               onClick={dismissGoldenBanner}
               aria-label="Dismiss Golden XIV notification"
-              className="text-[#A0A0A0] hover:text-[#F5F5F5]"
+              className="text-white/60 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>

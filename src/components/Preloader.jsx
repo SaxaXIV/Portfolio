@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-const INTRO_SESSION_KEY = 'saxa_xiv_intro_seen';
+const INTRO_SESSION_KEY = 'saxa_xiv_intro_seen_v2';
 
 function hasSeenIntro() {
   try {
@@ -27,7 +27,7 @@ export default function Preloader({ onComplete }) {
   const finishIntro = useCallback(() => {
     markIntroSeen();
     setExiting(true);
-    setTimeout(onComplete, 180);
+    setTimeout(onComplete, 240);
   }, [onComplete]);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function Preloader({ onComplete }) {
         clearInterval(intervalId);
         finishIntro();
       }
-    }, 50);
+    }, 55);
 
     return () => clearInterval(intervalId);
   }, [finishIntro, onComplete, reducedMotion]);
@@ -60,42 +60,43 @@ export default function Preloader({ onComplete }) {
     <div
       role="status"
       aria-label="Loading SAXA XIV portfolio"
-      className={`fixed inset-0 z-[100] flex flex-col justify-between bg-[#080808] px-6 py-8 transition-opacity duration-200 ${
+      className={`fixed inset-0 z-[100] flex flex-col justify-between bg-[#030303] px-6 py-8 text-[#FFFFFF] transition-opacity duration-300 ${
         exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-[#A0A0A0]">
-        <span>SAXA XIV</span>
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-white/60">
+        <span>SAXA XIV // PORTFOLIO 2026</span>
         <button
           type="button"
           onClick={handleSkip}
-          className="rounded border border-[#303030] bg-[#111111] px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+          className="border border-white/20 px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-white transition hover:border-[#F5C400] hover:text-[#F5C400]"
         >
           Skip Intro
         </button>
       </div>
 
-      <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-xl border border-[#F5C400]/50 bg-[#111111]">
-          <span className="font-display text-xl font-bold tracking-wider text-[#F5C400]">XIV</span>
-        </div>
-        <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#B89A55]">
-          Joshua Kyle C. Dimayuga
+      {/* Reference A signature centered wordmark lockup */}
+      <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <p className="font-serif text-4xl tracking-tight text-white sm:text-6xl">
+          J<span className="italic">o</span>sh<span className="italic">ua</span> K
+          <span className="italic">yl</span>e{' '}
+          <span className="mx-2 font-mono text-xl text-[#F5C400] sm:text-2xl">*</span>{' '}
+          <span className="font-mono text-xl text-white/70 sm:text-2xl">&lt;/&gt;</span>
         </p>
-        <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-5xl">
-          The <span className="font-serif font-normal italic text-[#F5C400]">Experience</span>{' '}
-          Collection
-        </h2>
+        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.26em] text-white/55">
+          The Experience Collection
+        </p>
       </div>
 
-      <div className="mx-auto w-full max-w-6xl">
-        <div className="mb-2 flex items-center justify-between font-mono text-xs text-[#A0A0A0]">
-          <span>INITIALIZING DECK // 14 CARDS</span>
-          <span className="text-[#F5C400]">{String(progress).padStart(3, '0')}%</span>
+      {/* Reference A bottom HI THERE! + thin edge progress bar */}
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-3 flex items-center justify-between font-mono text-xs uppercase tracking-[0.24em] text-white/80">
+          <span>HI THERE!</span>
+          <span>{String(progress).padStart(3, '0')}%</span>
         </div>
-        <div className="h-[2px] w-full overflow-hidden bg-[#191919]">
+        <div className="h-[2px] w-full overflow-hidden bg-white/15">
           <div
-            className="h-full bg-[#F5C400] transition-all duration-75"
+            className="h-full bg-white transition-all duration-75"
             style={{ width: `${progress}%` }}
           />
         </div>

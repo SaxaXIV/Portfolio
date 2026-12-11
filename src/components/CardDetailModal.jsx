@@ -38,8 +38,15 @@ const DETAIL_COMPONENT_BY_ID = {
 };
 
 export default function CardDetailModal() {
-  const { activeCard, closeDetail, openCard, transitionMeta, collectedCount, totalCount } =
-    useCollection();
+  const {
+    activeCard,
+    collectedIds,
+    closeDetail,
+    openCard,
+    transitionMeta,
+    collectedCount,
+    totalCount,
+  } = useCollection();
   const reducedMotion = useReducedMotion();
   const backdropRef = useRef(null);
   const dialogRef = useRef(null);
@@ -84,7 +91,6 @@ export default function CardDetailModal() {
     });
   }, [closeDetail, reducedMotion]);
 
-  // Reset scroll & run FLIP expansion (on initial open) or directional slide (on Next/Prev)
   useLayoutEffect(() => {
     if (!activeCard) {
       prevCardIdRef.current = null;
@@ -265,6 +271,7 @@ export default function CardDetailModal() {
   const DetailView = DETAIL_COMPONENT_BY_ID[activeCard.id];
   const rarity = RARITY_CONFIG[activeCard.rarity] || RARITY_CONFIG.STANDARD;
   const miniAsset = getMediaAsset(activeCard.mediaKey);
+  const isThisCollected = collectedIds.includes(activeCard.id);
 
   const handleCopyShareUrl = async () => {
     try {
@@ -279,7 +286,7 @@ export default function CardDetailModal() {
   return (
     <div
       ref={backdropRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060606]/92 p-2 backdrop-blur-md sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/70 p-2 backdrop-blur-md sm:p-5"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) {
           handleClose();
@@ -292,32 +299,31 @@ export default function CardDetailModal() {
         aria-modal="true"
         aria-labelledby="detail-modal-title"
         tabIndex={-1}
-        className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#0B0B0B] shadow-[0_30px_90px_rgba(0,0,0,0.9)] outline-none"
+        className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden border border-black/15 bg-[#FFFFFF] text-[#030303] shadow-[0_32px_90px_rgba(0,0,0,0.32)] outline-none"
       >
-        {/* Top Docked Physical Mini-Card Chrome */}
-        <div className="relative border-b border-[#303030] bg-gradient-to-r from-[#16130B] via-[#111111] to-[#111111] px-4 py-4 sm:px-7">
+        {/* Top Docked Physical Mini-Card Chrome (Reference B detail header in Reference A palette) */}
+        <div className="relative border-b border-black/10 bg-[#F7F6F2] px-4 py-4 sm:px-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-4">
-              {/* Docked Tilted Miniature Physical Card Replica */}
               <div className="relative hidden shrink-0 sm:block">
                 <div
                   ref={miniCardRef}
-                  className="card-chamfer h-16 w-12 -rotate-6 overflow-hidden border border-[#F5C400] bg-[#191919] p-1 shadow-lg"
+                  className="card-chamfer h-16 w-12 -rotate-6 overflow-hidden border border-[#C99A00] bg-white p-1 shadow-md"
                 >
                   {miniAsset.isReal && miniAsset.src ? (
                     <img
                       src={miniAsset.src}
                       alt=""
-                      className={`h-full w-full rounded-[2px] object-cover ${
+                      className={`h-full w-full object-cover ${
                         activeCard.mediaPosition || 'object-center'
                       }`}
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col justify-between bg-[#101010] p-1">
+                    <div className="flex h-full w-full flex-col justify-between bg-[#141414] p-1">
                       <span className="font-mono text-[8px] font-bold text-[#F5C400]">
                         {activeCard.number}
                       </span>
-                      <span className="font-display text-[9px] font-bold text-[#F5F5F5]">XIV</span>
+                      <span className="font-serif text-[9px] italic text-white">XIV</span>
                     </div>
                   )}
                 </div>
@@ -325,33 +331,33 @@ export default function CardDetailModal() {
                   type="button"
                   onClick={handleClose}
                   aria-label="Close card detail dialog"
-                  className="absolute -bottom-1.5 -right-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#F5C400] bg-[#080808] text-[#F5C400] shadow transition hover:bg-[#F5C400] hover:text-[#080808]"
+                  className="absolute -bottom-1.5 -right-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#030303] bg-white text-[#030303] shadow transition hover:bg-[#030303] hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
 
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em]">
-                  <span className="font-semibold text-[#F5C400]">{activeCard.number} / 14</span>
-                  <span className="text-[#505050]">·</span>
-                  <span className="text-[#A0A0A0]">{activeCard.category}</span>
-                  <span className={`rounded border px-1.5 py-0.5 text-[9.5px] ${rarity.badgeClass}`}>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em]">
+                  <span className="font-semibold text-[#8A6800]">{activeCard.number} / 14</span>
+                  <span className="text-black/25">·</span>
+                  <span className="text-[#4A4A4A]">{activeCard.category}</span>
+                  <span className={`rounded-sm border px-1.5 py-0.5 text-[9.5px] ${rarity.badgeClass}`}>
                     {rarity.label}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[#F5C400]">
-                    <CheckCircle2 className="h-3 w-3" />
-                    Collected ({collectedCount}/{totalCount})
+                  <span className="inline-flex items-center gap-1 text-[#717171]">
+                    <CheckCircle2
+                      className={`h-3 w-3 ${isThisCollected ? 'text-[#C99A00]' : 'text-black/25'}`}
+                    />
+                    {isThisCollected ? 'Collected' : 'Direct Preview'} ({collectedCount}/{totalCount})
                   </span>
                 </div>
                 <h2
                   id="detail-modal-title"
-                  className="mt-1 truncate font-display text-xl font-bold tracking-tight text-[#F5F5F5] sm:text-3xl"
+                  className="mt-1 truncate font-serif text-2xl tracking-tight text-[#030303] sm:text-4xl"
                 >
                   {activeCard.title}{' '}
-                  <span className="font-serif font-normal italic text-[#F5C400]">
-                    — {activeCard.serifAccent}
-                  </span>
+                  <span className="italic text-[#8A6800]">— {activeCard.serifAccent}</span>
                 </h2>
               </div>
             </div>
@@ -361,10 +367,10 @@ export default function CardDetailModal() {
                 type="button"
                 onClick={handleCopyShareUrl}
                 aria-label="Copy shareable link to this card"
-                className="inline-flex items-center gap-1.5 rounded border border-[#303030] bg-[#191919] px-3 py-1.5 font-mono text-[11px] text-[#A0A0A0] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+                className="inline-flex items-center gap-1.5 border border-black/15 bg-white px-3 py-1.5 font-mono text-[11px] text-[#4A4A4A] transition hover:border-[#030303] hover:text-[#030303]"
               >
                 {linkCopied ? (
-                  <Check className="h-3.5 w-3.5 text-[#F5C400]" />
+                  <Check className="h-3.5 w-3.5 text-[#C99A00]" />
                 ) : (
                   <Link2 className="h-3.5 w-3.5" />
                 )}
@@ -375,7 +381,7 @@ export default function CardDetailModal() {
                 type="button"
                 onClick={handleClose}
                 aria-label="Close card detail dialog"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#303030] bg-[#191919] text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/20 bg-white text-[#030303] transition hover:bg-[#030303] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -384,17 +390,17 @@ export default function CardDetailModal() {
         </div>
 
         {/* Scrollable Card Dossier Content */}
-        <div ref={bodyRef} className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
+        <div ref={bodyRef} className="flex-1 overflow-y-auto bg-[#FFFFFF] px-4 py-6 sm:px-8 sm:py-8">
           {DetailView && <DetailView card={activeCard} />}
         </div>
 
         {/* Bottom Prev / Next Card Bar */}
-        <div className="flex items-center justify-between gap-3 border-t border-[#303030] bg-[#111111] px-4 py-3 sm:px-7">
+        <div className="flex items-center justify-between gap-3 border-t border-black/10 bg-[#F7F6F2] px-4 py-3 sm:px-7">
           {prevCard && (
             <button
               type="button"
               onClick={() => openCard(prevCard, null, 'prev')}
-              className="inline-flex min-w-0 items-center gap-2 rounded border border-[#303030] bg-[#191919] px-3.5 py-2 text-left font-mono text-xs text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+              className="inline-flex min-w-0 items-center gap-2 border border-black/15 bg-white px-3.5 py-2 text-left font-mono text-xs text-[#030303] transition hover:border-[#030303]"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">
@@ -407,10 +413,10 @@ export default function CardDetailModal() {
             <button
               type="button"
               onClick={() => openCard(nextCard, null, 'next')}
-              className="inline-flex min-w-0 items-center gap-2 rounded border border-[#F5C400]/70 bg-[#181408] px-3.5 py-2 text-right font-mono text-xs text-[#FFE082] transition hover:bg-[#F5C400] hover:text-[#080808]"
+              className="inline-flex min-w-0 items-center gap-2 border border-[#030303] bg-[#030303] px-3.5 py-2 text-right font-mono text-xs text-white transition hover:opacity-85"
             >
               <span className="truncate">
-                Next Card: {nextCard.number} · {nextCard.title}
+                Next: {nextCard.number} · {nextCard.title}
               </span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </button>

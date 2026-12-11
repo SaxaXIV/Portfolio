@@ -1,327 +1,360 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ArrowDownRight, Download, FileText } from 'lucide-react';
+import { ArrowDownRight, Download, FileText, Layers } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { getMediaAsset } from '../data/assets';
 import { useCollection } from '../context/CollectionContext';
-import { useFinePointer, useReducedMotion } from '../hooks/useReducedMotion';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { downloadResumePdf } from '../utils/downloadResume';
-import MagneticButton from './MagneticButton';
 
-const HERO_FAN_CARDS = [
-  {
-    slug: 'coffee-master',
-    number: '04',
-    title: 'Coffee Master',
-    serif: 'Leadership',
-    tab: '(EXPERIENCE)',
-    filename: 'starbucks.jpg',
-    position: 'object-top',
-    depth: 0.65,
-    restClass:
-      '-rotate-12 -translate-x-16 translate-y-6 hover:-translate-y-2 hover:-rotate-6 hover:z-30',
-  },
-  {
-    slug: 'beyond-the-code',
-    number: '13',
-    title: 'Beyond the Code',
-    serif: 'Passions',
-    tab: '(LORE)',
-    filename: 'guitar.jpg',
-    position: 'object-center',
-    depth: 0.95,
-    restClass:
-      'rotate-12 translate-x-16 translate-y-8 hover:-translate-y-2 hover:rotate-6 hover:z-30',
-  },
-  {
-    slug: 'the-developer',
-    number: '01',
-    title: 'The Developer',
-    serif: 'Identity',
-    tab: '(PROFILE)',
-    filename: 'profile1.jpg',
-    position: 'object-top',
-    depth: 1.35,
-    restClass: 'z-20 rotate-0 translate-y-0 hover:-translate-y-3 hover:scale-[1.03] hover:z-30',
-  },
-];
+function CrosshairGridCell() {
+  return (
+    <div className="swiss-cell grid grid-cols-2 grid-rows-2">
+      {[0, 1, 2, 3].map((i) => (
+        <div
+          key={i}
+          className="flex items-center justify-center border-[0.5px] border-[var(--border-hairline)]"
+        >
+          <span
+            aria-hidden="true"
+            className="star-box-glyph font-mono text-xs text-[var(--ink-primary)] opacity-35"
+          >
+            +
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Hero() {
   const heroRef = useRef(null);
-  const fanContainerRef = useRef(null);
-  const cardSlotRefs = useRef([]);
-  const fanRafRef = useRef(null);
-  const fanStateRef = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
   const reducedMotion = useReducedMotion();
-  const finePointer = useFinePointer();
   const { openCard, collectedCount, totalCount } = useCollection();
+  const portrait = getMediaAsset('profile1.jpg');
 
+  const [digits, setDigits] = useState(['2', '0', '2', '6']);
+  const [pdfDownloaded, setPdfDownloaded] = useState(false);
+
+  // Reference A's signature 2x2 year digit scramble reveal on load
+  useEffect(() => {
+    if (reducedMotion) {
+      setDigits(['2', '0', '2', '6']);
+      return undefined;
+    }
+    const target = ['2', '0', '2', '6'];
+    let frame = 0;
+    const timer = setInterval(() => {
+      frame += 1;
+      if (frame >= 9) {
+        setDigits(target);
+        clearInterval(timer);
+      } else {
+        setDigits(target.map(() => String(Math.floor(Math.random() * 10))));
+      }
+    }, 55);
+    return () => clearInterval(timer);
+  }, [reducedMotion]);
+
+  // Entrance stagger matching Reference A crisp editorial timing
   useEffect(() => {
     if (reducedMotion || !heroRef.current) return undefined;
     const ctx = gsap.context(() => {
-      gsap.from('[data-hero-reveal]', {
+      gsap.from('[data-hero-mask]', {
+        yPercent: 100,
         opacity: 0,
-        duration: 0.55,
-        stagger: 0.055,
-        ease: 'power3.out',
-        clearProps: 'opacity',
-      });
-      gsap.from('[data-hero-fan-card]', {
-        opacity: 0,
-        y: 26,
-        scale: 0.94,
-        duration: 0.65,
-        stagger: 0.09,
-        delay: 0.12,
+        duration: 0.75,
+        stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
+      });
+      gsap.from('[data-hero-cell]', {
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.04,
+        ease: 'power2.out',
+        clearProps: 'opacity',
       });
     }, heroRef);
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  useEffect(() => {
-    return () => {
-      if (fanRafRef.current) cancelAnimationFrame(fanRafRef.current);
-    };
-  }, []);
-
-  const runFanParallax = () => {
-    if (fanRafRef.current) return;
-    const tick = () => {
-      const s = fanStateRef.current;
-      s.x += (s.tx - s.x) * 0.12;
-      s.y += (s.ty - s.y) * 0.12;
-
-      cardSlotRefs.current.forEach((wrapper, idx) => {
-        if (!wrapper) return;
-        const depth = HERO_FAN_CARDS[idx]?.depth || 1;
-        wrapper.style.transform = `translate3d(${(s.x * depth).toFixed(2)}px, ${(
-          s.y * depth
-        ).toFixed(2)}px, 0)`;
-      });
-
-      if (Math.abs(s.tx - s.x) < 0.05 && Math.abs(s.ty - s.y) < 0.05) {
-        s.x = s.tx;
-        s.y = s.ty;
-        fanRafRef.current = null;
-        return;
-      }
-      fanRafRef.current = requestAnimationFrame(tick);
-    };
-    fanRafRef.current = requestAnimationFrame(tick);
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handleFanMove = (e) => {
-    if (!finePointer || reducedMotion || !fanContainerRef.current) return;
-    const rect = fanContainerRef.current.getBoundingClientRect();
-    fanStateRef.current.tx = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
-    fanStateRef.current.ty = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
-    runFanParallax();
-  };
-
-  const handleFanLeave = () => {
-    fanStateRef.current.tx = 0;
-    fanStateRef.current.ty = 0;
-    if (finePointer && !reducedMotion) {
-      runFanParallax();
-    }
-  };
-
-  const scrollToCollection = () => {
-    const el = document.getElementById('collection');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleDownloadPdf = async () => {
+    await downloadResumePdf();
+    setPdfDownloaded(true);
+    setTimeout(() => setPdfDownloaded(false), 2600);
   };
 
   return (
     <section
       id="top"
       ref={heroRef}
-      className="relative overflow-hidden border-b border-[#303030] bg-[#080808] bg-architectural-grid"
+      data-scroll-theme="theme-1"
+      className="relative border-b border-[var(--border-hairline)] bg-[var(--bg-page)] pb-12 pt-6 sm:pb-16 sm:pt-8 lg:px-10"
     >
-      {/* Subtle gold radial ambient vignette */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-[-8%] h-[480px] w-[480px] rounded-full bg-[#F5C400]/[0.07] blur-3xl"
-      />
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-0">
+        {/* 8-Column Swiss Hairline Grid (Reference A architecture) */}
+        <div className="swiss-grid-container grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8">
+          {/* ROW 1: Monogram, Crosshair Grid, Empty Breather, Portrait Cell, Year 2026, Vertical Discipline Label */}
+          <div
+            data-hero-cell
+            className="swiss-cell flex aspect-square flex-col justify-between p-3 sm:p-4"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+              SAXA
+            </span>
+            <span className="font-serif text-3xl italic text-[var(--ink-primary)] sm:text-4xl">
+              XIV
+            </span>
+          </div>
 
-      {/* Giant typographic background anchor */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-14 select-none overflow-hidden text-center font-display text-[21vw] font-bold leading-none tracking-tighter text-white/[0.024]"
-      >
-        SAXA XIV
-      </div>
+          <div data-hero-cell className="swiss-cell hidden aspect-square sm:block">
+            <CrosshairGridCell />
+          </div>
 
-      {/* Crisp Editorial HUD Metadata Rail */}
-      <div className="relative border-b border-[#222222] bg-[#0A0A0A]/80">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#A0A0A0] sm:px-6 lg:px-8">
-          <span className="text-[#F5C400]">
-            {String(collectedCount).padStart(2, '0')} / {totalCount} · EXPERIENCES COLLECTED
-          </span>
-          <span className="hidden sm:inline">
-            {PROFILE.brand} // {PROFILE.concept}
-          </span>
-          <span>{PROFILE.contact.location}</span>
-        </div>
-      </div>
+          <div
+            data-hero-cell
+            className="swiss-cell hidden aspect-square flex-col justify-end p-3 lg:flex"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              {String(collectedCount).padStart(2, '0')} / {totalCount}
+              <br />
+              Collected
+            </span>
+          </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left Monumental Editorial Display */}
-          <div className="lg:col-span-7">
-            <div data-hero-reveal className="mb-4 flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#F5C400]" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#B89A55]">
-                {PROFILE.portfolioLabel} · Edition XIV
-              </span>
-            </div>
+          <div data-hero-cell className="swiss-cell hidden aspect-square lg:block" />
 
-            <h1
-              data-hero-reveal
-              className="font-display text-5xl font-bold leading-[0.94] tracking-tight text-[#F5F5F5] sm:text-6xl lg:text-[5.2rem]"
+          {/* Kyle's Actual Portrait Cell */}
+          <div
+            data-hero-cell
+            className="swiss-cell group relative aspect-square overflow-hidden bg-[var(--bg-subtle)] p-2"
+          >
+            {portrait.isReal && portrait.src ? (
+              <img
+                src={portrait.src}
+                alt="Joshua Kyle C. Dimayuga portrait"
+                className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center font-serif text-2xl">
+                JKD
+              </div>
+            )}
+            <span className="absolute bottom-1.5 right-2 border border-black/15 bg-[#FFFFFF]/95 px-1.5 py-0.5 font-mono text-[8.5px] uppercase tracking-wider text-[#030303]">
+              PROFILE
+            </span>
+          </div>
+
+          {/* 2x2 Scrambling 2026 Cell (Reference A) */}
+          <div
+            data-hero-cell
+            aria-label="Portfolio year 2026"
+            className="swiss-cell hidden aspect-square grid-cols-2 grid-rows-2 sm:grid"
+          >
+            {digits.map((d, idx) => (
+              <div
+                key={idx}
+                className="flex items-center justify-center border-[0.5px] border-[var(--border-hairline)] font-mono text-sm text-[var(--ink-muted)]"
+              >
+                {d}
+              </div>
+            ))}
+          </div>
+
+          <div data-hero-cell className="swiss-cell hidden aspect-square lg:block">
+            <CrosshairGridCell />
+          </div>
+
+          {/* Vertical Rotated Role Cell (Reference A top-right cell) */}
+          <div
+            data-hero-cell
+            className="swiss-cell flex aspect-square min-h-[118px] items-center justify-center p-1 sm:min-h-0 sm:p-2"
+          >
+            <span
+              className="whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.14em] text-[var(--ink-secondary)] sm:text-[9.5px] sm:tracking-[0.2em]"
+              style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
             >
-              {PROFILE.owner.firstName}
-              <span className="block font-serif font-normal italic tracking-normal text-[#F5C400]">
-                {PROFILE.owner.lastName}
+              WEB · UI/UX · QA
+            </span>
+          </div>
+
+          {/* ROW 2: Monumental Mixed Upright/Italic Name H1 spanning full grid width */}
+          <div className="swiss-cell col-span-3 px-4 py-7 sm:col-span-6 sm:px-8 sm:py-10 lg:col-span-8 lg:px-10 lg:py-12">
+            <div className="overflow-hidden">
+              <p
+                data-hero-mask
+                className="mb-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--ink-muted)]"
+              >
+                {PROFILE.brand} — {PROFILE.concept} // {PROFILE.contact.location}
+              </p>
+            </div>
+            <h1 className="font-serif text-[clamp(2.85rem,7.8vw,6.9rem)] leading-[0.94] tracking-[-0.02em] text-[var(--ink-primary)]">
+              <span className="block overflow-hidden">
+                <span data-hero-mask className="block">
+                  J<span className="italic">o</span>sh<span className="italic">ua</span> K
+                  <span className="italic">yl</span>e
+                </span>
+              </span>
+              <span className="block overflow-hidden">
+                <span data-hero-mask className="block">
+                  C. D<span className="italic">ima</span>y<span className="italic">ug</span>a
+                </span>
               </span>
             </h1>
+          </div>
 
-            <div data-hero-reveal className="mt-6 max-w-xl space-y-2.5">
-              <p className="font-display text-xl font-semibold tracking-tight text-[#F5F5F5] sm:text-2xl">
-                {PROFILE.headlines.primary}
-              </p>
-              <p className="text-sm leading-relaxed text-[#A0A0A0] sm:text-base">
-                {PROFILE.headlines.secondary}
-              </p>
-              <p className="font-serif text-lg italic text-[#FFE082]">
+          {/* ROW 3: Editorial Statement + Actions (6 cols on lg) + Pixel Asterisk + Pixel Scroll Down */}
+          <div
+            data-hero-cell
+            className="swiss-cell col-span-3 flex flex-col justify-between p-5 sm:col-span-6 sm:p-7 lg:col-span-6"
+          >
+            <div className="max-w-2xl space-y-2">
+              <h2 className="font-serif text-3xl leading-tight text-[var(--ink-primary)] sm:text-4xl">
+                {PROFILE.headlines.primary}{' '}
+                <span className="italic text-[var(--ink-secondary)]">
+                  {PROFILE.headlines.secondary}
+                </span>
+              </h2>
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
                 “{PROFILE.headlines.tagline}”
               </p>
             </div>
 
-            {/* Primary Actions */}
-            <div data-hero-reveal className="mt-7 flex flex-wrap items-center gap-3">
-              <MagneticButton
+            {/* Required Primary Actions */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <button
                 type="button"
-                onClick={scrollToCollection}
-                className="inline-flex items-center gap-2 rounded border border-[#F5C400] bg-[#F5C400] px-5 py-3 font-display text-sm font-semibold tracking-wide text-[#080808] transition hover:bg-[#FFE082]"
+                onClick={() => scrollToSection('projects')}
+                className="inline-flex items-center gap-2 border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--bg-page)] transition hover:opacity-85"
               >
-                <span>Explore My Work</span>
-                <ArrowDownRight className="h-4 w-4" />
-              </MagneticButton>
+                <span>View My Work</span>
+                <ArrowDownRight className="h-3.5 w-3.5" />
+              </button>
 
-              <MagneticButton
+              <button
                 type="button"
-                onClick={() => openCard('the-credentials', null, 'expand', { bypassPack: true })}
-                className="inline-flex items-center gap-2 rounded border border-[#303030] bg-[#111111] px-5 py-3 font-display text-sm font-medium text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+                onClick={() => openCard('the-credentials', null, 'expand')}
+                className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-primary)] transition hover:border-[var(--ink-primary)]"
               >
-                <FileText className="h-4 w-4 text-[#F5C400]" />
+                <FileText className="h-3.5 w-3.5" />
                 <span>View Résumé</span>
-              </MagneticButton>
+              </button>
 
-              <MagneticButton
+              <button
                 type="button"
-                onClick={downloadResumePdf}
-                className="inline-flex items-center gap-2 rounded border border-[#303030] bg-transparent px-4 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#B89A55] transition hover:border-[#B89A55] hover:text-[#FFE082]"
+                onClick={handleDownloadPdf}
+                className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-primary)] transition hover:border-[#C99A00]"
               >
-                <Download className="h-4 w-4" />
-                <span>Download Résumé</span>
-              </MagneticButton>
-            </div>
+                <Download className="h-3.5 w-3.5 text-[#C99A00]" />
+                <span>{pdfDownloaded ? 'PDF Downloaded!' : 'Download Résumé'}</span>
+              </button>
 
-            {/* Architectural Ledger: Stats + Minimal Disciplines */}
-            <div data-hero-reveal className="mt-9 border-t border-[#262626] pt-6">
-              <div className="grid grid-cols-3 gap-4 sm:gap-6">
-                {PROFILE.stats.map((stat) => (
-                  <div key={stat.label} className="border-l border-[#303030] pl-3">
-                    <div className="font-display text-xl font-bold text-[#F5C400] sm:text-2xl">
-                      {stat.value}
-                    </div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A0A0A0]">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[11px] text-[#A0A0A0]">
-                {PROFILE.identities.map((role, idx) => (
-                  <span key={role} className="inline-flex items-center gap-2">
-                    <span className="text-[#D4D4D4]">{role}</span>
-                    {idx < PROFILE.identities.length - 1 && (
-                      <span aria-hidden="true" className="text-[#F5C400]/60">
-                        ·
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
+              <button
+                type="button"
+                onClick={() => scrollToSection('collection')}
+                className="inline-flex items-center gap-2 border border-[#C99A00] bg-[#F5C400]/15 px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#7D5E00] transition hover:bg-[#F5C400] hover:text-[#030303]"
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>Explore Collection</span>
+              </button>
             </div>
           </div>
 
-          {/* Right Interactive Fanned Collector Card Hand with Multi-Depth Parallax */}
+          {/* Pixel Asterisk Cell (Reference A motif) */}
           <div
-            ref={fanContainerRef}
-            className="hidden lg:col-span-5 lg:flex lg:flex-col lg:items-center"
-            onMouseMove={handleFanMove}
-            onMouseLeave={handleFanLeave}
+            data-hero-cell
+            className="swiss-cell hidden items-center justify-center p-4 lg:flex"
           >
-            <div className="relative flex h-[390px] w-full max-w-[380px] items-center justify-center">
-              {HERO_FAN_CARDS.map((item, idx) => {
-                const asset = getMediaAsset(item.filename);
-                return (
-                  <div
-                    key={item.slug}
-                    ref={(el) => {
-                      cardSlotRefs.current[idx] = el;
-                    }}
-                    data-hero-fan-card
-                    className="absolute flex items-center justify-center"
-                  >
-                    <button
-                      type="button"
-                      onClick={(e) =>
-                        openCard(item.slug, e.currentTarget.getBoundingClientRect(), 'expand', {
-                          bypassPack: true,
-                        })
-                      }
-                      aria-label={`Open ${item.title} experience card`}
-                      style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
-                      className={`card-chamfer group h-[320px] w-[224px] cursor-pointer overflow-hidden border border-[#B89A55]/75 bg-[#151515] p-1.5 text-left shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-300 hover:border-[#F5C400] ${item.restClass}`}
-                    >
-                      <div className="card-inner-chamfer flex h-full w-full flex-col justify-between border border-[#2B2B2B] bg-[#101010] p-2.5">
-                        <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.16em]">
-                          <span className="text-[#F5C400]">SAXA · {item.number}</span>
-                          <span className="text-[#B89A55]">{item.tab}</span>
-                        </div>
-                        <div className="my-2 flex-1 overflow-hidden rounded-sm border border-[#2A2A2A] bg-[#080808]">
-                          {asset.isReal && asset.src && (
-                            <img
-                              src={asset.src}
-                              alt={item.title}
-                              className={`h-full w-full object-cover ${item.position} transition duration-500 group-hover:scale-105`}
-                            />
-                          )}
-                        </div>
-                        <div className="flex items-baseline justify-between gap-1">
-                          <span className="font-display text-sm font-bold text-[#F5F5F5]">
-                            {item.title}
-                          </span>
-                          <span className="font-serif text-xs italic text-[#F5C400]">
-                            {item.serif}
-                          </span>
-                        </div>
-                      </div>
-                    </button>
-                  </div>
-                );
-              })}
+            <svg viewBox="0 0 64 64" className="h-12 w-12 text-[var(--ink-muted)]" aria-hidden="true">
+              <path
+                d="M30 8h4v48h-4zM8 30h48v4H8zM15 15l3 0 31 31-3 3-31-31zM46 15l3 3-31 31-3-3z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+
+          {/* Reference A Pixel Diagonal Scroll Down Cell */}
+          <button
+            data-hero-cell
+            type="button"
+            onClick={() => scrollToSection('projects')}
+            aria-label="Scroll Down to Projects"
+            className="swiss-cell group col-span-3 flex items-center justify-between gap-2 p-4 text-left transition hover:bg-[var(--bg-subtle)] sm:col-span-6 lg:col-span-1 lg:flex-col lg:justify-center"
+          >
+            <svg
+              viewBox="0 0 48 48"
+              className="h-10 w-10 text-[var(--ink-primary)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+              aria-hidden="true"
+            >
+              <path
+                d="M34 10h4v4h-4v-4zm-4 4h4v4h-4v-4zm-4 4h4v4h-4v-4zm-4 4h4v4h-4v-4zm-4 4h4v4h-4v-4zm-4 4h4v4h-4v-4zM10 18h4v20h20v-4H14V18h-4z"
+                fill="currentColor"
+              />
+            </svg>
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-secondary)]">
+              Scroll Down
+            </span>
+          </button>
+
+          {/* ROW 4: Statistics & 30-Second Recruiter Fast-Access Strip */}
+          {PROFILE.stats.map((stat) => (
+            <div
+              key={stat.label}
+              data-hero-cell
+              className="swiss-cell flex flex-col justify-center p-4 sm:col-span-2 lg:col-span-1"
+            >
+              <div className="font-serif text-3xl text-[var(--ink-primary)] sm:text-4xl">
+                {stat.value}
+              </div>
+              <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                {stat.label}
+              </div>
             </div>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A0A0A0]">
-              Interactive Hand · Select any card to inspect
-            </p>
+          ))}
+
+          <div
+            data-hero-cell
+            className="swiss-cell col-span-3 flex flex-col justify-center gap-2.5 p-4 sm:col-span-6 lg:col-span-5"
+          >
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
+              {PROFILE.identities.map((id, i) => (
+                <span key={id} className="inline-flex items-center gap-2">
+                  <span>{id}</span>
+                  {i < PROFILE.identities.length - 1 && (
+                    <span aria-hidden="true" className="opacity-35">
+                      /
+                    </span>
+                  )}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                Quick Open:
+              </span>
+              {[
+                { label: 'Tech Stack', slug: 'the-tech-arsenal' },
+                { label: 'BiteBalance', slug: 'bitebalance' },
+                { label: 'Techedify QA', slug: 'the-qa-tester' },
+                { label: 'Contact', slug: 'lets-connect' },
+              ].map((item) => (
+                <button
+                  key={item.slug}
+                  type="button"
+                  onClick={() => openCard(item.slug, null, 'expand')}
+                  className="border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ink-primary)] transition hover:border-[var(--ink-primary)] hover:bg-[var(--bg-page)]"
+                >
+                  {item.label} ↗
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

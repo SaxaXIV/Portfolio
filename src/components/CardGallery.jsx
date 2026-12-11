@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Crown, Filter, Grid3X3, Layers, RotateCcw, Sparkles } from 'lucide-react';
+import { Crown, Filter, Grid3X3, Layers, RotateCcw, Shuffle, Sparkles } from 'lucide-react';
 import { DISCIPLINE_FILTERS } from '../data/cards';
 import { useCollection } from '../context/CollectionContext';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -9,14 +9,13 @@ import ExperienceCard from './ExperienceCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Asymmetric spatial choreography inspired by curated collector exhibitions
 const DECK_CHOREOGRAPHY = [
-  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[2.2deg] lg:translate-y-0 lg:justify-self-start',
-  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[1.8deg] lg:translate-y-10 lg:justify-self-center',
-  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[1.4deg] lg:translate-y-4 lg:justify-self-end',
-  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[2.1deg] lg:translate-y-12 lg:justify-self-center',
-  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[1.9deg] lg:translate-y-2 lg:justify-self-start',
-  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[1.4deg] lg:translate-y-14 lg:justify-self-end',
+  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[2deg] lg:translate-y-0 lg:justify-self-start',
+  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[1.7deg] lg:translate-y-10 lg:justify-self-center',
+  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[1.3deg] lg:translate-y-4 lg:justify-self-end',
+  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[2deg] lg:translate-y-12 lg:justify-self-center',
+  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[1.8deg] lg:translate-y-2 lg:justify-self-start',
+  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[1.3deg] lg:translate-y-14 lg:justify-self-end',
 ];
 
 export default function CardGallery() {
@@ -25,6 +24,7 @@ export default function CardGallery() {
   const reducedMotion = useReducedMotion();
   const prevCountRef = useRef(null);
   const [pulseProgress, setPulseProgress] = useState(false);
+  const [shuffledOrder, setShuffledOrder] = useState(null);
 
   const {
     cards,
@@ -42,16 +42,30 @@ export default function CardGallery() {
     openGoldenCard,
   } = useCollection();
 
+  const orderedCards = useMemo(() => {
+    if (!shuffledOrder) return cards;
+    const byId = new Map(cards.map((c) => [c.id, c]));
+    return shuffledOrder.map((id) => byId.get(id)).filter(Boolean);
+  }, [cards, shuffledOrder]);
+
   const filteredCards = useMemo(() => {
-    return cards.filter((card) => {
+    return orderedCards.filter((card) => {
       const matchesDiscipline =
         activeFilter === 'All' || card.disciplines.includes(activeFilter);
       const matchesUncollected = !onlyUncollected || !collectedIds.includes(card.id);
       return matchesDiscipline && matchesUncollected;
     });
-  }, [cards, activeFilter, onlyUncollected, collectedIds]);
+  }, [orderedCards, activeFilter, onlyUncollected, collectedIds]);
 
-  // Brief shimmer pulse when collection count increments
+  const handleShuffle = () => {
+    const ids = cards.map((c) => c.id);
+    for (let i = ids.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    setShuffledOrder(ids);
+  };
+
   useEffect(() => {
     if (prevCountRef.current !== null && collectedCount > prevCountRef.current && !reducedMotion) {
       setPulseProgress(true);
@@ -63,7 +77,6 @@ export default function CardGallery() {
     return undefined;
   }, [collectedCount, reducedMotion]);
 
-  // Choreographed ScrollTrigger.batch wave entrances on scroll
   useEffect(() => {
     if (reducedMotion || !cardsContainerRef.current) return undefined;
     const ctx = gsap.context(() => {
@@ -80,19 +93,18 @@ export default function CardGallery() {
             opacity: 1,
             y: 0,
             duration: 0.52,
-            stagger: 0.055,
+            stagger: 0.05,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           });
         },
       });
 
-      // Fallback safety: ensure any card already above the fold is visible immediately
       ScrollTrigger.refresh();
     }, cardsContainerRef);
 
     return () => ctx.revert();
-  }, [reducedMotion, viewMode, activeFilter, onlyUncollected]);
+  }, [reducedMotion, viewMode, activeFilter, onlyUncollected, shuffledOrder]);
 
   const progressPct = Math.round((collectedCount / totalCount) * 100);
 
@@ -100,44 +112,35 @@ export default function CardGallery() {
     <section
       id="collection"
       ref={sectionRef}
+      data-scroll-theme="theme-collection"
       aria-labelledby="collection-heading"
-      className="relative overflow-hidden border-b border-[#303030] bg-[#080808] py-16 sm:py-24"
+      className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-page)] py-20 transition-colors duration-500 sm:py-28 lg:px-10"
     >
-      {/* Subtle architectural watermark behind gallery stream */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none sticky top-28 select-none text-center font-display text-[22vw] font-bold leading-none tracking-tighter text-white/[0.018]"
-      >
-        COLLECTION
-      </div>
-
-      <div className="relative z-10 mx-auto -mt-[14vw] max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Collection Header & Progress HUD */}
-        <div className="mb-8 flex flex-col gap-6 border-b border-[#303030] pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-0">
+        {/* Exhibition Header & Gold Progress Meter */}
+        <div className="mb-10 flex flex-col gap-6 border-b border-[var(--border-hairline)] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#B89A55]">
-              Collector Exhibition // XIV Cards
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+              ( COLLECTIBLE ARCHIVE // XIV CARDS )
             </p>
             <h2
               id="collection-heading"
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-5xl"
+              className="mt-2 font-serif text-4xl tracking-tight text-[var(--ink-primary)] sm:text-6xl"
             >
-              The Experience{' '}
-              <span className="font-serif font-normal italic text-[#F5C400]">Collection</span>
+              The Experience <span className="italic text-[#8A6800]">Collection</span>
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#A0A0A0]">
-              Each uncollected experience arrives sealed inside a foil pack. Slide the gold tear
-              strip right on any sealed card to rip it open, collect it, and inspect its dossier.
+            <p className="mt-2 max-w-2xl text-sm text-[var(--ink-secondary)]">
+              Each experience arrives inside a sealed foil pack. Slide the gold tear strip on any
+              card to rip it open, collect it, and inspect its dossier — or switch to Grid View.
             </p>
           </div>
 
-          {/* Progress Counter */}
-          <div className="w-full max-w-sm rounded-lg border border-[#303030] bg-[#111111]/95 p-4">
+          <div className="w-full max-w-sm border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4">
             <div className="mb-2 flex items-center justify-between font-mono text-xs">
-              <span className="uppercase tracking-[0.16em] text-[#A0A0A0]">
-                Collection Progress
+              <span className="uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                Archive Progress
               </span>
-              <span className="font-semibold text-[#F5C400]">
+              <span className="font-semibold text-[#8A6800]">
                 {String(collectedCount).padStart(2, '0')} / {totalCount} Experiences Collected
               </span>
             </div>
@@ -147,16 +150,16 @@ export default function CardGallery() {
               aria-valuemin={0}
               aria-valuemax={totalCount}
               aria-label="Experiences collected"
-              className="relative h-2 w-full overflow-hidden rounded-full bg-[#191919]"
+              className="relative h-2 w-full overflow-hidden bg-black/10"
             >
               <div
-                className="relative h-full overflow-hidden rounded-full bg-[#F5C400] transition-all duration-500 ease-out"
+                className="relative h-full overflow-hidden bg-[#C99A00] transition-all duration-500 ease-out"
                 style={{ width: `${progressPct}%` }}
               >
                 {pulseProgress && (
                   <span
                     aria-hidden="true"
-                    className="progress-gold-shimmer absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                    className="progress-gold-shimmer absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/80 to-transparent"
                   />
                 )}
               </div>
@@ -164,15 +167,15 @@ export default function CardGallery() {
           </div>
         </div>
 
-        {/* Controls Bar: Filters + View Mode Switch */}
-        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        {/* Filters + Shuffle + View Mode Controls */}
+        <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="Filter experiences by discipline"
             className="flex flex-wrap items-center gap-2"
           >
-            <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#A0A0A0]">
-              <Filter className="h-3.5 w-3.5 text-[#F5C400]" />
+            <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              <Filter className="h-3.5 w-3.5 text-[#C99A00]" />
               Filter:
             </span>
             {DISCIPLINE_FILTERS.map((filter) => {
@@ -183,10 +186,10 @@ export default function CardGallery() {
                   type="button"
                   onClick={() => setActiveFilter(filter)}
                   aria-pressed={active}
-                  className={`rounded border px-3 py-1.5 font-mono text-xs transition ${
+                  className={`border px-3 py-1.5 font-mono text-xs transition ${
                     active
-                      ? 'border-[#F5C400] bg-[#F5C400] font-semibold text-[#080808]'
-                      : 'border-[#303030] bg-[#111111] text-[#A0A0A0] hover:border-[#B89A55] hover:text-[#F5F5F5]'
+                      ? 'border-[#030303] bg-[#030303] font-semibold text-white'
+                      : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[#030303] hover:text-[#030303]'
                   }`}
                 >
                   {filter}
@@ -197,82 +200,113 @@ export default function CardGallery() {
               type="button"
               onClick={() => setOnlyUncollected((prev) => !prev)}
               aria-pressed={onlyUncollected}
-              className={`rounded border px-3 py-1.5 font-mono text-xs transition ${
+              className={`border px-3 py-1.5 font-mono text-xs transition ${
                 onlyUncollected
-                  ? 'border-[#FFE082] bg-[#FFE082]/15 text-[#FFE082]'
-                  : 'border-[#303030] bg-[#111111] text-[#A0A0A0] hover:border-[#B89A55] hover:text-[#F5F5F5]'
+                  ? 'border-[#C99A00] bg-[#F5C400] font-semibold text-[#030303]'
+                  : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[#C99A00]'
               }`}
             >
               Uncollected Only
             </button>
           </div>
 
-          <div
-            role="group"
-            aria-label="Layout view mode"
-            className="inline-flex self-start rounded border border-[#303030] bg-[#111111] p-1"
-          >
+          <div className="flex flex-wrap items-center gap-2 self-start">
             <button
               type="button"
-              onClick={() => setViewMode('deck')}
-              aria-pressed={viewMode === 'deck'}
-              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition ${
-                viewMode === 'deck'
-                  ? 'bg-[#F5C400] font-semibold text-[#080808]'
-                  : 'text-[#A0A0A0] hover:text-[#F5F5F5]'
-              }`}
+              onClick={handleShuffle}
+              className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-primary)] transition hover:border-[#C99A00]"
             >
-              <Layers className="h-3.5 w-3.5" />
-              Deck View
+              <Shuffle className="h-3.5 w-3.5 text-[#C99A00]" />
+              <span>Shuffle</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('grid')}
-              aria-pressed={viewMode === 'grid'}
-              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition ${
-                viewMode === 'grid'
-                  ? 'bg-[#F5C400] font-semibold text-[#080808]'
-                  : 'text-[#A0A0A0] hover:text-[#F5F5F5]'
-              }`}
+
+            {shuffledOrder && (
+              <button
+                type="button"
+                onClick={() => setShuffledOrder(null)}
+                className="border border-[var(--border-hairline)] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)] hover:text-[#030303]"
+              >
+                01–14 Order
+              </button>
+            )}
+
+            <div
+              role="group"
+              aria-label="Layout view mode"
+              className="inline-flex border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0.5"
             >
-              <Grid3X3 className="h-3.5 w-3.5" />
-              Grid View
-            </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('deck')}
+                aria-pressed={viewMode === 'deck'}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs uppercase tracking-wider transition ${
+                  viewMode === 'deck'
+                    ? 'bg-[#030303] font-semibold text-white'
+                    : 'text-[var(--ink-secondary)] hover:text-[#030303]'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" />
+                Deck View
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                aria-pressed={viewMode === 'grid'}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs uppercase tracking-wider transition ${
+                  viewMode === 'grid'
+                    ? 'bg-[#030303] font-semibold text-white'
+                    : 'text-[var(--ink-secondary)] hover:text-[#030303]'
+                }`}
+              >
+                <Grid3X3 className="h-3.5 w-3.5" />
+                Grid View
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Golden XIV Secret Banner */}
+        {/* Golden XIV Secret Reward Banner */}
         <div
-          className={`mb-12 rounded-lg border p-4 transition-colors duration-300 sm:p-5 ${
+          className={`mb-12 border p-4 transition-colors duration-300 sm:p-5 ${
             isGoldenUnlocked
-              ? 'border-[#F5C400] bg-gradient-to-r from-[#1A1506] via-[#221A07] to-[#111111]'
-              : 'border-[#303030] bg-[#111111]'
+              ? 'border-[#C99A00] bg-gradient-to-r from-[#1A1405] via-[#241B07] to-[#111111] text-white'
+              : 'border-[var(--border-strong)] bg-[var(--bg-surface)]'
           }`}
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <div
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded border transition-colors ${
+                className={`flex h-10 w-10 shrink-0 items-center justify-center border ${
                   isGoldenUnlocked
-                    ? 'border-[#F5C400] bg-[#F5C400] text-[#080808]'
-                    : 'border-[#303030] bg-[#191919] text-[#B89A55]'
+                    ? 'border-[#F5C400] bg-[#F5C400] text-[#030303]'
+                    : 'border-[#C99A00]/60 bg-[#FFF8DC] text-[#8A6800]'
                 }`}
               >
                 <Crown className="h-5 w-5" />
               </div>
               <div>
-                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em]">
-                  <span className={isGoldenUnlocked ? 'text-[#F5C400]' : 'text-[#B89A55]'}>
-                    {isGoldenUnlocked ? 'Legendary Reward Unlocked' : 'Secret Card · XIV / XIV'}
-                  </span>
-                </div>
-                <h3 className="mt-0.5 font-display text-lg font-bold text-[#F5F5F5]">
+                <span
+                  className={`font-mono text-[10.5px] uppercase tracking-[0.18em] ${
+                    isGoldenUnlocked ? 'text-[#F5C400]' : 'text-[#8A6800]'
+                  }`}
+                >
+                  {isGoldenUnlocked ? 'Legendary Reward Unlocked' : 'Secret Card · XIV / XIV'}
+                </span>
+                <h3
+                  className={`mt-0.5 font-serif text-2xl ${
+                    isGoldenUnlocked ? 'text-white' : 'text-[#030303]'
+                  }`}
+                >
                   {isGoldenUnlocked ? 'THE GOLDEN XIV is Ready' : 'Unlock THE GOLDEN XIV'}
                 </h3>
-                <p className="text-xs text-[#A0A0A0] sm:text-sm">
+                <p
+                  className={`text-xs sm:text-sm ${
+                    isGoldenUnlocked ? 'text-white/75' : 'text-[var(--ink-secondary)]'
+                  }`}
+                >
                   {isGoldenUnlocked
-                    ? 'You have collected all 14 experience cards. Open your collector edition card to download it as a PNG.'
-                    : `Collect all 14 experience cards (${totalCount - collectedCount} remaining) to reveal the downloadable Legendary Collector Edition card.`}
+                    ? 'All 14 experience cards collected. Open your collector edition card to download as a PNG.'
+                    : `Rip open all 14 experience packs (${totalCount - collectedCount} remaining) to unlock the metallic Golden XIV reward.`}
                 </p>
               </div>
             </div>
@@ -281,7 +315,7 @@ export default function CardGallery() {
               <button
                 type="button"
                 onClick={openGoldenCard}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded border border-[#FFE082] bg-[#F5C400] px-4 py-2.5 font-display text-sm font-semibold text-[#080808] transition hover:bg-[#FFE082]"
+                className="inline-flex shrink-0 items-center justify-center gap-2 border border-[#FFE082] bg-[#F5C400] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#030303] transition hover:bg-[#FFE082]"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>Open Golden XIV</span>
@@ -293,16 +327,16 @@ export default function CardGallery() {
         {/* Cards Display or Filtered Empty State */}
         <div ref={cardsContainerRef}>
           {filteredCards.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#303030] bg-[#111111] px-6 py-16 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B89A55]">
+            <div className="border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-16 text-center">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A6800]">
                 0 Matching Cards
               </p>
-              <h3 className="mt-2 font-display text-2xl font-bold text-[#F5F5F5]">
+              <h3 className="mt-2 font-serif text-3xl text-[#030303]">
                 No experiences match the active filter.
               </h3>
-              <p className="mx-auto mt-2 max-w-md text-sm text-[#A0A0A0]">
+              <p className="mx-auto mt-2 max-w-md text-sm text-[var(--ink-secondary)]">
                 {onlyUncollected
-                  ? 'You may have already collected every card in this category, or try clearing the filters to view the full XIV collection.'
+                  ? 'Every experience in this category has already been collected, or you can reset filters to browse all 14 cards.'
                   : 'Try selecting another discipline or returning to the full collection.'}
               </p>
               <button
@@ -311,7 +345,7 @@ export default function CardGallery() {
                   setActiveFilter('All');
                   setOnlyUncollected(false);
                 }}
-                className="mt-6 inline-flex items-center gap-2 rounded border border-[#F5C400] bg-[#F5C400] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080808] transition hover:bg-[#FFE082]"
+                className="mt-6 inline-flex items-center gap-2 border border-[#030303] bg-[#030303] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:opacity-85"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset Filters

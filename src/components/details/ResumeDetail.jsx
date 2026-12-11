@@ -35,33 +35,35 @@ export default function ResumeDetail({ card }) {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 text-[#030303]">
       {/* Header & Direct Actions */}
-      <div className="flex flex-col gap-5 rounded-xl border border-[#F5C400]/60 bg-[#111111] p-6 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-5 border border-black/15 bg-[#F7F6F2] p-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#F5C400]">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A6800]">
             Verified Credentials // PDF &amp; Interactive View
           </p>
-          <h3 className="mt-1 font-display text-2xl font-bold text-[#F5F5F5]">{name}</h3>
-          <p className="mt-1 font-serif text-lg italic text-[#FFE082]">{professionalTitle}</p>
+          <h3 className="mt-1 font-serif text-3xl font-normal tracking-tight text-[#030303]">
+            {name}
+          </h3>
+          <p className="mt-1 font-serif text-lg italic text-[#6B4E00]">{professionalTitle}</p>
         </div>
 
         <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
             onClick={scrollToSheet}
-            className="inline-flex items-center gap-2 rounded border border-[#303030] bg-[#191919] px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+            className="inline-flex items-center gap-2 border border-black/15 bg-[#FFFFFF] px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-[#030303] transition hover:border-[#030303]"
           >
-            <Eye className="h-4 w-4 text-[#F5C400]" />
+            <Eye className="h-4 w-4 text-[#8A6800]" />
             View Résumé
           </button>
 
           <button
             type="button"
             onClick={() => setFullscreenOpen(true)}
-            className="inline-flex items-center gap-2 rounded border border-[#303030] bg-[#191919] px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+            className="inline-flex items-center gap-2 border border-black/15 bg-[#FFFFFF] px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-[#030303] transition hover:border-[#030303]"
           >
-            <Maximize2 className="h-4 w-4 text-[#F5C400]" />
+            <Maximize2 className="h-4 w-4 text-[#8A6800]" />
             Fullscreen Preview
           </button>
 
@@ -69,7 +71,7 @@ export default function ResumeDetail({ card }) {
             type="button"
             onClick={handleDownloadPdf}
             disabled={downloadState === 'downloading'}
-            className="inline-flex items-center gap-2 rounded border border-[#F5C400] bg-[#F5C400] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#080808] transition hover:bg-[#FFE082] disabled:opacity-70"
+            className="inline-flex items-center gap-2 border border-[#030303] bg-[#030303] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] transition hover:border-[#F5C400] hover:bg-[#F5C400] hover:text-[#030303] disabled:opacity-70"
           >
             {downloadState === 'downloading' ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -94,44 +96,44 @@ export default function ResumeDetail({ card }) {
         {highlights.map((item) => (
           <div
             key={item}
-            className="flex items-start gap-2.5 rounded-lg border border-[#303030] bg-[#111111] p-4 text-sm text-[#E5E5E5]"
+            className="flex items-start gap-2.5 border border-black/15 bg-[#FFFFFF] p-4 text-sm text-[#333333]"
           >
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C400]" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6800]" />
             <span>{item}</span>
           </div>
         ))}
       </div>
 
       {/* Preview Sheet */}
-      <div ref={sheetRef} className="overflow-hidden rounded-xl border border-[#303030] bg-[#111111]">
-        <div className="flex items-center justify-between border-b border-[#303030] bg-[#161616] px-5 py-3 font-mono text-xs">
-          <span className="uppercase tracking-[0.16em] text-[#B89A55]">
+      <div ref={sheetRef} className="overflow-hidden border border-black/15 bg-[#FFFFFF]">
+        <div className="flex items-center justify-between border-b border-black/15 bg-[#F7F6F2] px-5 py-3 font-mono text-xs">
+          <span className="uppercase tracking-[0.16em] text-[#6B4E00]">
             {previewAsset.isReal ? 'Résumé Page Preview' : 'Résumé Document Preview'}
           </span>
           <a
             href={RESUME_PDF_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#F5C400] underline-offset-4 hover:underline"
+            className="font-semibold text-[#030303] underline underline-offset-4 hover:text-[#8A6800]"
           >
             Open PDF in New Tab
           </a>
         </div>
 
         {previewAsset.isReal && previewAsset.src ? (
-          <div className="bg-[#0B0B0B] p-4 sm:p-6">
+          <div className="bg-[#EFEEEB] p-4 sm:p-6">
             <button
               type="button"
               onClick={() => setFullscreenOpen(true)}
               aria-label="Open fullscreen résumé PDF preview"
-              className="group relative mx-auto block max-w-2xl overflow-hidden rounded-lg border border-[#303030] shadow-2xl"
+              className="group relative mx-auto block max-w-2xl overflow-hidden border border-black/15 bg-[#FFFFFF] shadow-xl"
             >
               <img
                 src={previewAsset.src}
                 alt="Résumé preview of Joshua Kyle C. Dimayuga"
                 className="h-auto w-full object-contain transition duration-300 group-hover:scale-[1.01]"
               />
-              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded border border-[#F5C400] bg-[#080808]/90 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#F5C400]">
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-black/20 bg-[#030303]/90 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FFE082]">
                 <Maximize2 className="h-3.5 w-3.5" />
                 Click for PDF Viewer
               </span>
@@ -139,9 +141,9 @@ export default function ResumeDetail({ card }) {
           </div>
         ) : (
           <div className="p-5 sm:p-6">
-            <div className="rounded-lg border border-[#303030] bg-[#0B0B0B] p-6">
-              <h4 className="font-display text-xl font-bold text-[#F5F5F5]">{name}</h4>
-              <p className="text-sm text-[#F5C400]">{professionalTitle}</p>
+            <div className="border border-black/15 bg-[#F7F6F2] p-6">
+              <h4 className="font-serif text-2xl text-[#030303]">{name}</h4>
+              <p className="text-sm text-[#6B4E00]">{professionalTitle}</p>
             </div>
           </div>
         )}
@@ -153,17 +155,17 @@ export default function ResumeDetail({ card }) {
           role="dialog"
           aria-modal="true"
           aria-label="Fullscreen résumé preview"
-          className="fixed inset-0 z-[80] flex flex-col bg-[#080808]/95 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[80] flex flex-col bg-[#030303]/95 p-4 backdrop-blur-md sm:p-6"
         >
           <div className="mb-4 flex items-center justify-between gap-4">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#F5C400]">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#FFE082]">
               Fullscreen Résumé Preview · {RESUME_DOWNLOAD_FILENAME}
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleDownloadPdf}
-                className="inline-flex items-center gap-1.5 rounded border border-[#F5C400] bg-[#F5C400] px-3 py-1.5 font-mono text-xs font-semibold text-[#080808]"
+                className="inline-flex items-center gap-1.5 rounded border border-[#F5C400] bg-[#F5C400] px-3 py-1.5 font-mono text-xs font-semibold text-[#030303]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>{downloadState === 'done' ? 'PDF Downloaded!' : 'Download PDF'}</span>
@@ -172,14 +174,14 @@ export default function ResumeDetail({ card }) {
                 type="button"
                 onClick={() => setFullscreenOpen(false)}
                 aria-label="Close fullscreen résumé preview"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#303030] bg-[#111111] text-[#F5F5F5] hover:border-[#F5C400] hover:text-[#F5C400]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#111111] text-[#F5F5F5] hover:border-[#F5C400] hover:text-[#F5C400]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div className="flex-1 overflow-hidden rounded-lg border border-[#303030] bg-[#111111]">
+          <div className="flex-1 overflow-hidden rounded-lg border border-white/15 bg-[#FFFFFF]">
             <iframe
               title="Joshua Kyle C. Dimayuga Résumé PDF"
               src={RESUME_PDF_PATH}

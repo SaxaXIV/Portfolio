@@ -10,9 +10,8 @@ export default function DeveloperDetail({ card }) {
   return (
     <div className="space-y-8">
       <div className="grid gap-6 md:grid-cols-12 md:items-start">
-        {/* Portrait or clean bespoke frame */}
         <div className="md:col-span-4">
-          <div className="overflow-hidden rounded-lg border border-[#303030] bg-[#111111]">
+          <div className="overflow-hidden border border-black/15 bg-[#F5F4F0] p-2">
             {portrait.isReal && portrait.src ? (
               <img
                 src={portrait.src}
@@ -20,47 +19,36 @@ export default function DeveloperDetail({ card }) {
                 className="aspect-[3/4] h-auto w-full object-cover object-top"
               />
             ) : (
-              <div className="flex aspect-[3/4] flex-col items-center justify-center p-6 text-center">
-                <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#F5C400] bg-[#191919] font-display text-2xl font-bold text-[#F5C400]">
-                  JKD
-                </div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#F5F5F5]">
-                  profile1.jpg
-                </p>
-                <p className="mt-2 text-xs text-[#A0A0A0]">
-                  Drop <code className="text-[#FFE082]">profile1.jpg</code> into{' '}
-                  <code className="text-[#FFE082]">src/assets/media/</code> to display your original
-                  portrait here.
-                </p>
+              <div className="flex aspect-[3/4] items-center justify-center font-serif text-3xl text-[#030303]">
+                JKD
               </div>
             )}
           </div>
         </div>
 
-        {/* Profile Summary & Personal Labels */}
         <div className="space-y-5 md:col-span-8">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B89A55]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A6800]">
               Card 01 // Profile Dossier
             </p>
-            <h3 className="mt-1 font-display text-2xl font-bold text-[#F5F5F5] sm:text-3xl">
+            <h3 className="mt-1 font-serif text-3xl text-[#030303] sm:text-4xl">
               {detail.name}
             </h3>
           </div>
 
-          <p className="text-sm leading-relaxed text-[#D4D4D4] sm:text-base">{detail.summary}</p>
+          <p className="text-sm leading-relaxed text-[#333333] sm:text-base">{detail.summary}</p>
 
           <div>
-            <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#A0A0A0]">
+            <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#717171]">
               Personal Labels
             </p>
             <div className="flex flex-wrap gap-2">
               {detail.personalLabels.map((label) => (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-1.5 rounded border border-[#B89A55]/60 bg-[#191919] px-3 py-1 font-mono text-xs text-[#FFE082]"
+                  className="inline-flex items-center gap-1.5 border border-[#C99A00]/50 bg-[#FFFDF4] px-3 py-1 font-mono text-xs text-[#030303]"
                 >
-                  <Award className="h-3.5 w-3.5 text-[#F5C400]" />
+                  <Award className="h-3.5 w-3.5 text-[#C99A00]" />
                   {label}
                 </span>
               ))}
@@ -69,9 +57,8 @@ export default function DeveloperDetail({ card }) {
         </div>
       </div>
 
-      {/* Key Competencies */}
       <div>
-        <h4 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-[#F5C400]">
+        <h4 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-[#717171]">
           Key Competencies
         </h4>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -80,15 +67,13 @@ export default function DeveloperDetail({ card }) {
             return (
               <div
                 key={comp.title}
-                className="rounded-lg border border-[#303030] bg-[#111111] p-4 transition hover:border-[#B89A55]"
+                className="border border-black/10 bg-[#F7F6F2] p-4 transition hover:border-black/30"
               >
                 <div className="mb-2 flex items-center gap-2">
-                  <Icon className="h-4 w-4 text-[#F5C400]" />
-                  <h5 className="font-display text-base font-semibold text-[#F5F5F5]">
-                    {comp.title}
-                  </h5>
+                  <Icon className="h-4 w-4 text-[#8A6800]" />
+                  <h5 className="font-serif text-xl text-[#030303]">{comp.title}</h5>
                 </div>
-                <p className="text-sm text-[#A0A0A0]">{comp.description}</p>
+                <p className="text-sm text-[#4A4A4A]">{comp.description}</p>
               </div>
             );
           })}

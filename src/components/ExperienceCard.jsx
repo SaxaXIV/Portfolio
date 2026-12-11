@@ -8,6 +8,15 @@ import CardVisual from './CardVisual';
 
 const RIP_THRESHOLD = 68;
 
+// Subtle per-card editorial stock surfaces harmonized with Reference A's palette
+const CARD_STOCK_BY_ID = {
+  4: 'bg-[#F4EDE2]', // Coffee Master warm latte paper
+  5: 'bg-[#191815] text-white', // Animator dark cel plate
+  6: 'bg-[#FAF5EB]', // QA Tester cream paper
+  8: 'bg-[#FDFBF5]', // BiteBalance paper
+  10: 'bg-[#F3F2EE]', // Beyond the Frames stone
+};
+
 export default function ExperienceCard({
   card,
   isCollected,
@@ -28,7 +37,6 @@ export default function ExperienceCard({
   const [isRipping, setIsRipping] = useState(false);
   const [nudgeHint, setNudgeHint] = useState(false);
 
-  // Reset inline rip state if collection is reset back to 00 / 14
   useEffect(() => {
     if (!isCollected) {
       setTearPct(0);
@@ -44,7 +52,7 @@ export default function ExperienceCard({
   const enableTilt = finePointer && !reducedMotion && !isRipping;
   const { elementRef: slabRef, handlers } = useCardTilt({
     enabled: enableTilt,
-    maxTilt: isCollected ? 9 : 6,
+    maxTilt: isCollected ? 8.5 : 5.5,
     liftY: -10,
     scale: 1.02,
     damping: 0.14,
@@ -151,11 +159,13 @@ export default function ExperienceCard({
       onOpen(card, rect, 'expand');
       return;
     }
-    // Sealed card body clicked without sliding: gently pulse & focus the top slide-to-rip seal
     setNudgeHint(true);
     trackRef.current?.focus();
     setTimeout(() => setNudgeHint(false), 900);
   };
+
+  const isDarkCard = card.id === 5;
+  const stockBg = CARD_STOCK_BY_ID[card.id] || 'bg-[#FFFFFF]';
 
   return (
     <article
@@ -173,11 +183,11 @@ export default function ExperienceCard({
         onPointerLeave={(e) => {
           if (!draggingRef.current) handlers.onPointerLeave(e);
         }}
-        className={`card-slab-3d card-chamfer card-stock-texture relative flex min-h-[470px] w-full flex-col overflow-hidden border bg-[#151515] p-2 text-left transition-colors duration-300 sm:min-h-[490px] ${
+        className={`card-slab-3d card-chamfer relative flex min-h-[470px] w-full flex-col overflow-hidden border bg-[#ECEAE4] p-2 text-left transition-colors duration-300 sm:min-h-[490px] ${
           isCollected
-            ? 'border-[#F5C400]/85'
-            : `${rarity.borderClass} hover:border-[#F5C400]`
-        } shadow-[0_22px_40px_rgba(0,0,0,0.65)]`}
+            ? 'border-[#C99A00] shadow-[0_20px_42px_rgba(201,154,0,0.18)]'
+            : `${rarity.borderClass} shadow-[0_18px_36px_rgba(0,0,0,0.09)] hover:border-[#C99A00]`
+        }`}
       >
         {/* Specular pointer light reflection */}
         <div
@@ -193,12 +203,15 @@ export default function ExperienceCard({
           />
         )}
 
-        {/* Inner Double-Bevel Frame */}
-        <div className="card-inner-chamfer relative flex w-full flex-1 flex-col justify-between border border-[#2C2C2C] bg-[#121212] p-3">
+        {/* Inner Double-Bevel Swiss Collector Card */}
+        <div
+          className={`card-inner-chamfer relative flex w-full flex-1 flex-col justify-between border p-3.5 ${
+            isDarkCard ? 'border-white/15' : 'border-black/10'
+          } ${stockBg}`}
+        >
           {/* OUTSIDE SEALED BOOSTER PACK CAP + INLINE SLIDE-TO-RIP TRACK (Uncollected Only) */}
           {!isCollected && (
             <div className="relative z-30 mb-2.5">
-              {/* Removable Top Foil Crimp Cap */}
               <div
                 ref={topCapRef}
                 style={{
@@ -208,11 +221,11 @@ export default function ExperienceCard({
                       ).toFixed(2)}deg)`
                     : undefined,
                 }}
-                className="rounded-t border border-b-0 border-[#F5C400]/65 bg-gradient-to-b from-[#2A220D] to-[#17130A] px-2.5 pb-1.5 pt-1.5 pr-16"
+                className="rounded-t border border-b-0 border-[#C99A00]/80 bg-gradient-to-b from-[#231C0A] to-[#141109] px-2.5 pb-1.5 pt-1.5 pr-16"
               >
                 <div
                   aria-hidden="true"
-                  className="mb-1 h-1.5 w-full rounded-sm opacity-45"
+                  className="mb-1 h-1.5 w-full rounded-sm opacity-55"
                   style={{
                     backgroundImage:
                       'repeating-linear-gradient(90deg, #F5C400 0px, #F5C400 2px, transparent 2px, transparent 6px)',
@@ -224,9 +237,8 @@ export default function ExperienceCard({
                 </div>
               </div>
 
-              {/* Interactive Tear Slider Directly on Card */}
               <div
-                className={`relative rounded-b border border-[#F5C400]/75 bg-[#090806] p-1 transition-shadow ${
+                className={`relative rounded-b border border-[#C99A00] bg-[#0B0A08] p-1 transition-shadow ${
                   nudgeHint ? 'shadow-[0_0_20px_rgba(245,196,0,0.55)] ring-1 ring-[#F5C400]' : ''
                 }`}
               >
@@ -249,7 +261,7 @@ export default function ExperienceCard({
                   onPointerUp={handleSliderPointerUp}
                   onPointerCancel={handleSliderPointerUp}
                   onKeyDown={handleSliderKeyDown}
-                  className="relative flex h-8 w-full touch-none cursor-grab items-center rounded-full border border-[#F5C400]/60 bg-[#14120B] px-1 active:cursor-grabbing"
+                  className="relative flex h-8 w-full touch-none cursor-grab items-center rounded-full border border-[#F5C400]/65 bg-[#16130B] px-1 active:cursor-grabbing"
                 >
                   <span className="pointer-events-none w-full pl-6 text-center font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#FFE082]">
                     {isRipping
@@ -263,7 +275,7 @@ export default function ExperienceCard({
                     style={{
                       left: `calc(${(tearPct / 100) * 78}% + 3px)`,
                     }}
-                    className="pointer-events-none absolute flex h-6 w-9 items-center justify-center rounded-full border border-[#FFE082] bg-[#F5C400] text-[#080808] shadow-[0_0_12px_rgba(245,196,0,0.45)]"
+                    className="pointer-events-none absolute flex h-6 w-9 items-center justify-center rounded-full border border-[#FFE082] bg-[#F5C400] text-[#030303] shadow-[0_0_12px_rgba(245,196,0,0.45)]"
                   >
                     <Scissors className="h-3 w-3" />
                   </div>
@@ -272,7 +284,7 @@ export default function ExperienceCard({
             </div>
           )}
 
-          {/* Card Main Body Button (Opens immediately when collected; nudges top rip slider when sealed) */}
+          {/* Card Main Body Button */}
           <button
             type="button"
             onClick={handleCardBodyClick}
@@ -283,15 +295,23 @@ export default function ExperienceCard({
             }
             className="relative z-10 flex flex-1 flex-col justify-between text-left focus-visible:outline-none"
           >
-            {/* Top Metallic Card Rail */}
+            {/* Top Editorial Rail */}
             <div className="mb-2 flex items-start justify-between gap-2">
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#F5C400]">
+                  <span
+                    className={`font-mono text-[10px] font-semibold tracking-[0.2em] ${
+                      isDarkCard ? 'text-[#F5C400]' : 'text-[#030303]'
+                    }`}
+                  >
                     SAXA·XIV
                   </span>
-                  <span className="text-[#404040]">/</span>
-                  <span className="font-mono text-[10px] font-medium text-[#F5F5F5]">
+                  <span className="opacity-30">/</span>
+                  <span
+                    className={`font-mono text-[10px] font-medium ${
+                      isDarkCard ? 'text-white/80' : 'text-[#4A4A4A]'
+                    }`}
+                  >
                     {card.number}
                   </span>
                 </div>
@@ -303,53 +323,87 @@ export default function ExperienceCard({
                 </span>
               </div>
 
-              <span className="pt-0.5 font-mono text-[9.5px] uppercase tracking-[0.15em] text-[#B89A55]">
+              <span
+                className={`pt-0.5 font-mono text-[9.5px] uppercase tracking-[0.15em] ${
+                  isDarkCard ? 'text-[#FFE082]' : 'text-[#595959]'
+                }`}
+              >
                 {card.tabLabel}
               </span>
             </div>
 
-            {/* Full-Bleed Artwork / Portrait Stage */}
-            <div className="relative flex-1 overflow-hidden rounded-sm border border-[#2B2B2B] bg-[#0B0B0B]">
+            {/* Artwork / Photography Frame */}
+            <div
+              className={`relative flex-1 overflow-hidden border ${
+                isDarkCard ? 'border-white/15 bg-[#0E0E0E]' : 'border-black/10 bg-[#F3F2EE]'
+              }`}
+            >
               <div className="card-artwork-parallax h-full w-full">
                 <CardVisual card={card} className="h-full w-full" />
               </div>
 
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1.5 top-1.5 h-2 w-2 border-l border-t border-[#F5C400]/60"
+                className="pointer-events-none absolute left-1.5 top-1.5 h-2 w-2 border-l border-t border-[#C99A00]/75"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-1.5 top-1.5 h-2 w-2 border-r border-t border-[#F5C400]/60"
+                className="pointer-events-none absolute right-1.5 top-1.5 h-2 w-2 border-r border-t border-[#C99A00]/75"
               />
             </div>
 
-            {/* Sculptural Title Plate & Collector Description */}
-            <div className="mt-3 space-y-1.5">
+            {/* Editorial Serif Title & Short Description */}
+            <div className="mt-3 space-y-1">
               <div className="flex items-baseline justify-between gap-2">
-                <h3 className="font-display text-xl font-bold leading-tight tracking-tight text-[#F5F5F5] transition-colors group-hover:text-[#FFE082]">
+                <h3
+                  className={`font-serif text-2xl leading-tight tracking-tight transition-colors ${
+                    isDarkCard
+                      ? 'text-white group-hover:text-[#F5C400]'
+                      : 'text-[#030303] group-hover:text-[#7D5E00]'
+                  }`}
+                >
                   {card.title}
                 </h3>
-                <span className="shrink-0 font-serif text-base italic text-[#F5C400]">
+                <span
+                  className={`shrink-0 font-serif text-base italic ${
+                    isDarkCard ? 'text-[#F5C400]' : 'text-[#8A6800]'
+                  }`}
+                >
                   {card.serifAccent}
                 </span>
               </div>
-              <p className="line-clamp-2 text-[11.5px] leading-relaxed text-[#A0A0A0]">
+              <p
+                className={`line-clamp-2 text-[11.5px] leading-relaxed ${
+                  isDarkCard ? 'text-white/75' : 'text-[#4A4A4A]'
+                }`}
+              >
                 {card.shortDescription}
               </p>
             </div>
 
-            {/* Physical Collector Footer Strip */}
-            <div className="mt-3 flex items-center justify-between border-t border-[#262626] pt-2.5 font-mono text-[9.5px] uppercase tracking-[0.16em]">
-              <span className="text-[#777777]">©2026 · {card.number}/14</span>
+            {/* Footer Strip */}
+            <div
+              className={`mt-3 flex items-center justify-between border-t pt-2.5 font-mono text-[9.5px] uppercase tracking-[0.16em] ${
+                isDarkCard ? 'border-white/15' : 'border-black/10'
+              }`}
+            >
+              <span className={isDarkCard ? 'text-white/75' : 'text-[#595959]'}>
+                ©2026 · {card.number}/14
+              </span>
 
               {isCollected ? (
-                <span className="inline-flex items-center gap-1 text-[#F5C400]">
+                <span
+                  className={`inline-flex items-center gap-1 font-semibold ${
+                    isDarkCard ? 'text-[#F5C400]' : 'text-[#8A6800]'
+                  }`}
+                >
                   <CheckCircle2 className="h-3 w-3" />
                   <span>Collected</span>
                 </span>
               ) : (
-                <span className="text-[#FFE082]">Sealed · Slide Above ↑</span>
+                <span className={isDarkCard ? 'text-[#FFE082]' : 'text-[#8A6800]'}>
+                  Sealed · Slide Above ↑
+                </span>
               )}
             </div>
           </button>

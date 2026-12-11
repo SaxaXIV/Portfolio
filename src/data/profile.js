@@ -56,13 +56,13 @@ export const PROFILE = {
 };
 
 export const DESIGN_TOKENS = [
-  { name: 'Main Background', hex: '#080808', role: 'Obsidian Canvas' },
-  { name: 'Secondary Surface', hex: '#111111', role: 'Charcoal Panels' },
-  { name: 'Card Surface', hex: '#191919', role: 'Collectible Frame' },
-  { name: 'Primary Gold', hex: '#F5C400', role: 'Emphasis & Progress' },
-  { name: 'Muted Gold', hex: '#B89A55', role: 'Rarity Trim & Labels' },
-  { name: 'Highlight Gold', hex: '#FFE082', role: 'Specular Sheen' },
-  { name: 'Primary Text', hex: '#F5F5F5', role: 'High-Contrast Copy' },
-  { name: 'Secondary Text', hex: '#A0A0A0', role: 'Metadata & Subcopy' },
-  { name: 'Hairline Border', hex: '#303030', role: 'Grid & Structural Frame' },
+  { name: 'Editorial Paper', hex: '#FFFFFF', role: 'Theme 1 · Hero, Projects, Footer' },
+  { name: 'Primary Ink', hex: '#030303', role: 'Typography & Hairlines' },
+  { name: 'Stone Surface', hex: '#EFEEEB', role: 'Theme 2 · Design & Craft' },
+  { name: 'Slate-Teal Ink', hex: '#2B5164', role: 'Theme 2 · Editorial Accent' },
+  { name: 'Warm Cream', hex: '#F2EBDE', role: 'Theme 3 · Engineering & QA' },
+  { name: 'Crimson Ink', hex: '#90211D', role: 'Theme 3 · Technical Accent' },
+  { name: 'Collector Stone', hex: '#F6F5F1', role: 'Exhibition Card Canvas' },
+  { name: 'Collector Gold', hex: '#C99A00', role: 'Rarity & Sealed Foil' },
+  { name: 'Golden XIV', hex: '#F5C400', role: 'Unlockable Reward & Progress' },
 ];

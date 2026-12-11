@@ -17,12 +17,12 @@ export default function HobbiesDetail({ card }) {
   const activeAsset = getMediaAsset(activeItem.imageFile);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#303030] pb-4">
-        <p className="text-sm text-[#A0A0A0]">
+    <div className="space-y-6 text-[#030303]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 pb-4">
+        <p className="text-sm text-[#4A4A4A]">
           Select an inventory subcard to inspect hobbies and creative fuel outside the IDE.
         </p>
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#B89A55]">
+        <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#8A6800]">
           4 / 4 Passive Traits
         </span>
       </div>
@@ -40,14 +40,14 @@ export default function HobbiesDetail({ card }) {
               type="button"
               onClick={() => setSelectedId(item.id)}
               aria-pressed={isSelected}
-              className={`group overflow-hidden rounded-lg border text-left transition ${
+              className={`group overflow-hidden border text-left transition ${
                 isSelected
-                  ? 'border-[#F5C400] bg-[#181409] shadow-[0_0_24px_rgba(245,196,0,0.14)]'
-                  : 'border-[#303030] bg-[#111111] hover:border-[#B89A55]'
+                  ? 'border-[#C99A00] bg-[#FFFDF5] shadow-md'
+                  : 'border-black/15 bg-[#FFFFFF] hover:border-black'
               }`}
             >
               {asset.isReal && asset.src && (
-                <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#2A2A2A] bg-[#080808]">
+                <div className="aspect-[16/9] w-full overflow-hidden border-b border-black/10 bg-[#EFEEEB]">
                   <img
                     src={asset.src}
                     alt={item.title}
@@ -58,13 +58,13 @@ export default function HobbiesDetail({ card }) {
               )}
               <div className="p-4 sm:p-5">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B89A55]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6B4E00]">
                     {item.slot}
                   </span>
-                  <Icon className={`h-4 w-4 ${isSelected ? 'text-[#F5C400]' : 'text-[#A0A0A0]'}`} />
+                  <Icon className={`h-4 w-4 ${isSelected ? 'text-[#8A6800]' : 'text-[#666666]'}`} />
                 </div>
-                <h4 className="font-display text-lg font-bold text-[#F5F5F5]">{item.title}</h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#A0A0A0]">{item.description}</p>
+                <h4 className="font-serif text-xl font-normal text-[#030303]">{item.title}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4A4A4A]">{item.description}</p>
               </div>
             </button>
           );
@@ -72,19 +72,19 @@ export default function HobbiesDetail({ card }) {
       </div>
 
       {/* Equipped Lore Summary */}
-      <div className="flex flex-col gap-4 rounded-lg border border-[#303030] bg-[#111111] p-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-4 border border-black/15 bg-[#F7F6F2] p-4 sm:flex-row sm:items-center">
         {activeAsset.isReal && activeAsset.src && (
           <img
             src={activeAsset.src}
             alt={activeItem.title}
-            className="h-20 w-28 shrink-0 rounded border border-[#303030] object-cover"
+            className="h-20 w-28 shrink-0 border border-black/15 object-cover"
           />
         )}
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F5C400]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A6800]">
             Equipped Trait // {activeItem.title}
           </p>
-          <p className="mt-1 font-serif text-lg italic text-[#FFE082]">{activeItem.description}</p>
+          <p className="mt-1 font-serif text-lg italic text-[#030303]">{activeItem.description}</p>
         </div>
       </div>
     </div>

@@ -116,16 +116,16 @@ export default function ContactDetail() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 text-[#030303]">
       {/* Headline & Intro */}
-      <div className="rounded-xl border border-[#303030] bg-[#111111] p-6">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#F5C400]">
+      <div className="border border-black/15 bg-[#F7F6F2] p-6">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8A6800]">
           Direct Channels
         </p>
-        <h3 className="mt-1 font-display text-2xl font-bold text-[#F5F5F5] sm:text-3xl">
+        <h3 className="mt-1 font-serif text-3xl font-normal tracking-tight text-[#030303] sm:text-4xl">
           {contact.headline}
         </h3>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A0A0A0] sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4A4A4A] sm:text-base">
           {contact.description}
         </p>
       </div>
@@ -134,62 +134,62 @@ export default function ContactDetail() {
         {/* Direct Contact Information */}
         <div className="space-y-4 lg:col-span-5">
           {/* Email with Click-to-Copy */}
-          <div className="rounded-lg border border-[#303030] bg-[#111111] p-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B89A55]">
+          <div className="border border-black/15 bg-[#FFFFFF] p-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6B4E00]">
               Email
             </p>
             <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
               <a
                 href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-2 font-mono text-xs text-[#F5F5F5] hover:text-[#F5C400] sm:text-sm"
+                className="inline-flex items-center gap-2 font-mono text-xs text-[#030303] hover:text-[#8A6800] sm:text-sm"
               >
-                <Mail className="h-4 w-4 text-[#F5C400]" />
+                <Mail className="h-4 w-4 text-[#8A6800]" />
                 {contact.email}
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 rounded border border-[#303030] bg-[#191919] px-2.5 py-1 font-mono text-[11px] text-[#FFE082] transition hover:border-[#F5C400]"
+                className="inline-flex items-center gap-1.5 border border-black/15 bg-[#F7F6F2] px-2.5 py-1 font-mono text-[11px] text-[#030303] transition hover:border-[#030303]"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#F5C400]" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-[#8A6800]" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copied ? 'Copied!' : 'Copy'}</span>
               </button>
             </div>
             {copied && (
-              <p role="status" className="mt-2 font-mono text-[11px] text-[#F5C400]">
+              <p role="status" className="mt-2 font-mono text-[11px] text-[#8A6800]">
                 Email address copied to clipboard.
               </p>
             )}
           </div>
 
           {/* Phone */}
-          <div className="rounded-lg border border-[#303030] bg-[#111111] p-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B89A55]">
+          <div className="border border-black/15 bg-[#FFFFFF] p-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6B4E00]">
               Phone
             </p>
             <a
               href={contact.phoneHref}
-              className="mt-1.5 inline-flex items-center gap-2 font-mono text-sm text-[#F5F5F5] hover:text-[#F5C400]"
+              className="mt-1.5 inline-flex items-center gap-2 font-mono text-sm text-[#030303] hover:text-[#8A6800]"
             >
-              <Phone className="h-4 w-4 text-[#F5C400]" />
+              <Phone className="h-4 w-4 text-[#8A6800]" />
               {contact.phoneDisplay}
             </a>
           </div>
 
           {/* Location */}
-          <div className="rounded-lg border border-[#303030] bg-[#111111] p-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B89A55]">
+          <div className="border border-black/15 bg-[#FFFFFF] p-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6B4E00]">
               Location
             </p>
-            <p className="mt-1.5 inline-flex items-center gap-2 text-sm text-[#F5F5F5]">
-              <MapPin className="h-4 w-4 text-[#F5C400]" />
+            <p className="mt-1.5 inline-flex items-center gap-2 text-sm text-[#030303]">
+              <MapPin className="h-4 w-4 text-[#8A6800]" />
               {contact.location}
             </p>
           </div>
 
           {/* Social Links */}
-          <div className="rounded-lg border border-[#303030] bg-[#111111] p-4">
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B89A55]">
+          <div className="border border-black/15 bg-[#FFFFFF] p-4">
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#6B4E00]">
               Profiles
             </p>
             <div className="space-y-2">
@@ -199,11 +199,11 @@ export default function ContactDetail() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded border border-[#262626] bg-[#161616] px-3 py-2 text-xs text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+                  className="flex items-center justify-between border border-black/10 bg-[#F7F6F2] px-3 py-2 text-xs text-[#030303] transition hover:border-[#030303]"
                 >
                   <span>
-                    <strong className="font-display">{social.label}</strong>{' '}
-                    <span className="font-mono text-[#A0A0A0]">{social.handle}</span>
+                    <strong className="font-sans font-semibold">{social.label}</strong>{' '}
+                    <span className="font-mono text-[#666666]">{social.handle}</span>
                   </span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
@@ -216,11 +216,11 @@ export default function ContactDetail() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="space-y-4 rounded-xl border border-[#303030] bg-[#111111] p-5 sm:p-6 lg:col-span-7"
+          className="space-y-4 border border-black/15 bg-[#F7F6F2] p-5 sm:p-6 lg:col-span-7"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#303030] pb-3">
-            <h4 className="font-display text-lg font-bold text-[#F5F5F5]">Send a Message</h4>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#A0A0A0]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 pb-3">
+            <h4 className="font-serif text-xl text-[#030303]">Send a Message</h4>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#666666]">
               {endpoint ? 'Direct API Connected' : 'Email-Client Fallback Mode'}
             </span>
           </div>
@@ -229,7 +229,7 @@ export default function ContactDetail() {
             <div>
               <label
                 htmlFor="contact-fullName"
-                className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-[#D4D4D4]"
+                className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-[#333333]"
               >
                 Full Name
               </label>
@@ -242,10 +242,10 @@ export default function ContactDetail() {
                 aria-invalid={Boolean(errors.fullName)}
                 aria-describedby={errors.fullName ? 'err-fullName' : undefined}
                 placeholder="Jane Recruiter"
-                className="w-full rounded border border-[#303030] bg-[#080808] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#606060] focus:border-[#F5C400] focus:outline-none"
+                className="w-full border border-black/20 bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#030303] placeholder-[#9A9A9A] focus:border-[#030303] focus:outline-none"
               />
               {errors.fullName && (
-                <p id="err-fullName" role="alert" className="mt-1 text-xs text-[#FFE082]">
+                <p id="err-fullName" role="alert" className="mt-1 text-xs text-[#90211D]">
                   {errors.fullName}
                 </p>
               )}
@@ -254,7 +254,7 @@ export default function ContactDetail() {
             <div>
               <label
                 htmlFor="contact-email"
-                className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-[#D4D4D4]"
+                className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-[#333333]"
               >
                 Email Address
               </label>
@@ -267,10 +267,10 @@ export default function ContactDetail() {
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'err-email' : undefined}
                 placeholder="jane@company.com"
-                className="w-full rounded border border-[#303030] bg-[#080808] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#606060] focus:border-[#F5C400] focus:outline-none"
+                className="w-full border border-black/20 bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#030303] placeholder-[#9A9A9A] focus:border-[#030303] focus:outline-none"
               />
               {errors.email && (
-                <p id="err-email" role="alert" className="mt-1 text-xs text-[#FFE082]">
+                <p id="err-email" role="alert" className="mt-1 text-xs text-[#90211D]">
                   {errors.email}
                 </p>
               )}
@@ -280,7 +280,7 @@ export default function ContactDetail() {
           <div>
             <label
               htmlFor="contact-subject"
-              className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-[#D4D4D4]"
+              className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-[#333333]"
             >
               Subject
             </label>
@@ -293,10 +293,10 @@ export default function ContactDetail() {
               aria-invalid={Boolean(errors.subject)}
               aria-describedby={errors.subject ? 'err-subject' : undefined}
               placeholder="Web Development / QA Opportunity"
-              className="w-full rounded border border-[#303030] bg-[#080808] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#606060] focus:border-[#F5C400] focus:outline-none"
+              className="w-full border border-black/20 bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#030303] placeholder-[#9A9A9A] focus:border-[#030303] focus:outline-none"
             />
             {errors.subject && (
-              <p id="err-subject" role="alert" className="mt-1 text-xs text-[#FFE082]">
+              <p id="err-subject" role="alert" className="mt-1 text-xs text-[#90211D]">
                 {errors.subject}
               </p>
             )}
@@ -305,7 +305,7 @@ export default function ContactDetail() {
           <div>
             <label
               htmlFor="contact-message"
-              className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-[#D4D4D4]"
+              className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-[#333333]"
             >
               Message
             </label>
@@ -318,10 +318,10 @@ export default function ContactDetail() {
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'err-message' : undefined}
               placeholder="Tell me about your team, timeline, or project..."
-              className="w-full rounded border border-[#303030] bg-[#080808] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#606060] focus:border-[#F5C400] focus:outline-none"
+              className="w-full border border-black/20 bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#030303] placeholder-[#9A9A9A] focus:border-[#030303] focus:outline-none"
             />
             {errors.message && (
-              <p id="err-message" role="alert" className="mt-1 text-xs text-[#FFE082]">
+              <p id="err-message" role="alert" className="mt-1 text-xs text-[#90211D]">
                 {errors.message}
               </p>
             )}
@@ -331,23 +331,23 @@ export default function ContactDetail() {
           {status !== 'idle' && status !== 'submitting' && statusMessage && (
             <div
               role="status"
-              className={`space-y-2 rounded border p-3 text-xs ${
+              className={`space-y-2 border p-3 text-xs ${
                 status === 'success'
-                  ? 'border-[#F5C400] bg-[#F5C400]/10 text-[#FFE082]'
+                  ? 'border-[#2B5164] bg-[#EFEEEB] text-[#030303]'
                   : status === 'fallback'
-                  ? 'border-[#B89A55] bg-[#1B160B] text-[#FFE082]'
-                  : 'border-[#B89A55] bg-[#1F1212] text-[#F5F5F5]'
+                  ? 'border-[#C99A00] bg-[#FFFDF5] text-[#6B4E00]'
+                  : 'border-[#90211D] bg-[#F2EBDE] text-[#90211D]'
               }`}
             >
               <div className="flex items-start gap-2.5">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C400]" />
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{statusMessage}</span>
               </div>
               {status === 'fallback' && (
                 <div className="flex flex-wrap gap-2 pl-6 pt-1">
                   <a
                     href={buildMailtoHref()}
-                    className="inline-flex items-center gap-1.5 rounded border border-[#F5C400] bg-[#F5C400] px-3 py-1 font-mono text-[11px] font-semibold text-[#080808]"
+                    className="inline-flex items-center gap-1.5 border border-[#030303] bg-[#030303] px-3 py-1 font-mono text-[11px] font-semibold text-[#FFFFFF] hover:border-[#F5C400] hover:bg-[#F5C400] hover:text-[#030303]"
                   >
                     <Mail className="h-3 w-3" />
                     Open Email Client
@@ -361,7 +361,7 @@ export default function ContactDetail() {
             <button
               type="submit"
               disabled={status === 'submitting' || status === 'loading'}
-              className="inline-flex items-center gap-2 rounded border border-[#F5C400] bg-[#F5C400] px-5 py-2.5 font-display text-sm font-semibold text-[#080808] transition hover:bg-[#FFE082] disabled:opacity-60"
+              className="inline-flex items-center gap-2 border border-[#030303] bg-[#030303] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] transition hover:border-[#F5C400] hover:bg-[#F5C400] hover:text-[#030303] disabled:opacity-60"
             >
               {status === 'submitting' || status === 'loading' ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -377,7 +377,7 @@ export default function ContactDetail() {
               </span>
             </button>
 
-            <p className="font-mono text-[11px] text-[#A0A0A0]">
+            <p className="font-mono text-[11px] text-[#666666]">
               {!endpoint && 'No form backend configured — uses mailto: fallback.'}
             </p>
           </div>

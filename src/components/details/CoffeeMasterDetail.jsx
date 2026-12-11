@@ -16,7 +16,7 @@ export default function CoffeeMasterDetail({ card }) {
     <div className="space-y-8">
       <div className="grid gap-6 md:grid-cols-12 md:items-start">
         <div className="md:col-span-5">
-          <div className="overflow-hidden rounded-lg border border-[#B89A55]/50 bg-[#14100C]">
+          <div className="overflow-hidden border border-black/15 bg-[#F4EDE2] p-2">
             {photo.isReal && photo.src ? (
               <img
                 src={photo.src}
@@ -24,37 +24,37 @@ export default function CoffeeMasterDetail({ card }) {
                 className="h-auto w-full object-cover object-top"
               />
             ) : (
-              <div className="flex aspect-[4/5] flex-col items-center justify-center p-6 text-center">
-                <Coffee className="h-9 w-9 text-[#F5C400]" />
+              <div className="flex aspect-[4/5] items-center justify-center">
+                <Coffee className="h-9 w-9 text-[#8A6800]" />
               </div>
             )}
           </div>
         </div>
 
         <div className="space-y-6 md:col-span-7">
-          <div className="rounded-lg border border-[#B89A55]/50 bg-gradient-to-br from-[#19130D] to-[#111111] p-5">
+          <div className="border border-[#C99A00]/50 bg-[#F7F1E5] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-[#F5C400]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-[#8A6800]">
                 <Award className="h-4 w-4" />
                 Certified Coffee Master
               </span>
-              <span className="font-mono text-xs text-[#B89A55]">{years}</span>
+              <span className="font-mono text-xs text-[#4A4A4A]">{years}</span>
             </div>
-            <h3 className="mt-2 font-display text-2xl font-bold text-[#F5F5F5]">{company}</h3>
-            <p className="font-serif text-lg italic text-[#FFE082]">{role}</p>
+            <h3 className="mt-2 font-serif text-3xl text-[#030303]">{company}</h3>
+            <p className="font-serif text-xl italic text-[#4A4A4A]">{role}</p>
           </div>
 
           <div>
-            <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#B89A55]">
+            <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#717171]">
               Achievements &amp; Responsibilities
             </h4>
             <ul className="space-y-3">
               {achievements.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-lg border border-[#303030] bg-[#111111] p-4 text-sm text-[#E5E5E5]"
+                  className="flex items-start gap-3 border border-black/10 bg-[#F7F6F2] p-4 text-sm text-[#222222]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C400]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C99A00]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -62,14 +62,14 @@ export default function CoffeeMasterDetail({ card }) {
           </div>
 
           <div>
-            <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#B89A55]">
+            <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#717171]">
               Transferable Skills
             </h4>
             <div className="flex flex-wrap gap-2">
               {transferableSkills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded border border-[#B89A55]/50 bg-[#1B150E] px-3 py-1.5 font-mono text-xs text-[#FFE082]"
+                  className="border border-black/15 bg-white px-3 py-1.5 font-mono text-xs text-[#030303]"
                 >
                   {skill}
                 </span>
@@ -79,21 +79,17 @@ export default function CoffeeMasterDetail({ card }) {
         </div>
       </div>
 
-      {/* Direct Value for IT, UI/UX & QA Teams */}
       {techTranslations.length > 0 && (
-        <div className="border-t border-[#303030] pt-6">
-          <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#F5C400]">
+        <div className="border-t border-black/10 pt-6">
+          <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#8A6800]">
             <Briefcase className="h-4 w-4" />
             <span>How This Translates to Engineering, Design &amp; QA Teams</span>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {techTranslations.map((item) => (
-              <div
-                key={item.skill}
-                className="rounded-lg border border-[#303030] bg-[#111111] p-4"
-              >
-                <h5 className="font-display text-sm font-bold text-[#FFE082]">{item.skill}</h5>
-                <p className="mt-2 text-xs leading-relaxed text-[#A0A0A0]">{item.application}</p>
+              <div key={item.skill} className="border border-black/10 bg-[#F7F6F2] p-4">
+                <h5 className="font-serif text-lg text-[#030303]">{item.skill}</h5>
+                <p className="mt-2 text-xs leading-relaxed text-[#4A4A4A]">{item.application}</p>
               </div>
             ))}
           </div>

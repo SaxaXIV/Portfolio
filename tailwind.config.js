@@ -4,24 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#080808',
-        charcoal: '#111111',
-        card: '#191919',
+        obsidian: '#030303',
+        charcoal: '#141414',
+        paper: '#FFFFFF',
+        stone: '#EFEEEB',
+        cream: '#F2EBDE',
         gold: {
-          DEFAULT: '#F5C400',
-          muted: '#B89A55',
+          DEFAULT: '#C99A00',
+          bright: '#F5C400',
+          muted: '#9D7B2F',
           highlight: '#FFE082',
         },
-        ink: {
-          primary: '#F5F5F5',
-          secondary: '#A0A0A0',
-        },
-        hairline: '#303030',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
     },

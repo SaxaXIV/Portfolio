@@ -1,30 +1,30 @@
 export const RARITY_CONFIG = {
   STANDARD: {
     label: 'STANDARD',
-    borderClass: 'border-[#303030]',
-    badgeClass: 'border-[#444444] bg-[#111111] text-[#D4D4D4]',
-    accentColor: '#A0A0A0',
+    borderClass: 'border-black/15',
+    badgeClass: 'border-black/20 bg-[#F4F3EF] text-[#333333]',
+    accentColor: '#333333',
     glowClass: '',
   },
   RARE: {
     label: 'RARE',
-    borderClass: 'border-[#B89A55]/70',
-    badgeClass: 'border-[#B89A55]/70 bg-[#B89A55]/15 text-[#FFE082]',
-    accentColor: '#B89A55',
-    glowClass: 'shadow-[0_0_24px_rgba(184,154,85,0.12)]',
+    borderClass: 'border-[#2B5164]/45',
+    badgeClass: 'border-[#2B5164]/40 bg-[#EFEEEB] text-[#2B5164]',
+    accentColor: '#2B5164',
+    glowClass: 'shadow-[0_14px_34px_rgba(43,81,100,0.09)]',
   },
   EPIC: {
     label: 'EPIC',
-    borderClass: 'border-[#F5C400]/80',
-    badgeClass: 'border-[#F5C400] bg-[#F5C400]/15 text-[#F5C400]',
-    accentColor: '#F5C400',
-    glowClass: 'shadow-[0_0_30px_rgba(245,196,0,0.18)]',
+    borderClass: 'border-[#C99A00]/75',
+    badgeClass: 'border-[#C99A00] bg-[#FFF8DC] text-[#7D5E00]',
+    accentColor: '#C99A00',
+    glowClass: 'shadow-[0_16px_38px_rgba(201,154,0,0.14)]',
   },
   LEGENDARY: {
     label: 'LEGENDARY',
-    borderClass: 'border-[#FFE082]',
-    badgeClass: 'border-[#FFE082] bg-[#F5C400] text-[#080808]',
-    accentColor: '#FFE082',
+    borderClass: 'border-[#F5C400]',
+    badgeClass: 'border-[#F5C400] bg-[#F5C400] text-[#030303]',
+    accentColor: '#F5C400',
     glowClass: 'shadow-[0_0_40px_rgba(245,196,0,0.28)]',
   },
 };
@@ -516,12 +516,13 @@ export const EXPERIENCE_CARDS = [
     detail: {
       project: 'SAXA XIV — The Experience Collection',
       summary:
-        'A personal portfolio designed from scratch with a premium black-and-gold aesthetic, smooth animations, interactive collectible cards, responsive design, and search engine optimization.',
+        'A personal portfolio pairing Swiss editorial typography, scroll-triggered theme transitions, and smooth Lenis motion with an interactive 14-card collectible trading-card archive and unlockable Golden XIV reward.',
       technologies: [
         'React',
         'Vite',
         'Tailwind CSS',
         'GSAP',
+        'Lenis',
         'JavaScript ES6+',
         'HTML5',
         'CSS3',
@@ -532,37 +533,37 @@ export const EXPERIENCE_CARDS = [
         {
           title: 'Design Inspiration',
           content:
-            'Inspired by tactile trading-card archives and editorial portfolio galleries, reimagined into a disciplined obsidian-and-gold system with subtle RPG inventory cues appropriate for engineering and design recruiters.',
+            'Combines Swiss editorial grid clarity, dynamic scroll-driven paper themes, and kinetic character typography with tactile trading-card pack ripping and collector progression.',
         },
         {
           title: 'Visual Identity',
           content:
-            'Built around the SAXA XIV brand (14 numbered cards representing XIV), chamfered collector card silhouettes, hairline architectural grids, and selective gold highlights.',
+            'Built around the SAXA XIV brand (14 numbered cards representing XIV), crisp 1px architectural hairline grids, layered photography reveals, and selective metallic gold reserved for collectible rarities.',
         },
         {
-          title: 'Typography & Color Palette',
+          title: 'Typography & Color System',
           content:
-            'Pairs Space Grotesk for geometric headings, Inter for clean body copy, Instrument Serif for editorial accents, and IBM Plex Mono for technical card indices—set against #080808, #111111, #191919, and #F5C400.',
+            'Pairs Instrument Serif (upright and italic Editorial display), DM Sans (neo-grotesque body), and IBM Plex Mono (technical indices) across paper white (#FFFFFF), stone slate (#EFEEEB / #2B5164), warm cream crimson (#F2EBDE / #90211D), and collector gold (#C99A00 / #F5C400).',
         },
         {
           title: 'Interaction Design',
           content:
-            'Mouse-responsive 3D card tilt and pointer-tracked foil sheen on fine-pointer desktops, deliberate click-to-collect progression persisted in localStorage, magnetic primary buttons, and an optional Web Audio feedback toggle.',
+            'Outside inline slide-to-rip sealed booster packs, inertial rAF 3D tilt, dynamic holographic light reflections, FLIP shared-element expansion, character-swap navigation links, and an optional Web Audio feedback toggle.',
         },
         {
           title: 'Responsive Layout',
           content:
-            'Curated overlapping deck layout and conventional grid view on desktop/tablet, transitioning to zero-overflow stacked cards and touch-safe controls down to 375px viewports.',
+            '8-column Swiss architectural grid and asymmetric 2-column project showcase on desktop, adapting cleanly to a mobile bottom glass navigation bar and single-column compositions down to 375px viewports.',
         },
         {
           title: 'Development Approach',
           content:
-            'Modular separation across profile data, 14 card schemas, auto-discovered local assets, React Context collection persistence, hash-synced detail routes with browser back-button support, and GSAP lifecycle cleanup.',
+            'Modular separation across profile data, 14 card schemas, auto-discovered local assets, React Context localStorage persistence, hash-synced detail routes with browser back-button support, and Lenis + GSAP ScrollTrigger cleanup.',
         },
         {
           title: 'Accessibility Considerations',
           content:
-            'Semantic landmarks, visible focus rings, keyboard focus trapping in dialogs, Escape-to-close, WCAG-safe contrast on dark and gold surfaces, and full prefers-reduced-motion support.',
+            'Semantic landmarks, visible focus rings, keyboard-accessible tear sliders, focus trapping in dialogs, Escape-to-close, high-contrast typography, and full prefers-reduced-motion support.',
         },
       ],
     },

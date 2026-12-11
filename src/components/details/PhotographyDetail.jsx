@@ -71,15 +71,15 @@ export default function PhotographyDetail({ card }) {
   }, [lightboxIdx, showPrev, showNext]);
 
   return (
-    <div className="space-y-6">
-      <p className="text-sm text-[#A0A0A0]">{intro}</p>
+    <div className="space-y-6 text-[#030303]">
+      <p className="text-sm text-[#4A4A4A]">{intro}</p>
 
       {/* Responsive Masonry Layout */}
       <div className="columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
         {galleryItems.map((item, idx) => (
           <figure
             key={item.id}
-            className="break-inside-avoid overflow-hidden rounded-lg border border-[#303030] bg-[#111111]"
+            className="break-inside-avoid overflow-hidden border border-black/15 bg-[#FFFFFF]"
           >
             <button
               type="button"
@@ -96,25 +96,25 @@ export default function PhotographyDetail({ card }) {
                 />
               ) : (
                 <div
-                  className={`flex w-full flex-col items-center justify-center bg-[#141414] p-6 text-center ${item.aspect}`}
+                  className={`flex w-full flex-col items-center justify-center bg-[#F7F6F2] p-6 text-center ${item.aspect}`}
                 >
-                  <Camera className="mb-3 h-8 w-8 text-[#F5C400]" />
-                  <p className="font-mono text-xs text-[#F5F5F5]">{item.filename}</p>
-                  <p className="mt-1 text-[11px] text-[#A0A0A0]">
+                  <Camera className="mb-3 h-8 w-8 text-[#8A6800]" />
+                  <p className="font-mono text-xs text-[#030303]">{item.filename}</p>
+                  <p className="mt-1 text-[11px] text-[#4A4A4A]">
                     Original personal photo slot (drop into <code>src/assets/media/</code>)
                   </p>
                 </div>
               )}
 
-              <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded border border-[#303030] bg-[#080808]/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[#FFE082] opacity-90 transition group-hover:border-[#F5C400]">
+              <span className="absolute right-3 top-3 inline-flex items-center gap-1 border border-black/15 bg-[#FFFFFF]/95 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[#030303] transition group-hover:border-[#030303]">
                 <Maximize2 className="h-3 w-3" />
                 Inspect
               </span>
             </button>
 
-            <figcaption className="border-t border-[#303030] p-3.5">
-              <p className="font-display text-sm font-semibold text-[#F5F5F5]">{item.title}</p>
-              <p className="mt-1 text-xs text-[#A0A0A0]">{item.caption}</p>
+            <figcaption className="border-t border-black/10 p-3.5">
+              <p className="font-sans text-sm font-semibold text-[#030303]">{item.title}</p>
+              <p className="mt-1 text-xs text-[#4A4A4A]">{item.caption}</p>
             </figcaption>
           </figure>
         ))}
@@ -126,10 +126,10 @@ export default function PhotographyDetail({ card }) {
           role="dialog"
           aria-modal="true"
           aria-label={`Lightbox: ${activePhoto.title}`}
-          className="fixed inset-0 z-[80] flex flex-col justify-between bg-[#080808]/95 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[80] flex flex-col justify-between bg-[#030303]/95 p-4 backdrop-blur-md sm:p-6"
         >
           <div className="flex items-center justify-between gap-4">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#B89A55]">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#FFE082]">
               {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
               {String(galleryItems.length).padStart(2, '0')} · {activePhoto.title}
             </span>
@@ -137,7 +137,7 @@ export default function PhotographyDetail({ card }) {
               type="button"
               onClick={() => setLightboxIdx(null)}
               aria-label="Close lightbox"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#303030] bg-[#111111] text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#111111] text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -148,12 +148,12 @@ export default function PhotographyDetail({ card }) {
               type="button"
               onClick={showPrev}
               aria-label="Previous photograph"
-              className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#303030] bg-[#111111]/90 text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+              className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#111111]/90 text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
 
-            <div className="flex max-h-[74vh] max-w-4xl items-center justify-center overflow-hidden rounded-lg border border-[#303030] bg-[#111111]">
+            <div className="flex max-h-[74vh] max-w-4xl items-center justify-center overflow-hidden border border-white/15 bg-[#111111]">
               {activePhoto.isReal && activePhoto.src ? (
                 <img
                   src={activePhoto.src}
@@ -163,10 +163,8 @@ export default function PhotographyDetail({ card }) {
               ) : (
                 <div className="flex h-80 w-80 flex-col items-center justify-center p-8 text-center sm:h-96 sm:w-[28rem]">
                   <Camera className="mb-4 h-12 w-12 text-[#F5C400]" />
-                  <p className="font-display text-lg font-bold text-[#F5F5F5]">
-                    {activePhoto.title}
-                  </p>
-                  <p className="mt-2 font-mono text-xs text-[#B89A55]">{activePhoto.filename}</p>
+                  <p className="font-serif text-xl text-[#F5F5F5]">{activePhoto.title}</p>
+                  <p className="mt-2 font-mono text-xs text-[#FFE082]">{activePhoto.filename}</p>
                   <p className="mt-2 text-xs text-[#A0A0A0]">
                     Add your original <code>{activePhoto.filename}</code> inside{' '}
                     <code>src/assets/media/</code> to display the full-resolution photograph here.
@@ -179,7 +177,7 @@ export default function PhotographyDetail({ card }) {
               type="button"
               onClick={showNext}
               aria-label="Next photograph"
-              className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#303030] bg-[#111111]/90 text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+              className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#111111]/90 text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

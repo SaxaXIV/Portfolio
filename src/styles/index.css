@@ -2,63 +2,160 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-main: #080808;
-  --bg-secondary: #111111;
-  --bg-card: #191919;
-  --gold-primary: #f5c400;
-  --gold-muted: #b89a55;
+:root,
+[data-theme='theme-1'] {
+  --bg-page: #ffffff;
+  --bg-surface: #fdfdfd;
+  --bg-subtle: #f7f7f6;
+  --ink-primary: #030303;
+  --ink-secondary: #4a4a4a;
+  --ink-muted: #595959;
+  --border-hairline: rgba(3, 3, 3, 0.085);
+  --border-strong: rgba(3, 3, 3, 0.18);
+  --accent-ink: #030303;
+  --gold-collector: #c99a00;
+  --gold-foil: #f5c400;
   --gold-highlight: #ffe082;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a0a0a0;
-  --border-subtle: #303030;
+}
+
+/* Reference A Theme 2: Warm Stone + Slate-Teal (Design & Creative Craft) */
+[data-theme='theme-2'] {
+  --bg-page: #efeeeb;
+  --bg-surface: #f6f5f4;
+  --bg-subtle: #e5e3de;
+  --ink-primary: #2b5164;
+  --ink-secondary: #264859;
+  --ink-muted: #385a6b;
+  --border-hairline: rgba(43, 81, 100, 0.12);
+  --border-strong: rgba(43, 81, 100, 0.25);
+  --accent-ink: #2b5164;
+}
+
+/* Reference A Theme 3: Warm Cream + Deep Crimson (Engineering & QA) */
+[data-theme='theme-3'] {
+  --bg-page: #f2ebde;
+  --bg-surface: #f9f6f0;
+  --bg-subtle: #eae0cf;
+  --ink-primary: #90211d;
+  --ink-secondary: #6f2623;
+  --ink-muted: #6e3330;
+  --border-hairline: rgba(144, 33, 29, 0.12);
+  --border-strong: rgba(144, 33, 29, 0.26);
+  --accent-ink: #90211d;
+}
+
+/* Warm Museum Stone for the Collectible Exhibition */
+[data-theme='theme-collection'] {
+  --bg-page: #f6f5f1;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eceae3;
+  --ink-primary: #111111;
+  --ink-secondary: #4a4a4a;
+  --ink-muted: #54524d;
+  --border-hairline: rgba(17, 17, 17, 0.09);
+  --border-strong: rgba(17, 17, 17, 0.22);
+  --accent-ink: #111111;
 }
 
 @layer base {
   html {
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: 'DM Sans', system-ui, sans-serif;
     overflow-x: clip;
+    transition:
+      background-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body {
-    background-color: var(--bg-main);
-    color: var(--text-primary);
+    background-color: transparent;
+    color: inherit;
     min-height: 100vh;
     overflow-x: clip;
   }
 
   :focus-visible {
-    outline: 2px solid var(--gold-primary);
+    outline: 2px solid #c99a00;
     outline-offset: 3px;
   }
 }
 
-/* Subtle architectural blueprint grid background */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(48, 48, 48, 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(48, 48, 48, 0.25) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* Swiss 1px Architectural Cell Framing (Reference A signature) */
+.swiss-cell {
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
 }
 
-/* Fine tactile obsidian stock texture */
-.card-stock-texture {
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.04) 0.75px, transparent 0),
-    linear-gradient(160deg, rgba(255, 224, 130, 0.04) 0%, transparent 40%, rgba(0, 0, 0, 0.35) 100%);
-  background-size: 14px 14px, 100% 100%;
+.swiss-grid-container {
+  box-shadow: 0 0 0 1px var(--border-hairline);
 }
 
-/* Chamfered physical trading-card notch geometry */
+/* Reference A Split-Character Hover Link Animation */
+.hover-char-wrap {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.hover-char-line {
+  display: inline-flex;
+}
+
+.hover-char-line.is-secondary {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.hover-char-glyph {
+  display: inline-block;
+  transition: transform 420ms cubic-bezier(0.76, 0, 0.24, 1);
+  transition-delay: calc(var(--char-idx, 0) * 18ms);
+}
+
+.hover-char-line.is-primary .hover-char-glyph {
+  transform: translateY(0%);
+}
+
+.hover-char-line.is-secondary .hover-char-glyph {
+  transform: translateY(112%);
+}
+
+.group:hover .hover-char-line.is-primary .hover-char-glyph,
+.hover-char-wrap:hover .hover-char-line.is-primary .hover-char-glyph,
+.group:focus-visible .hover-char-line.is-primary .hover-char-glyph,
+.hover-char-wrap:focus-visible .hover-char-line.is-primary .hover-char-glyph {
+  transform: translateY(-112%);
+}
+
+.group:hover .hover-char-line.is-secondary .hover-char-glyph,
+.hover-char-wrap:hover .hover-char-line.is-secondary .hover-char-glyph,
+.group:focus-visible .hover-char-line.is-secondary .hover-char-glyph,
+.hover-char-wrap:focus-visible .hover-char-line.is-secondary .hover-char-glyph {
+  transform: translateY(0%);
+}
+
+/* Spinning + crosshair cell icon on hover (Reference A hero) */
+.star-box-glyph {
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
+}
+
+.swiss-cell:hover .star-box-glyph {
+  transform: rotate(360deg);
+  opacity: 1 !important;
+}
+
+/* Reference B Collectible Card Chamfer & 3D Tilt */
 .card-chamfer {
   clip-path: polygon(
     0 14px,
     14px 0,
-    calc(100% - 92px) 0,
-    calc(100% - 76px) 17px,
-    100% 17px,
+    calc(100% - 88px) 0,
+    calc(100% - 72px) 16px,
+    100% 16px,
     100% calc(100% - 14px),
     calc(100% - 14px) 100%,
     14px 100%,
@@ -66,14 +163,13 @@
   );
 }
 
-/* Inner card border inset geometry */
 .card-inner-chamfer {
   clip-path: polygon(
     0 10px,
     10px 0,
-    calc(100% - 86px) 0,
-    calc(100% - 72px) 15px,
-    100% 15px,
+    calc(100% - 82px) 0,
+    calc(100% - 68px) 14px,
+    100% 14px,
     100% calc(100% - 10px),
     calc(100% - 10px) 100%,
     10px 100%,
@@ -81,7 +177,6 @@
   );
 }
 
-/* GPU-composited inertial 3D slab driven by useCardTilt CSS variables */
 .card-slab-3d {
   transform-style: preserve-3d;
   transform: perspective(1100px)
@@ -92,26 +187,16 @@
   will-change: transform;
 }
 
-/* Recessed inner artwork parallax opposing the card tilt */
 .card-artwork-parallax {
   transform: translate3d(calc(var(--tx, 0) * -6px), calc(var(--ty, 0) * -6px), 0) scale(1.03);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-/* GPU-composited elevation aura shifting slightly beneath tilted card */
-.card-elevation-aura {
-  transform: translate3d(calc(var(--tx, 0) * -10px), calc(var(--ty, 0) * -8px + 14px), 0)
-    scale(0.96);
-  opacity: calc(0.35 + var(--foil-opacity, 0) * 0.65);
-  will-change: transform, opacity;
-}
-
-/* Multi-layer physical trading-card glare + directional holographic reflection */
 .card-foil-sheen {
   background: radial-gradient(
     280px circle at var(--px, 50%) var(--py, 50%),
-    rgba(255, 224, 130, 0.25),
+    rgba(255, 224, 130, 0.26),
     rgba(245, 196, 0, 0.08) 40%,
     transparent 74%
   );
@@ -124,21 +209,21 @@
       var(--foil-angle, 122deg),
       transparent 0px,
       transparent 11px,
-      rgba(245, 196, 0, 0.045) 12px,
-      rgba(255, 224, 130, 0.085) 15px,
+      rgba(201, 154, 0, 0.055) 12px,
+      rgba(255, 224, 130, 0.11) 15px,
       transparent 18px
     ),
     linear-gradient(
       var(--foil-angle, 122deg),
       transparent 15%,
-      rgba(245, 196, 0, 0.1) 34%,
-      rgba(255, 224, 130, 0.2) 48%,
+      rgba(245, 196, 0, 0.12) 34%,
+      rgba(255, 224, 130, 0.22) 48%,
       rgba(184, 154, 85, 0.09) 62%,
       transparent 82%
     );
   background-size: 100% 100%, 240% 240%;
   background-position: 0 0, var(--px, 50%) var(--py, 50%);
-  opacity: calc(0.28 + var(--foil-opacity, 0) * 0.68);
+  opacity: calc(0.24 + var(--foil-opacity, 0) * 0.72);
 }
 
 @keyframes goldSweep {
@@ -167,10 +252,35 @@
   animation: progressShimmer 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@keyframes goldSparkleFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.25);
+    opacity: 0.9;
+  }
+}
+
+.golden-particle {
+  animation: goldSparkleFloat var(--dur, 3.2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none !important;
+  }
   .golden-sweep-line,
-  .progress-gold-shimmer {
+  .progress-gold-shimmer,
+  .golden-particle {
     animation: none !important;
+  }
+  .hover-char-glyph,
+  .star-box-glyph {
+    transition: none !important;
   }
   .card-slab-3d,
   .card-artwork-parallax {
@@ -184,21 +294,29 @@
   }
 }
 
-/* Custom subtle dark scrollbar */
+/* Subtle editorial scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b2b2b;
+  background: rgba(17, 17, 17, 0.25);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b89a55;
+  background: #c99a00;
 }
