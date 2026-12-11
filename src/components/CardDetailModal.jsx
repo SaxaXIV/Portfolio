@@ -116,10 +116,11 @@ export default function CardDetailModal() {
           { opacity: 1, duration: 0.24, ease: 'power2.out', clearProps: 'opacity' }
         );
 
+        const isMobileSheet = typeof window !== 'undefined' && window.innerWidth < 640;
         const origin = transitionMeta?.originRect;
         const target = dialogRef.current.getBoundingClientRect();
 
-        if (origin && target.width > 0 && target.height > 0) {
+        if (!isMobileSheet && origin && target.width > 0 && target.height > 0) {
           const originCx = origin.left + origin.width / 2;
           const originCy = origin.top + origin.height / 2;
           const targetCx = target.left + target.width / 2;
@@ -286,7 +287,7 @@ export default function CardDetailModal() {
   return (
     <div
       ref={backdropRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/70 p-2 backdrop-blur-md sm:p-5"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#030303]/70 p-0 backdrop-blur-md sm:items-center sm:p-5"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) {
           handleClose();
@@ -299,7 +300,7 @@ export default function CardDetailModal() {
         aria-modal="true"
         aria-labelledby="detail-modal-title"
         tabIndex={-1}
-        className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden border border-black/15 bg-[#FFFFFF] text-[#030303] shadow-[0_32px_90px_rgba(0,0,0,0.32)] outline-none"
+        className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-black/15 bg-[#FFFFFF] text-[#030303] shadow-[0_32px_90px_rgba(0,0,0,0.32)] outline-none sm:max-h-[94vh] sm:rounded-none"
       >
         {/* Top Docked Physical Mini-Card Chrome (Reference B detail header in Reference A palette) */}
         <div className="relative border-b border-black/10 bg-[#F7F6F2] px-4 py-4 sm:px-7">
@@ -354,7 +355,7 @@ export default function CardDetailModal() {
                 </div>
                 <h2
                   id="detail-modal-title"
-                  className="mt-1 truncate font-serif text-2xl tracking-tight text-[#030303] sm:text-4xl"
+                  className="mt-1 line-clamp-2 font-serif text-2xl leading-tight tracking-tight text-[#030303] sm:truncate sm:text-4xl"
                 >
                   {activeCard.title}{' '}
                   <span className="italic text-[#8A6800]">— {activeCard.serifAccent}</span>
@@ -367,7 +368,7 @@ export default function CardDetailModal() {
                 type="button"
                 onClick={handleCopyShareUrl}
                 aria-label="Copy shareable link to this card"
-                className="inline-flex items-center gap-1.5 border border-black/15 bg-white px-3 py-1.5 font-mono text-[11px] text-[#4A4A4A] transition hover:border-[#030303] hover:text-[#030303]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 border border-black/15 bg-white px-3 py-1.5 font-mono text-[11px] text-[#4A4A4A] transition hover:border-[#030303] hover:text-[#030303] active:scale-95 sm:min-h-0 sm:min-w-0"
               >
                 {linkCopied ? (
                   <Check className="h-3.5 w-3.5 text-[#C99A00]" />
@@ -381,7 +382,7 @@ export default function CardDetailModal() {
                 type="button"
                 onClick={handleClose}
                 aria-label="Close card detail dialog"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/20 bg-white text-[#030303] transition hover:bg-[#030303] hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-black/20 bg-white text-[#030303] transition hover:bg-[#030303] hover:text-white active:scale-95 sm:h-9 sm:w-9"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -395,12 +396,15 @@ export default function CardDetailModal() {
         </div>
 
         {/* Bottom Prev / Next Card Bar */}
-        <div className="flex items-center justify-between gap-3 border-t border-black/10 bg-[#F7F6F2] px-4 py-3 sm:px-7">
+        <div
+          className="flex items-center justify-between gap-2 border-t border-black/10 bg-[#F7F6F2] px-3 py-3 sm:gap-3 sm:px-7"
+          style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+        >
           {prevCard && (
             <button
               type="button"
               onClick={() => openCard(prevCard, null, 'prev')}
-              className="inline-flex min-w-0 items-center gap-2 border border-black/15 bg-white px-3.5 py-2 text-left font-mono text-xs text-[#030303] transition hover:border-[#030303]"
+              className="inline-flex min-h-[44px] min-w-0 flex-1 items-center gap-2 border border-black/15 bg-white px-3 py-2 text-left font-mono text-xs text-[#030303] transition hover:border-[#030303] active:scale-[0.98] sm:flex-initial sm:px-3.5"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">
@@ -413,7 +417,7 @@ export default function CardDetailModal() {
             <button
               type="button"
               onClick={() => openCard(nextCard, null, 'next')}
-              className="inline-flex min-w-0 items-center gap-2 border border-[#030303] bg-[#030303] px-3.5 py-2 text-right font-mono text-xs text-white transition hover:opacity-85"
+              className="inline-flex min-h-[44px] min-w-0 flex-1 items-center justify-end gap-2 border border-[#030303] bg-[#030303] px-3 py-2 text-right font-mono text-xs text-white transition hover:opacity-85 active:scale-[0.98] sm:flex-initial sm:px-3.5"
             >
               <span className="truncate">
                 Next: {nextCard.number} · {nextCard.title}

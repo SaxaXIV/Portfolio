@@ -138,6 +138,15 @@ export default function Hero({ ready = true }) {
         clearProps: 'opacity',
       });
 
+      gsap.from('[data-mobile-hero-reveal]', {
+        y: 18,
+        opacity: 0,
+        duration: 0.62,
+        stagger: 0.06,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
       // Reference A social/portrait color entrance flash -> settle grayscale
       gsap.fromTo(
         '[data-hero-color-flash]',
@@ -544,7 +553,7 @@ export default function Hero({ ready = true }) {
         {/* ==================== MOBILE & TABLET (< lg): INTENTIONAL 3-COLUMN SWISS COMPOSITION ==================== */}
         <div className="lg:hidden">
           <div className="swiss-grid-container grid grid-cols-3">
-            <div className="swiss-cell flex aspect-square flex-col justify-between p-3">
+            <div data-mobile-hero-reveal className="swiss-cell flex aspect-square flex-col justify-between p-3">
               <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
                 SAXA
               </span>
@@ -553,9 +562,10 @@ export default function Hero({ ready = true }) {
 
             <button
               type="button"
+              data-mobile-hero-reveal
               onClick={(e) => handleOpenCardTransition('the-developer', '01 · THE DEVELOPER', e)}
               aria-label="Open Card 01 The Developer profile"
-              className="swiss-cell relative aspect-square overflow-hidden p-2"
+              className="swiss-cell relative aspect-square overflow-hidden p-2 transition-transform active:scale-95"
             >
               {portrait.isReal && portrait.src ? (
                 <img
@@ -573,7 +583,7 @@ export default function Hero({ ready = true }) {
               </span>
             </button>
 
-            <div className="swiss-cell flex aspect-square min-h-[118px] items-center justify-center p-1">
+            <div data-mobile-hero-reveal className="swiss-cell flex aspect-square min-h-[118px] items-center justify-center p-1">
               <span
                 className="whitespace-nowrap font-mono text-[8.5px] uppercase tracking-[0.16em] text-[var(--ink-secondary)]"
                 style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
@@ -583,23 +593,23 @@ export default function Hero({ ready = true }) {
             </div>
 
             <div className="swiss-cell col-span-3 px-4 py-7 sm:px-6">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+              <p data-mobile-hero-reveal className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
                 {PROFILE.brand} — {PROFILE.contact.location} // 2026
               </p>
-              <h1 className="font-serif text-[clamp(2.8rem,10.5vw,4.5rem)] leading-[0.94] tracking-[-0.03em] text-[var(--ink-primary)]">
+              <h1 data-mobile-hero-reveal className="font-serif text-[clamp(2.8rem,10.5vw,4.5rem)] leading-[0.94] tracking-[-0.03em] text-[var(--ink-primary)]">
                 J<span className="italic">o</span>sh<span className="italic">ua</span> K
                 <span className="italic">yl</span>e
                 <br />
                 C. D<span className="italic">ima</span>y<span className="italic">ug</span>a
               </h1>
-              <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p data-mobile-hero-reveal className="mt-4 max-w-md font-sans text-sm leading-relaxed text-[var(--ink-secondary)]">
                 <strong className="font-medium text-[var(--ink-primary)]">
                   {PROFILE.primaryHeadline}
                 </strong>{' '}
                 {PROFILE.secondaryHeadline}
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div data-mobile-hero-reveal className="mt-4 flex flex-wrap gap-2">
                 {PROFILE.stats.map((stat) => (
                   <span
                     key={stat.label}
@@ -610,11 +620,11 @@ export default function Hero({ ready = true }) {
                 ))}
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              <div data-mobile-hero-reveal className="mt-5 flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={(e) => scrollToSection('projects', 'SELECTED WORK', e)}
-                  className="inline-flex items-center gap-1.5 bg-[#030303] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFFFFF]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 bg-[#030303] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFFFFF] transition-transform active:scale-95"
                 >
                   <span>View My Work</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -622,14 +632,14 @@ export default function Hero({ ready = true }) {
                 <button
                   type="button"
                   onClick={(e) => handleOpenCardTransition('the-credentials', '12 · THE CREDENTIALS', e)}
-                  className="border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-primary)]"
+                  className="min-h-[44px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-primary)] transition-transform active:scale-95"
                 >
                   View Résumé
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-primary)]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-primary)] transition-transform active:scale-95"
                 >
                   <Download className="h-3.5 w-3.5 text-[#C99A00]" />
                   <span>{pdfDownloaded ? 'Downloaded!' : 'Download PDF'}</span>

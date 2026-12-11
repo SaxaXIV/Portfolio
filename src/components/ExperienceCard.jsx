@@ -183,7 +183,7 @@ export default function ExperienceCard({
         onPointerLeave={(e) => {
           if (!draggingRef.current) handlers.onPointerLeave(e);
         }}
-        className={`card-slab-3d card-chamfer relative flex min-h-[470px] w-full flex-col overflow-hidden border bg-[#ECEAE4] p-2 text-left transition-colors duration-300 sm:min-h-[490px] ${
+        className={`card-slab-3d card-chamfer relative flex min-h-[410px] w-full flex-col overflow-hidden border bg-[#ECEAE4] p-2 text-left transition-colors duration-300 sm:min-h-[480px] ${
           isCollected
             ? 'border-[#C99A00] shadow-[0_20px_42px_rgba(201,154,0,0.18)]'
             : `${rarity.borderClass} shadow-[0_18px_36px_rgba(0,0,0,0.09)] hover:border-[#C99A00]`
@@ -261,9 +261,9 @@ export default function ExperienceCard({
                   onPointerUp={handleSliderPointerUp}
                   onPointerCancel={handleSliderPointerUp}
                   onKeyDown={handleSliderKeyDown}
-                  className="relative flex h-8 w-full touch-none cursor-grab items-center rounded-full border border-[#F5C400]/65 bg-[#16130B] px-1 active:cursor-grabbing"
+                  className="relative flex h-10 w-full touch-none cursor-grab items-center rounded-full border border-[#F5C400]/65 bg-[#16130B] px-1 active:cursor-grabbing sm:h-8"
                 >
-                  <span className="pointer-events-none w-full pl-6 text-center font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#FFE082]">
+                  <span className="pointer-events-none w-full pl-8 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFE082] sm:pl-6 sm:text-[9.5px]">
                     {isRipping
                       ? 'RIPPED OPEN!'
                       : nudgeHint
@@ -273,11 +273,11 @@ export default function ExperienceCard({
 
                   <div
                     style={{
-                      left: `calc(${(tearPct / 100) * 78}% + 3px)`,
+                      left: `calc(${(tearPct / 100) * 76}% + 3px)`,
                     }}
-                    className="pointer-events-none absolute flex h-6 w-9 items-center justify-center rounded-full border border-[#FFE082] bg-[#F5C400] text-[#030303] shadow-[0_0_12px_rgba(245,196,0,0.45)]"
+                    className="pointer-events-none absolute flex h-8 w-11 items-center justify-center rounded-full border border-[#FFE082] bg-[#F5C400] text-[#030303] shadow-[0_0_12px_rgba(245,196,0,0.45)] sm:h-6 sm:w-9"
                   >
-                    <Scissors className="h-3 w-3" />
+                    <Scissors className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
                   </div>
                 </div>
               </div>
@@ -293,7 +293,7 @@ export default function ExperienceCard({
                 ? `Inspect ${card.title} (${card.number} of 14, ${rarity.label}, Collected)`
                 : `${card.title} (${card.number} of 14, Sealed Pack — use the Slide to Rip bar above to collect and open)`
             }
-            className="relative z-10 flex flex-1 flex-col justify-between text-left focus-visible:outline-none"
+            className="relative z-10 flex flex-1 flex-col justify-between text-left transition-transform duration-150 active:scale-[0.985] focus-visible:outline-none"
           >
             {/* Top Editorial Rail */}
             <div className="mb-2 flex items-start justify-between gap-2">

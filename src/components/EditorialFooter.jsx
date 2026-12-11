@@ -85,7 +85,7 @@ export default function EditorialFooter() {
       id="contact"
       ref={footerRef}
       data-scroll-theme="theme-1"
-      className="border-t border-[var(--border-hairline)] bg-[var(--bg-page)] pb-24 pt-16 sm:pt-24 lg:px-10 lg:pb-10"
+      className="border-t border-[var(--border-hairline)] bg-[var(--bg-page)] pb-28 pt-16 sm:pt-24 lg:px-10 lg:pb-10"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-0">
         {/* Top Row: Reference A "Let's work together" + Résumé & Contact Controls */}

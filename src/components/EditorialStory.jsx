@@ -105,7 +105,8 @@ function ServiceGridMatrix({ label, skills, accentTheme }) {
           {skills.map((skill) => (
             <div
               key={skill}
-              className="swiss-cell flex aspect-[4/3] items-center justify-center p-3 text-center"
+              data-mobile-service-cell
+              className="swiss-cell flex aspect-[4/3] items-center justify-center p-3 text-center transition-transform duration-150 active:scale-[0.97]"
             >
               <span
                 className={`font-mono text-[10px] uppercase tracking-[0.14em] ${
@@ -219,6 +220,26 @@ export default function EditorialStory() {
         return () => {
           tween.kill();
         };
+      });
+      mm.add('(max-width: 1023px)', () => {
+        const mobileCells = gsap.utils.toArray('[data-mobile-service-cell]');
+        if (mobileCells.length === 0) return undefined;
+        gsap.set(mobileCells, { opacity: 0, y: 16 });
+        const triggers = ScrollTrigger.batch(mobileCells, {
+          start: 'top 92%',
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              stagger: 0.05,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            });
+          },
+        });
+        return () => triggers.forEach((t) => t.kill());
       });
     }
 

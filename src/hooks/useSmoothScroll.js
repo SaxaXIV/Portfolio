@@ -6,9 +6,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Synchronizes Lenis smooth scrolling with GSAP ScrollTrigger.
- * Automatically disables smooth hijacking when prefers-reduced-motion is active
- * and pauses cleanly whenever a modal or drawer locks body scroll.
+ * Synchronizes Lenis smooth scrolling with GSAP ScrollTrigger on desktop fine-pointer devices.
+ * Uses native hardware-accelerated momentum scrolling on touch/mobile devices and whenever
+ * prefers-reduced-motion is active.
  */
 export function useSmoothScroll({ disabled = false, locked = false } = {}) {
   const lenisRef = useRef(null);
@@ -19,11 +19,20 @@ export function useSmoothScroll({ disabled = false, locked = false } = {}) {
       return undefined;
     }
 
+    const isCoarseTouch =
+      typeof window.matchMedia === 'function' &&
+      (window.matchMedia('(pointer: coarse)').matches ||
+        !window.matchMedia('(hover: hover)').matches);
+
+    if (isCoarseTouch) {
+      lenisRef.current = null;
+      return undefined;
+    }
+
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.2,
     });
 
     lenisRef.current = lenis;

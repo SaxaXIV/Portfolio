@@ -122,7 +122,7 @@ function PortfolioShell() {
       {justUnlockedGolden && (
         <div
           role="status"
-          className="fixed bottom-20 right-4 z-40 max-w-sm rounded-[4px] border border-[#C99A00] bg-[#0D0B06] p-4 text-white shadow-2xl lg:bottom-6"
+          className="fixed bottom-[5.25rem] right-4 z-40 max-w-sm rounded-[4px] border border-[#C99A00] bg-[#0D0B06] p-4 text-white shadow-2xl lg:bottom-6"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">

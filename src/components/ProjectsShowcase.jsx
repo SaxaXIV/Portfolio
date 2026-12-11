@@ -210,7 +210,7 @@ export default function ProjectsShowcase() {
             <button
               type="button"
               onClick={(e) => handleOpenProject('bitebalance', '08 · BITEBALANCE', e)}
-              className="group block w-full text-left"
+              className="group block w-full text-left transition-transform duration-150 active:scale-[0.985]"
             >
               <div
                 data-case-thumb
@@ -265,7 +265,7 @@ export default function ProjectsShowcase() {
             <button
               type="button"
               onClick={(e) => handleOpenProject('saxa-xiv-portfolio', '09 · SAXA XIV PORTFOLIO', e)}
-              className="group block w-full text-left"
+              className="group block w-full text-left transition-transform duration-150 active:scale-[0.985]"
             >
               <div
                 data-case-thumb
@@ -295,7 +295,7 @@ export default function ProjectsShowcase() {
             <button
               type="button"
               onClick={(e) => handleOpenProject('the-qa-tester', '06 · TECHEDIFY QA', e)}
-              className="group block w-full text-left"
+              className="group block w-full text-left transition-transform duration-150 active:scale-[0.985]"
             >
               <div
                 data-case-thumb
@@ -325,7 +325,7 @@ export default function ProjectsShowcase() {
             <button
               type="button"
               onClick={(e) => handleOpenProject('beyond-the-frames', '10 · BEYOND THE FRAMES', e)}
-              className="group block w-full text-left"
+              className="group block w-full text-left transition-transform duration-150 active:scale-[0.985]"
             >
               <div
                 data-case-thumb

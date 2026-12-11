@@ -116,7 +116,7 @@ export default function CollectionDrawer() {
   return (
     <div
       ref={backdropRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/72 p-3 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#030303]/72 p-0 backdrop-blur-md sm:items-center sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
@@ -127,7 +127,7 @@ export default function CollectionDrawer() {
         aria-modal="true"
         aria-labelledby="drawer-title"
         tabIndex={-1}
-        className="grid max-h-[92vh] w-full max-w-5xl overflow-hidden border border-black/20 bg-white shadow-2xl outline-none md:grid-cols-12"
+        className="grid max-h-[92dvh] w-full max-w-5xl overflow-y-auto rounded-t-2xl border border-black/20 bg-white shadow-2xl outline-none sm:rounded-none md:max-h-[92vh] md:grid-cols-12 md:overflow-hidden"
       >
         {/* Left Dark Fanned Card-Back Panel (Reference B Aside aesthetic) */}
         <div className="relative flex flex-col justify-between border-b border-black/10 bg-[#111111] p-6 text-white md:col-span-5 md:border-b-0 md:border-r">
@@ -137,7 +137,7 @@ export default function CollectionDrawer() {
               type="button"
               onClick={handleClose}
               aria-label="Close collection drawer"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#191919] text-white hover:border-[#F5C400] hover:text-[#F5C400] md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#191919] text-white hover:border-[#F5C400] hover:text-[#F5C400] active:scale-95 md:hidden"
             >
               <X className="h-4 w-4" />
             </button>
@@ -201,7 +201,7 @@ export default function CollectionDrawer() {
         </div>
 
         {/* Right Paper Checklist & Reset Controls */}
-        <div className="flex max-h-[60vh] flex-col bg-white text-[#030303] md:col-span-7 md:max-h-[92vh]">
+        <div className="flex flex-col bg-white text-[#030303] md:col-span-7 md:max-h-[92vh]">
           <div className="flex items-center justify-between border-b border-black/10 px-5 py-4">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#717171]">
               All 14 Experience Cards
@@ -254,7 +254,10 @@ export default function CollectionDrawer() {
             })}
           </div>
 
-          <div className="border-t border-black/10 bg-[#F7F6F2] px-5 py-4">
+          <div
+            className="border-t border-black/10 bg-[#F7F6F2] px-5 py-4"
+            style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+          >
             {!confirmingReset ? (
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs text-[#4A4A4A]">

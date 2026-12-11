@@ -156,14 +156,14 @@ export default function CardGallery() {
           </div>
         </div>
 
-        {/* Filters + Shuffle + View Mode Controls */}
+        {/* Filters + Shuffle Controls (Touch-scrollable filter strip on small mobile screens) */}
         <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="Filter experiences by discipline"
-            className="flex flex-wrap items-center gap-2"
+            className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
           >
-            <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+            <span className="mr-1 inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
               <Filter className="h-3.5 w-3.5 text-[#C99A00]" />
               Filter:
             </span>
@@ -175,7 +175,7 @@ export default function CardGallery() {
                   type="button"
                   onClick={() => setActiveFilter(filter)}
                   aria-pressed={active}
-                  className={`border px-3 py-1.5 font-mono text-xs transition ${
+                  className={`min-h-[38px] shrink-0 border px-3.5 py-1.5 font-mono text-xs transition active:scale-95 ${
                     active
                       ? 'border-[#030303] bg-[#030303] font-semibold text-white'
                       : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[#030303] hover:text-[#030303]'
@@ -189,7 +189,7 @@ export default function CardGallery() {
               type="button"
               onClick={() => setOnlyUncollected((prev) => !prev)}
               aria-pressed={onlyUncollected}
-              className={`border px-3 py-1.5 font-mono text-xs transition ${
+              className={`min-h-[38px] shrink-0 border px-3.5 py-1.5 font-mono text-xs transition active:scale-95 ${
                 onlyUncollected
                   ? 'border-[#C99A00] bg-[#F5C400] font-semibold text-[#030303]'
                   : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[#C99A00]'
@@ -203,7 +203,7 @@ export default function CardGallery() {
             <button
               type="button"
               onClick={handleShuffle}
-              className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-primary)] transition hover:border-[#C99A00]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-primary)] transition hover:border-[#C99A00] active:scale-95"
             >
               <Shuffle className="h-3.5 w-3.5 text-[#C99A00]" />
               <span>Shuffle</span>
