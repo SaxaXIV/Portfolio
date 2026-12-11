@@ -283,7 +283,9 @@ export default function Hero() {
                     <button
                       type="button"
                       onClick={(e) =>
-                        openCard(item.slug, e.currentTarget.getBoundingClientRect(), 'expand')
+                        openCard(item.slug, e.currentTarget.getBoundingClientRect(), 'expand', {
+                          bypassPack: true,
+                        })
                       }
                       aria-label={`Open ${item.title} experience card`}
                       style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}

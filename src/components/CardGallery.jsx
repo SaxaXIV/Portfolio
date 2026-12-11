@@ -126,8 +126,8 @@ export default function CardGallery() {
               <span className="font-serif font-normal italic text-[#F5C400]">Collection</span>
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#A0A0A0]">
-              Explore the tactile deck below. Hovering tilts each slab to catch the metallic foil;
-              selecting any card opens its full dossier and stamps it into your archive.
+              Each uncollected experience arrives sealed inside a foil pack. Slide the gold tear
+              strip right on any sealed card to rip it open, collect it, and inspect its dossier.
             </p>
           </div>
 

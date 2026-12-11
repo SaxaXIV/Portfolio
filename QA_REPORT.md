@@ -12,8 +12,8 @@
 | :--- | :--- |
 | **30-Second Recruiter Access** | Immediate access to Tech Stack, BiteBalance (`bitebalancever17.netlify.app`), Techedify QA Internship, Résumé (`Download PDF` = 156,110 bytes), and Contact without collection gating |
 | **BiteBalance Placeholders** | **0** placeholders (`placeholderCount === 0`); live desktop & 3-step onboarding screenshots rendered HTTP `200` |
-| **Credentials Card & PDF Download** | `resume-preview.png` rendered on Card 12 front & dossier; Blob PDF download verified (`156,110` bytes, `application/pdf`) |
-| **Pokémon Slide-to-Rip Mechanic** | Starts fresh at `00 / 14` (`saxa_xiv_collection_v2`); hover leaves `00 / 14`; drag-to-rip opens pack & increments to `01 / 14`; subsequent clicks open directly |
+| **Credentials Card & PDF Download** | Single-page ATS `public/resume.pdf` (70,634 bytes) with **Techedify QA Internship** (`SparkEd`) & `resume-preview.png` (173,159 bytes) rendered on Card 12 front & dossier; Blob PDF download verified |
+| **Outside Inline Slide-to-Rip Packs** | Starts cleanly at `00 / 14` (`saxa_xiv_collection_v2`); sealed cards render top `SAXA XIV FOIL` cap + inline `SLIDE TO RIP →` tear slider directly outside in the gallery; dragging rips foil off, unseals card (`01 / 14`), & opens dossier; subsequent clicks open directly |
 | **Lighthouse (Motion Build Baseline)** | **Performance `87`** (`LCP: 1.6 s`, `CLS: 0`), **Accessibility `100`**, **Best Practices `100`**, **SEO `100`** |
 | **Browser Console & Network Errors** | **0** console errors, **0** failed network requests (`28/28` HTTP `200`) |
 | **Responsive Horizontal Overflow** | **0 px** overflow across desktop (`1440×900`) and mobile (`390×844`) |

@@ -13,7 +13,6 @@ import FloatingDock from './components/FloatingDock';
 const CardDetailModal = lazy(() => import('./components/CardDetailModal'));
 const CollectionDrawer = lazy(() => import('./components/CollectionDrawer'));
 const GoldenCardModal = lazy(() => import('./components/GoldenCardModal'));
-const PackRipModal = lazy(() => import('./components/PackRipModal'));
 
 function PortfolioShell() {
   const [preloaderDone, setPreloaderDone] = useState(false);
@@ -43,7 +42,6 @@ function PortfolioShell() {
       <FloatingDock />
 
       <Suspense fallback={null}>
-        <PackRipModal />
         <CardDetailModal />
         <CollectionDrawer />
         <GoldenCardModal />
