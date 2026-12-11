@@ -58,10 +58,22 @@ export default function FloatingScrollbar() {
       onKeyDown={(e) => {
         if (e.key === 'ArrowDown' || e.key === 'PageDown') {
           e.preventDefault();
-          window.scrollBy({ top: window.innerHeight * 0.5, behavior: 'smooth' });
+          window.scrollBy({
+            top: e.key === 'PageDown' ? window.innerHeight * 0.85 : window.innerHeight * 0.35,
+            behavior: 'smooth',
+          });
         } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
           e.preventDefault();
-          window.scrollBy({ top: -window.innerHeight * 0.5, behavior: 'smooth' });
+          window.scrollBy({
+            top: e.key === 'PageUp' ? -window.innerHeight * 0.85 : -window.innerHeight * 0.35,
+            behavior: 'smooth',
+          });
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
         }
       }}
       className="fixed right-3 top-1/2 z-30 hidden h-36 w-[5px] -translate-y-1/2 cursor-pointer overflow-hidden rounded-full bg-black/15 transition-all duration-200 hover:w-[8px] md:block"

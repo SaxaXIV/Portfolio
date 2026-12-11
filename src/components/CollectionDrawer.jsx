@@ -129,10 +129,10 @@ export default function CollectionDrawer() {
         aria-labelledby="drawer-title"
         tabIndex={-1}
         data-lenis-prevent
-        className="grid max-h-[92dvh] w-full max-w-5xl overflow-y-auto overscroll-contain rounded-t-2xl border border-black/20 bg-white shadow-2xl outline-none sm:rounded-none md:max-h-[92vh] md:grid-cols-12 md:overflow-hidden"
+        className="grid max-h-[92dvh] w-full max-w-5xl overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-2xl border border-black/20 bg-white shadow-2xl outline-none sm:rounded-none md:max-h-[92vh] md:grid-cols-12 md:overflow-hidden"
       >
         {/* Left Dark Fanned Card-Back Panel (Reference B Aside aesthetic) */}
-        <div className="relative flex flex-col justify-between border-b border-black/10 bg-[#111111] p-6 text-white md:col-span-5 md:border-b-0 md:border-r">
+        <div className="relative flex min-w-0 flex-col justify-between overflow-hidden border-b border-black/10 bg-[#111111] p-6 text-white md:col-span-5 md:border-b-0 md:border-r">
           <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-[#FFE082]">
             <span>SAXA XIV // ARCHIVE</span>
             <button
@@ -203,7 +203,7 @@ export default function CollectionDrawer() {
         </div>
 
         {/* Right Paper Checklist & Reset Controls */}
-        <div className="flex flex-col bg-white text-[#030303] md:col-span-7 md:max-h-[92vh]">
+        <div className="flex min-w-0 flex-col bg-white text-[#030303] md:col-span-7 md:max-h-[92vh]">
           <div className="flex items-center justify-between border-b border-black/10 px-5 py-4">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#717171]">
               All 14 Experience Cards

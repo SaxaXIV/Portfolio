@@ -49,7 +49,7 @@ export default function Navbar() {
           if (found) setActiveNav(found.label);
         }
       },
-      { rootMargin: '-30% 0px -45% 0px', threshold: [0.05, 0.25, 0.5] }
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
     );
     sectionMap.forEach(({ id }) => {
       const el = document.getElementById(id);
@@ -178,7 +178,7 @@ export default function Navbar() {
           backgroundColor: 'color-mix(in srgb, var(--bg-page) 94%, transparent)',
         }}
       >
-        <div className="flex w-full flex-wrap items-center justify-around gap-x-2 gap-y-0.5 px-1 sm:gap-4">
+        <div className="flex w-full items-center justify-between gap-0.5 px-1 sm:justify-around sm:gap-4">
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.label;
             return (
@@ -186,7 +186,7 @@ export default function Navbar() {
                 key={item.label}
                 type="button"
                 onClick={(e) => handleNavClick(item, e)}
-                className="relative flex min-h-[42px] shrink-0 items-center px-1.5 font-serif text-[13.5px] italic text-[var(--ink-primary)] transition-transform active:scale-95 sm:text-base"
+                className="relative flex min-h-[42px] shrink-0 items-center px-1 font-serif text-[13px] italic text-[var(--ink-primary)] transition-transform active:scale-95 sm:px-2 sm:text-base"
               >
                 {item.label}
                 {isActive && (
