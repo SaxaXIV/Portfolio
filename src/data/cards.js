@@ -1,0 +1,717 @@
+export const RARITY_CONFIG = {
+  STANDARD: {
+    label: 'STANDARD',
+    borderClass: 'border-[#303030]',
+    badgeClass: 'border-[#444444] bg-[#111111] text-[#D4D4D4]',
+    accentColor: '#A0A0A0',
+    glowClass: '',
+  },
+  RARE: {
+    label: 'RARE',
+    borderClass: 'border-[#B89A55]/70',
+    badgeClass: 'border-[#B89A55]/70 bg-[#B89A55]/15 text-[#FFE082]',
+    accentColor: '#B89A55',
+    glowClass: 'shadow-[0_0_24px_rgba(184,154,85,0.12)]',
+  },
+  EPIC: {
+    label: 'EPIC',
+    borderClass: 'border-[#F5C400]/80',
+    badgeClass: 'border-[#F5C400] bg-[#F5C400]/15 text-[#F5C400]',
+    accentColor: '#F5C400',
+    glowClass: 'shadow-[0_0_30px_rgba(245,196,0,0.18)]',
+  },
+  LEGENDARY: {
+    label: 'LEGENDARY',
+    borderClass: 'border-[#FFE082]',
+    badgeClass: 'border-[#FFE082] bg-[#F5C400] text-[#080808]',
+    accentColor: '#FFE082',
+    glowClass: 'shadow-[0_0_40px_rgba(245,196,0,0.28)]',
+  },
+};
+
+export const DISCIPLINE_FILTERS = [
+  'All',
+  'Web Development',
+  'Design',
+  'Animation',
+  'Quality Assurance',
+];
+
+export const EXPERIENCE_CARDS = [
+  {
+    id: 1,
+    number: '01',
+    slug: 'the-developer',
+    category: 'Profile',
+    tabLabel: '(PROFILE)',
+    title: 'The Developer',
+    serifAccent: 'Identity',
+    shortDescription:
+      'Adaptable IT professional uniting clean software engineering, localized UX research, and creative discipline.',
+    rarity: 'STANDARD',
+    disciplines: ['Web Development', 'Design'],
+    mediaKey: 'profile1.jpg',
+    detail: {
+      name: 'Joshua Kyle C. Dimayuga',
+      summary:
+        'Adaptable and detail-oriented professional with a strong foundation in Information Technology and a background in creative problem-solving. Proven ability to understand both technical systems and user needs, enabling effective communication across teams and stakeholders. Experienced in fast-paced environments, delivering high-quality outputs with accuracy and consistency.',
+      competencies: [
+        {
+          title: 'Problem Solving',
+          description: 'Efficient in debugging and SQL database management.',
+        },
+        {
+          title: 'Adaptability',
+          description: 'Transitioning from creative arts into technical IT roles.',
+        },
+        {
+          title: 'Collaboration',
+          description: 'Experienced in multidisciplinary studio and retail teams.',
+        },
+        {
+          title: 'UI/UX Design',
+          description: 'Localized UX research and user-centered interfaces.',
+        },
+      ],
+      personalLabels: ['Coffee Master', "Dean's Lister", 'Musician', 'RPG Gamer'],
+    },
+  },
+  {
+    id: 2,
+    number: '02',
+    slug: 'the-scholar',
+    category: 'Education and Honors',
+    tabLabel: '(EDUCATION)',
+    title: 'The Scholar',
+    serifAccent: 'Honors',
+    shortDescription:
+      'BS Information Technology at De La Salle-College of Saint Benilde with consecutive Dean’s List distinction.',
+    rarity: 'EPIC',
+    disciplines: ['Web Development', 'Animation'],
+    mediaKey: null,
+    detail: {
+      primaryEducation: {
+        institution: 'De La Salle-College of Saint Benilde',
+        degree: 'Bachelor of Science in Information Technology',
+        years: '2018–2026',
+        achievements: [
+          "Consistent Dean's Lister for three consecutive semesters",
+          'GPA 3.700 — 1st Semester, 2024–2025',
+          'GPA 3.470 — 3rd Semester, 2023–2024',
+          'GPA 3.416 — 2nd Semester, 2024–2025',
+        ],
+        gpaRecords: [
+          { term: '1st Semester, 2024–2025', gpa: '3.700', status: "Dean's List" },
+          { term: '2nd Semester, 2024–2025', gpa: '3.416', status: "Dean's List" },
+          { term: '3rd Semester, 2023–2024', gpa: '3.470', status: "Dean's List" },
+        ],
+      },
+      secondaryEducation: {
+        institution: 'Toon City Academy',
+        program: 'Basic Animation Workshop',
+        years: '2013–2014',
+        note: 'Foundational training in traditional animation timing, line discipline, and studio production standards.',
+      },
+    },
+  },
+  {
+    id: 3,
+    number: '03',
+    slug: 'the-tech-arsenal',
+    category: 'Technical Skills',
+    tabLabel: '(ARSENAL)',
+    title: 'The Tech Arsenal',
+    serifAccent: 'Loadout',
+    shortDescription:
+      'An organized technical inventory spanning modern frontend frameworks, backend APIs, cloud databases, and animation craft.',
+    rarity: 'RARE',
+    disciplines: ['Web Development', 'Design', 'Animation'],
+    mediaKey: null,
+    detail: {
+      intro:
+        'A structured inventory of technologies and creative disciplines applied across academic builds, internships, and production environments.',
+      categories: [
+        {
+          id: 'frontend',
+          name: 'Frontend',
+          slot: 'SLOT 01 // INTERFACE',
+          items: ['HTML5', 'CSS3', 'JavaScript ES6+', 'React.js', 'Tailwind CSS', 'Bootstrap'],
+        },
+        {
+          id: 'backend',
+          name: 'Backend',
+          slot: 'SLOT 02 // SERVICES',
+          items: ['Node.js', 'Express.js', 'Django', 'REST APIs'],
+        },
+        {
+          id: 'database',
+          name: 'Database and Cloud',
+          slot: 'SLOT 03 // DATA LAYER',
+          items: ['Supabase', 'Firebase', 'SQL Management'],
+        },
+        {
+          id: 'deployment',
+          name: 'Deployment',
+          slot: 'SLOT 04 // DELIVERY',
+          items: ['Netlify', 'Vercel'],
+        },
+        {
+          id: 'design',
+          name: 'Design and Creative',
+          slot: 'SLOT 05 // CRAFT',
+          items: ['UI/UX Design', 'Digital Animation', 'Traditional Animation'],
+        },
+        {
+          id: 'programming',
+          name: 'Programming',
+          slot: 'SLOT 06 // LANGUAGE',
+          items: ['C#'],
+        },
+      ],
+    },
+  },
+  {
+    id: 4,
+    number: '04',
+    slug: 'coffee-master',
+    category: 'Professional Experience',
+    tabLabel: '(EXPERIENCE)',
+    title: 'Coffee Master',
+    serifAccent: 'Leadership',
+    shortDescription:
+      'Six years at Starbucks Coffee Company delivering precision operations, conflict resolution, and certified product leadership.',
+    rarity: 'RARE',
+    disciplines: ['Design'],
+    mediaKey: 'starbucks.jpg',
+    detail: {
+      company: 'Starbucks Coffee Company',
+      role: 'Coffee Master / Barista',
+      years: '2020–2026',
+      achievements: [
+        'Earned Coffee Master certification, demonstrating advanced product knowledge and leadership.',
+        'Managed high-volume transactions and inventory while maintaining strict quality standards.',
+        'Consistently resolved customer conflict and optimized workflow efficiency during peak hours.',
+      ],
+      transferableSkills: [
+        'Customer Experience',
+        'Quality Standards',
+        'Team Collaboration',
+        'Time Management',
+        'Leadership',
+        'Problem Solving',
+      ],
+    },
+  },
+  {
+    id: 5,
+    number: '05',
+    slug: 'the-animator',
+    category: 'Professional Animation and Media',
+    tabLabel: '(MEDIA)',
+    title: 'The Animator',
+    serifAccent: 'Production',
+    shortDescription:
+      'Contributed animation craftsmanship to international TV series and national commercial campaigns.',
+    rarity: 'RARE',
+    disciplines: ['Animation'],
+    mediaKey: null,
+    detail: {
+      role: 'Animator / Technical Artist',
+      description:
+        'Applied rigorous attention to detail and met tight production deadlines for international studios.',
+      attributionNote:
+        'Contributed as an Animator / Technical Artist within larger studio production pipelines; full series and commercial productions belong to their respective studios and rights holders.',
+      tvShows: [
+        {
+          title: 'Star vs. the Forces of Evil',
+          format: 'International TV Series',
+          medium: 'Digital / Studio Pipeline',
+        },
+        {
+          title: 'Tom and Jerry — Traditional Animation',
+          format: 'International TV Series',
+          medium: 'Traditional Animation',
+        },
+        {
+          title: 'Kronk',
+          format: 'Animated Production',
+          medium: 'Studio Production',
+        },
+      ],
+      commercials: [
+        {
+          title: 'Bear Brand — Generation',
+          format: 'TV Commercial',
+          medium: 'Commercial Animation',
+        },
+        {
+          title: 'Tang Fruit Teaz',
+          format: 'TV Commercial',
+          medium: 'Commercial Animation',
+        },
+        {
+          title: 'Hi-Smart Multivitamins',
+          format: 'TV Commercial',
+          medium: 'Commercial Animation',
+        },
+      ],
+    },
+  },
+  {
+    id: 6,
+    number: '06',
+    slug: 'the-qa-tester',
+    category: 'Internship',
+    tabLabel: '(QA OPS)',
+    title: 'The QA Tester',
+    serifAccent: 'Verification',
+    shortDescription:
+      'Quality Assurance Intern at Techedify verifying SparkEd across manual, regression, smoke, sanity, and exploratory testing.',
+    rarity: 'RARE',
+    disciplines: ['Quality Assurance'],
+    mediaKey: null,
+    detail: {
+      company: 'Techedify',
+      role: 'Quality Assurance Intern',
+      applicationUnderTest: 'SparkEd',
+      confidentialityNote:
+        'Public portfolio summary only — confidential company documentation, internal credentials, student records, private environments, and proprietary screenshots are excluded.',
+      workflow: [
+        'Requirements',
+        'Test Execution',
+        'Expected vs. Actual Results',
+        'Defect Reporting',
+        'Retesting',
+        'Validation',
+      ],
+      testingCategories: [
+        {
+          id: 'manual',
+          title: 'Manual Testing',
+          statusTag: 'EXECUTION',
+          bullets: [
+            'Executed functional test cases on SparkEd.',
+            'Tested administrator and student features using different user accounts.',
+            'Verified application behavior against documented expected results.',
+            'Recorded Passed, Failed, or Blocked results based on observed behavior.',
+          ],
+        },
+        {
+          id: 'regression',
+          title: 'Regression Testing',
+          statusTag: 'STABILITY',
+          bullets: ['Retesting fixes and verifying configuration stability.'],
+        },
+        {
+          id: 'smoke',
+          title: 'Smoke Testing',
+          statusTag: 'HEALTH',
+          bullets: ['Checking core page availability and navigation health.'],
+        },
+        {
+          id: 'documentation',
+          title: 'Test Creation and Documentation',
+          statusTag: 'TRACEABILITY',
+          bullets: ['TestRail execution and defect reporting.'],
+        },
+        {
+          id: 'sanity',
+          title: 'Sanity Testing',
+          statusTag: 'TARGETED',
+          bullets: ['Targeted post-change verification.'],
+        },
+        {
+          id: 'exploratory',
+          title: 'Exploratory Testing',
+          statusTag: 'DIAGNOSTICS',
+          bullets: ['Deep investigation and Chrome DevTools API checks.'],
+        },
+      ],
+    },
+  },
+  {
+    id: 7,
+    number: '07',
+    slug: 'the-testing-arsenal',
+    category: 'QA Tools and Technologies',
+    tabLabel: '(TOOLKIT)',
+    title: 'The Testing Arsenal',
+    serifAccent: 'Telemetry',
+    shortDescription:
+      'Structured defect tracking, test case execution, and browser-level network diagnostics used during SparkEd QA.',
+    rarity: 'RARE',
+    disciplines: ['Quality Assurance'],
+    mediaKey: null,
+    detail: {
+      tools: [
+        {
+          id: 'testrail',
+          name: 'TestRail',
+          category: 'Test Case Management',
+          capabilities: [
+            'Test case execution',
+            'Test result documentation',
+            'Expected versus actual result comparison',
+          ],
+        },
+        {
+          id: 'jira',
+          name: 'Jira',
+          category: 'Defect & Issue Tracking',
+          capabilities: [
+            'Bug reporting',
+            'Bug subtask documentation',
+            'Reproduction steps',
+            'Retest findings',
+          ],
+        },
+        {
+          id: 'chrome',
+          name: 'Google Chrome',
+          category: 'Cross-Session Browser Verification',
+          capabilities: [
+            'Browser-based application testing',
+            'Normal and Incognito testing sessions',
+          ],
+        },
+        {
+          id: 'devtools',
+          name: 'Chrome Developer Tools',
+          category: 'API & Payload Inspection',
+          capabilities: [
+            'Network request inspection',
+            'API response examination',
+            'JSON response validation',
+          ],
+        },
+        {
+          id: 'sparked',
+          name: 'SparkEd',
+          category: 'Application Under Test',
+          capabilities: [
+            'Application under test',
+            'Administrator and learner feature validation',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 8,
+    number: '08',
+    slug: 'bitebalance',
+    category: 'Featured Project',
+    tabLabel: '(PROJECT)',
+    title: 'BiteBalance',
+    serifAccent: 'Capstone',
+    shortDescription:
+      'A culturally-aware nutrition tracking application with real-time data sync built with React, Node.js, and Supabase.',
+    rarity: 'EPIC',
+    disciplines: ['Web Development', 'Design'],
+    mediaKey: null,
+    detail: {
+      project: 'BiteBalance',
+      type: 'Capstone Project',
+      summary:
+        'A culturally-aware nutrition tracking application with real-time data sync. Implemented responsive frontend with React and backend services using Supabase.',
+      stack: ['React', 'Node.js', 'Supabase', 'Netlify'],
+      sections: [
+        {
+          heading: 'Project Overview',
+          body: 'BiteBalance is a Capstone Project focused on culturally-aware nutrition tracking with real-time data synchronization across sessions. Its frontend was built with React for responsive client interactions and connected to Node.js and Supabase backend services for real-time persistence, deployed via Netlify.',
+          isPlaceholder: false,
+        },
+        {
+          heading: 'Problem Statement',
+          body: '[Editable Content Placeholder — Add specific capstone problem statement, target demographic gaps, and food-database localization challenges documented in your capstone manuscript.]',
+          isPlaceholder: true,
+        },
+        {
+          heading: 'Proposed Solution',
+          body: 'Combine a culturally relevant dietary experience with a responsive React client interface and real-time Supabase synchronization so users can log and track nutrition reliably across devices.',
+          isPlaceholder: false,
+        },
+        {
+          heading: 'My Contributions',
+          body: 'Implemented the responsive frontend with React, integrated real-time backend services using Supabase, and contributed to Node.js service logic and Netlify deployment workflows. [Editable Placeholder — Expand with specific modules or sprint ownership if desired.]',
+          isPlaceholder: true,
+        },
+        {
+          heading: 'Application Screenshots',
+          body: '[Editable Content Placeholder — Add verified BiteBalance UI screenshots into src/assets/media/ and reference them here once ready for public showcase.]',
+          isPlaceholder: true,
+        },
+        {
+          heading: 'User Interface',
+          body: '[Editable Content Placeholder — Document key BiteBalance screen flows, localized UX design decisions, and mobile-first layout patterns.]',
+          isPlaceholder: true,
+        },
+        {
+          heading: 'Challenges and Lessons Learned',
+          body: '[Editable Content Placeholder — Summarize technical trade-offs encountered with real-time sync, data modeling, and usability testing during the capstone build.]',
+          isPlaceholder: true,
+        },
+      ],
+      noteOnLinks:
+        'Live demo and repository links are omitted until verified public URLs are provided.',
+    },
+  },
+  {
+    id: 9,
+    number: '09',
+    slug: 'saxa-xiv-portfolio',
+    category: 'Web Design and Development',
+    tabLabel: '(CASE STUDY)',
+    title: 'SAXA XIV Portfolio',
+    serifAccent: 'Architecture',
+    shortDescription:
+      'This collectible-card portfolio engineered from the ground up with React, Vite, Tailwind CSS, GSAP, and accessible UX.',
+    rarity: 'EPIC',
+    disciplines: ['Web Development', 'Design'],
+    mediaKey: null,
+    detail: {
+      project: 'SAXA XIV — The Experience Collection',
+      summary:
+        'A personal portfolio designed from scratch with a premium black-and-gold aesthetic, smooth animations, interactive collectible cards, responsive design, and search engine optimization.',
+      technologies: [
+        'React',
+        'Vite',
+        'Tailwind CSS',
+        'GSAP',
+        'JavaScript ES6+',
+        'HTML5',
+        'CSS3',
+        'Lucide Icons',
+        'UI/UX Design',
+      ],
+      caseStudySections: [
+        {
+          title: 'Design Inspiration',
+          content:
+            'Inspired by tactile trading-card archives and editorial portfolio galleries, reimagined into a disciplined obsidian-and-gold system with subtle RPG inventory cues appropriate for engineering and design recruiters.',
+        },
+        {
+          title: 'Visual Identity',
+          content:
+            'Built around the SAXA XIV brand (14 numbered cards representing XIV), chamfered collector card silhouettes, hairline architectural grids, and selective gold highlights.',
+        },
+        {
+          title: 'Typography & Color Palette',
+          content:
+            'Pairs Space Grotesk for geometric headings, Inter for clean body copy, Instrument Serif for editorial accents, and IBM Plex Mono for technical card indices—set against #080808, #111111, #191919, and #F5C400.',
+        },
+        {
+          title: 'Interaction Design',
+          content:
+            'Mouse-responsive 3D card tilt and pointer-tracked foil sheen on fine-pointer desktops, deliberate click-to-collect progression persisted in localStorage, magnetic primary buttons, and an optional Web Audio feedback toggle.',
+        },
+        {
+          title: 'Responsive Layout',
+          content:
+            'Curated overlapping deck layout and conventional grid view on desktop/tablet, transitioning to zero-overflow stacked cards and touch-safe controls down to 375px viewports.',
+        },
+        {
+          title: 'Development Approach',
+          content:
+            'Modular separation across profile data, 14 card schemas, auto-discovered local assets, React Context collection persistence, hash-synced detail routes with browser back-button support, and GSAP lifecycle cleanup.',
+        },
+        {
+          title: 'Accessibility Considerations',
+          content:
+            'Semantic landmarks, visible focus rings, keyboard focus trapping in dialogs, Escape-to-close, WCAG-safe contrast on dark and gold surfaces, and full prefers-reduced-motion support.',
+        },
+      ],
+    },
+  },
+  {
+    id: 10,
+    number: '10',
+    slug: 'beyond-the-frames',
+    category: 'Animation Projects',
+    tabLabel: '(MOTION)',
+    title: 'Beyond the Frames',
+    serifAccent: 'Storycraft',
+    shortDescription:
+      'How traditional and digital animation production sharpens UI timing, motion curves, and visual storytelling.',
+    rarity: 'RARE',
+    disciplines: ['Animation', 'Design'],
+    mediaKey: null,
+    detail: {
+      categories: ['Traditional Animation', 'Digital Animation', 'International Production'],
+      craftEssay:
+        'Years of working within frame-by-frame animation pipelines shape how I design digital interfaces today. Understanding anticipation, follow-through, spacing, and visual hierarchy turns static screens into clear, purposeful experiences—where every transition communicates state without distracting the user.',
+      projects: [
+        {
+          title: 'Star vs. the Forces of Evil',
+          category: 'International Production',
+          medium: 'Digital Animation',
+          summary:
+            'Studio production work maintaining character consistency, clean linework, and broadcast-ready timing.',
+        },
+        {
+          title: 'Tom and Jerry',
+          category: 'Traditional Animation',
+          medium: 'Traditional Animation',
+          summary:
+            'Classic slapstick timing and expressive silhouette clarity rooted in traditional frame discipline.',
+        },
+        {
+          title: 'Kronk',
+          category: 'International Production',
+          medium: 'Digital Animation',
+          summary:
+            'Production pipeline execution balancing expressiveness with strict studio turn-around schedules.',
+        },
+        {
+          title: 'Commercial Animation Projects',
+          category: 'Digital Animation',
+          medium: 'Commercial Spots',
+          summary:
+            'Bear Brand — Generation, Tang Fruit Teaz, and Hi-Smart Multivitamins: concise visual storytelling under tight broadcast runtimes.',
+        },
+      ],
+    },
+  },
+  {
+    id: 11,
+    number: '11',
+    slug: 'through-my-lens',
+    category: 'Photography and Gallery',
+    tabLabel: '(GALLERY)',
+    title: 'Through My Lens',
+    serifAccent: 'Frames',
+    shortDescription:
+      'A responsive masonry photography gallery with keyboard-navigable lightbox preserving natural proportions.',
+    rarity: 'STANDARD',
+    disciplines: ['Design'],
+    mediaKey: 'architecture1.jpg',
+    detail: {
+      intro:
+        'A curated photography gallery honoring natural tones, composition, and personal milestones without artificial replacements.',
+      photos: [
+        {
+          id: 'starbucks',
+          filename: 'starbucks.jpg',
+          title: 'Coffee Master Portrait',
+          caption: 'Starbucks Coffee Master portrait — craft, hospitality, and daily discipline.',
+          aspect: 'aspect-[4/5]',
+        },
+        {
+          id: 'architecture',
+          filename: 'architecture1.jpg',
+          title: 'Architectural Geometry',
+          caption: 'Architectural photography — light, structural lines, and spatial rhythm.',
+          aspect: 'aspect-[4/3]',
+        },
+        {
+          id: 'profile',
+          filename: 'profile1.jpg',
+          title: 'Professional Portrait',
+          caption: 'Joshua Kyle C. Dimayuga — developer, designer, and QA practitioner.',
+          aspect: 'aspect-[3/4]',
+        },
+      ],
+    },
+  },
+  {
+    id: 12,
+    number: '12',
+    slug: 'the-credentials',
+    category: 'Résumé',
+    tabLabel: '(RÉSUMÉ)',
+    title: 'The Credentials',
+    serifAccent: 'Dossier',
+    shortDescription:
+      'Verified academic honors, QA internship, Starbucks leadership, and downloadable PDF résumé.',
+    rarity: 'RARE',
+    disciplines: ['Web Development', 'Design', 'Quality Assurance'],
+    mediaKey: 'resume-preview.png',
+    detail: {
+      name: 'Joshua Kyle C. Dimayuga',
+      professionalTitle: 'Web Developer | UI/UX Designer | QA Tester',
+      highlights: [
+        'BS Information Technology — De La Salle-College of Saint Benilde',
+        "Three consecutive Dean's List semesters",
+        'GPA range: 3.416–3.700',
+        'Certified Coffee Master — Starbucks Coffee Company',
+        'Professional Animation Credits',
+        'Quality Assurance Internship — Techedify',
+      ],
+    },
+  },
+  {
+    id: 13,
+    number: '13',
+    slug: 'beyond-the-code',
+    category: 'Hobbies and Interests',
+    tabLabel: '(LORE)',
+    title: 'Beyond the Code',
+    serifAccent: 'Passions',
+    shortDescription:
+      'Four RPG-inspired personal subcards exploring music, tabletop/console RPGs, competitive sports, and storytelling.',
+    rarity: 'STANDARD',
+    disciplines: ['Design'],
+    mediaKey: null,
+    detail: {
+      subcards: [
+        {
+          id: 'guitar',
+          title: 'Guitar',
+          slot: 'ITEM 01 // ACOUSTIC & ELECTRIC',
+          description:
+            'Self-taught guitarist who loves Japanese music and explores different genres, from worship songs to anime opening themes.',
+        },
+        {
+          id: 'gaming',
+          title: 'Gaming',
+          slot: 'ITEM 02 // RPG ARCHIVE',
+          description:
+            'Avid RPG gamer with an extensive collection of games and model kits. Always ready for the next adventure.',
+        },
+        {
+          id: 'sports',
+          title: 'Sports',
+          slot: 'ITEM 03 // ARENA',
+          description:
+            'Enjoys basketball and table tennis. Competitive at heart and a team player by nature.',
+        },
+        {
+          id: 'anime-marvel',
+          title: 'Anime and Marvel',
+          slot: 'ITEM 04 // STORYTELLING',
+          description:
+            'Passionate about anime series and the Marvel Cinematic Universe.',
+        },
+      ],
+    },
+  },
+  {
+    id: 14,
+    number: '14',
+    slug: 'lets-connect',
+    category: 'Contact',
+    tabLabel: '(CONNECT)',
+    title: "Let's Connect",
+    serifAccent: 'Signal',
+    shortDescription:
+      'Direct contact channels, click-to-copy email, social links, and an accessible inquiry form.',
+    rarity: 'STANDARD',
+    disciplines: ['Web Development', 'Design', 'Quality Assurance'],
+    mediaKey: null,
+    detail: {
+      headline: "Let's Build Something Meaningful.",
+      description:
+        "Whether you need a stunning website, creative design work, software quality assurance, or just want to say hello — I'd love to hear from you!",
+    },
+  },
+];
+
+export const GOLDEN_XIV_CARD = {
+  number: 'XIV / XIV',
+  rarity: 'LEGENDARY',
+  title: 'THE GOLDEN XIV',
+  subtitle: 'Experience Collection Completed',
+  message: 'Every experience shapes who we become. Thank you for exploring mine.',
+  owner: 'Joshua Kyle C. Dimayuga',
+  editionLabel: 'COLLECTOR EDITION · SAXA XIV',
+};

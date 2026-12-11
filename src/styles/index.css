@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #080808;
+  --bg-secondary: #111111;
+  --bg-card: #191919;
+  --gold-primary: #f5c400;
+  --gold-muted: #b89a55;
+  --gold-highlight: #ffe082;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a0a0a0;
+  --border-subtle: #303030;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle architectural blueprint grid background */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(48, 48, 48, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 48, 48, 0.28) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Fine tactile grain overlay (subtle, zero performance drag) */
+.surface-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Chamfered trading-card notch geometry inspired by collector cards */
+.card-chamfer {
+  clip-path: polygon(
+    0 14px,
+    14px 0,
+    calc(100% - 76px) 0,
+    calc(100% - 62px) 16px,
+    100% 16px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+}
+
+/* Collectible card interactive foil highlight */
+.card-foil-sheen {
+  background: radial-gradient(
+    280px circle at var(--px, 50%) var(--py, 50%),
+    rgba(255, 224, 130, 0.16),
+    rgba(245, 196, 0, 0.05) 35%,
+    transparent 70%
+  );
+}
+
+.card-holo-lines {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 196, 0, 0.08) 38%,
+    rgba(255, 224, 130, 0.14) 46%,
+    rgba(184, 154, 85, 0.06) 54%,
+    transparent 72%
+  );
+  background-size: 220% 220%;
+  background-position: var(--px, 50%) var(--py, 50%);
+}
+
+@keyframes goldSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.golden-sweep-line {
+  animation: goldSweep 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .golden-sweep-line {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2b2b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b89a55;
+}
