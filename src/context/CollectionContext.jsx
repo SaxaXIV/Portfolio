@@ -27,7 +27,7 @@ export function CollectionProvider({ children }) {
   const [storageHealthy, setStorageHealthy] = useState(initial.storageHealthy);
   const [justUnlockedGolden, setJustUnlockedGolden] = useState(false);
 
-  const [viewMode, setViewMode] = useState('deck'); // 'deck' | 'grid'
+  const [viewMode, setViewMode] = useState('grid'); // 'grid'
   const [activeFilter, setActiveFilter] = useState('All');
   const [onlyUncollected, setOnlyUncollected] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);

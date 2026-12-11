@@ -1,22 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Crown, Filter, Grid3X3, Layers, RotateCcw, Shuffle, Sparkles } from 'lucide-react';
+import { Crown, Filter, RotateCcw, Shuffle, Sparkles } from 'lucide-react';
 import { DISCIPLINE_FILTERS } from '../data/cards';
 import { useCollection } from '../context/CollectionContext';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import ExperienceCard from './ExperienceCard';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const DECK_CHOREOGRAPHY = [
-  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[2deg] lg:translate-y-0 lg:justify-self-start',
-  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[1.7deg] lg:translate-y-10 lg:justify-self-center',
-  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[1.3deg] lg:translate-y-4 lg:justify-self-end',
-  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[2deg] lg:translate-y-12 lg:justify-self-center',
-  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[1.8deg] lg:translate-y-2 lg:justify-self-start',
-  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[1.3deg] lg:translate-y-14 lg:justify-self-end',
-];
 
 export default function CardGallery() {
   const sectionRef = useRef(null);
@@ -32,8 +23,6 @@ export default function CardGallery() {
     collectedCount,
     totalCount,
     isGoldenUnlocked,
-    viewMode,
-    setViewMode,
     activeFilter,
     setActiveFilter,
     onlyUncollected,
@@ -104,7 +93,7 @@ export default function CardGallery() {
     }, cardsContainerRef);
 
     return () => ctx.revert();
-  }, [reducedMotion, viewMode, activeFilter, onlyUncollected, shuffledOrder]);
+  }, [reducedMotion, activeFilter, onlyUncollected, shuffledOrder]);
 
   const progressPct = Math.round((collectedCount / totalCount) * 100);
 
@@ -131,7 +120,7 @@ export default function CardGallery() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--ink-secondary)]">
               Each experience arrives inside a sealed foil pack. Slide the gold tear strip on any
-              card to rip it open, collect it, and inspect its dossier — or switch to Grid View.
+              card to rip it open, collect it, and inspect its dossier.
             </p>
           </div>
 
@@ -229,39 +218,6 @@ export default function CardGallery() {
                 01–14 Order
               </button>
             )}
-
-            <div
-              role="group"
-              aria-label="Layout view mode"
-              className="inline-flex border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0.5"
-            >
-              <button
-                type="button"
-                onClick={() => setViewMode('deck')}
-                aria-pressed={viewMode === 'deck'}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs uppercase tracking-wider transition ${
-                  viewMode === 'deck'
-                    ? 'bg-[#030303] font-semibold text-white'
-                    : 'text-[var(--ink-secondary)] hover:text-[#030303]'
-                }`}
-              >
-                <Layers className="h-3.5 w-3.5" />
-                Deck View
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('grid')}
-                aria-pressed={viewMode === 'grid'}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs uppercase tracking-wider transition ${
-                  viewMode === 'grid'
-                    ? 'bg-[#030303] font-semibold text-white'
-                    : 'text-[var(--ink-secondary)] hover:text-[#030303]'
-                }`}
-              >
-                <Grid3X3 className="h-3.5 w-3.5" />
-                Grid View
-              </button>
-            </div>
           </div>
         </div>
 
@@ -351,27 +307,10 @@ export default function CardGallery() {
                 Reset Filters
               </button>
             </div>
-          ) : viewMode === 'deck' ? (
-            <div className="grid grid-cols-1 gap-y-12 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-20 lg:pb-12">
-              {filteredCards.map((card, index) => (
-                <div
-                  key={`${viewMode}-${card.id}`}
-                  data-card-slot
-                  className={`w-full ${DECK_CHOREOGRAPHY[index % DECK_CHOREOGRAPHY.length]}`}
-                >
-                  <ExperienceCard
-                    card={card}
-                    isCollected={collectedIds.includes(card.id)}
-                    onOpen={openCard}
-                    deckOffsetClass="hover:z-30 lg:hover:rotate-0 lg:hover:translate-y-0"
-                  />
-                </div>
-              ))}
-            </div>
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredCards.map((card) => (
-                <div key={`${viewMode}-${card.id}`} data-card-slot>
+                <div key={`grid-${card.id}`} data-card-slot>
                   <ExperienceCard
                     card={card}
                     isCollected={collectedIds.includes(card.id)}
