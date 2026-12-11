@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Link2, X } from 'lucide-react';
 import { EXPERIENCE_CARDS, RARITY_CONFIG } from '../data/cards';
+import { getMediaAsset } from '../data/assets';
 import { useCollection } from '../context/CollectionContext';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import DeveloperDetail from './details/DeveloperDetail';
 import ScholarDetail from './details/ScholarDetail';
 import TechArsenalDetail from './details/TechArsenalDetail';
@@ -36,9 +38,11 @@ const DETAIL_COMPONENT_BY_ID = {
 
 export default function CardDetailModal() {
   const { activeCard, closeDetail, openCard, collectedCount, totalCount } = useCollection();
+  const reducedMotion = useReducedMotion();
   const dialogRef = useRef(null);
   const bodyRef = useRef(null);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [veilKey, setVeilKey] = useState(0);
 
   const currentIdx = activeCard
     ? EXPERIENCE_CARDS.findIndex((c) => c.id === activeCard.id)
@@ -50,15 +54,14 @@ export default function CardDetailModal() {
   const nextCard =
     currentIdx >= 0 ? EXPERIENCE_CARDS[(currentIdx + 1) % EXPERIENCE_CARDS.length] : null;
 
-  // Scroll body back to top when switching cards
   useEffect(() => {
-    if (activeCard && bodyRef.current) {
-      bodyRef.current.scrollTop = 0;
+    if (activeCard) {
+      if (bodyRef.current) bodyRef.current.scrollTop = 0;
+      setVeilKey((k) => k + 1);
     }
     setLinkCopied(false);
   }, [activeCard]);
 
-  // Body scroll lock, focus trap, and Escape handling
   useEffect(() => {
     if (!activeCard) return undefined;
     const prevFocused = document.activeElement;
@@ -108,6 +111,7 @@ export default function CardDetailModal() {
 
   const DetailView = DETAIL_COMPONENT_BY_ID[activeCard.id];
   const rarity = RARITY_CONFIG[activeCard.rarity] || RARITY_CONFIG.STANDARD;
+  const miniAsset = getMediaAsset(activeCard.mediaKey);
 
   const handleCopyShareUrl = async () => {
     try {
@@ -121,7 +125,7 @@ export default function CardDetailModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#080808]/90 p-2 backdrop-blur-md sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060606]/92 p-2 backdrop-blur-md sm:p-5"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) {
           closeDetail();
@@ -134,68 +138,104 @@ export default function CardDetailModal() {
         aria-modal="true"
         aria-labelledby="detail-modal-title"
         tabIndex={-1}
-        className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#0B0B0B] shadow-2xl outline-none"
+        className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#0B0B0B] shadow-[0_30px_90px_rgba(0,0,0,0.9)] outline-none"
       >
-        {/* Top Modal HUD (inspired by docked mini-card chrome) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#303030] bg-[#111111] px-4 py-3.5 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
-            {/* Tilted docked mini-card badge */}
-            <div
-              aria-hidden="true"
-              className="hidden h-12 w-9 shrink-0 -rotate-6 flex-col justify-between rounded border border-[#F5C400] bg-[#191919] p-1 sm:flex"
-            >
-              <span className="font-mono text-[8px] font-bold text-[#F5C400]">
-                {activeCard.number}
-              </span>
-              <span className="font-display text-[8px] font-bold text-[#F5F5F5]">XIV</span>
-            </div>
-
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
-                <span className="text-[#F5C400]">{activeCard.number} / 14</span>
-                <span className="text-[#606060]">·</span>
-                <span className="text-[#A0A0A0]">{activeCard.category}</span>
-                <span
-                  className={`rounded border px-1.5 py-0.5 text-[10px] ${rarity.badgeClass}`}
-                >
-                  {rarity.label}
-                </span>
-                <span className="inline-flex items-center gap-1 text-[#F5C400]">
-                  <CheckCircle2 className="h-3 w-3" />
-                  Collected ({collectedCount}/{totalCount})
-                </span>
-              </div>
-              <h2
-                id="detail-modal-title"
-                className="truncate font-display text-xl font-bold text-[#F5F5F5] sm:text-2xl"
-              >
-                {activeCard.title}{' '}
-                <span className="font-serif font-normal italic text-[#FFE082]">
-                  — {activeCard.serifAccent}
-                </span>
-              </h2>
-            </div>
+        {/* Editorial Reveal Veil (260ms, skipped under reduced-motion) */}
+        {!reducedMotion && (
+          <div
+            key={veilKey}
+            aria-hidden="true"
+            className="detail-transition-veil pointer-events-none absolute inset-0 z-40 flex items-center justify-center bg-[#080808]"
+          >
+            <span className="font-display text-xl font-bold tracking-[0.22em] text-[#F5C400]">
+              SAXA XIV <span className="font-serif font-normal italic text-[#F5F5F5]">Collect</span>
+            </span>
           </div>
+        )}
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleCopyShareUrl}
-              aria-label="Copy shareable link to this card"
-              className="inline-flex items-center gap-1.5 rounded border border-[#303030] bg-[#191919] px-3 py-1.5 font-mono text-[11px] text-[#A0A0A0] transition hover:border-[#F5C400] hover:text-[#F5C400]"
-            >
-              {linkCopied ? <Check className="h-3.5 w-3.5 text-[#F5C400]" /> : <Link2 className="h-3.5 w-3.5" />}
-              <span className="hidden sm:inline">{linkCopied ? 'Link Copied' : 'Share URL'}</span>
-            </button>
+        {/* Top Docked Physical Mini-Card Chrome */}
+        <div className="relative border-b border-[#303030] bg-gradient-to-r from-[#16130B] via-[#111111] to-[#111111] px-4 py-4 sm:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-4">
+              {/* Docked Tilted Miniature Physical Card Replica */}
+              <div className="relative hidden shrink-0 sm:block">
+                <div className="card-chamfer h-16 w-12 -rotate-6 overflow-hidden border border-[#F5C400] bg-[#191919] p-1 shadow-lg">
+                  {miniAsset.isReal && miniAsset.src ? (
+                    <img
+                      src={miniAsset.src}
+                      alt=""
+                      className={`h-full w-full rounded-[2px] object-cover ${
+                        activeCard.mediaPosition || 'object-center'
+                      }`}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col justify-between bg-[#101010] p-1">
+                      <span className="font-mono text-[8px] font-bold text-[#F5C400]">
+                        {activeCard.number}
+                      </span>
+                      <span className="font-display text-[9px] font-bold text-[#F5F5F5]">XIV</span>
+                    </div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={closeDetail}
+                  aria-label="Close card detail dialog"
+                  className="absolute -bottom-1.5 -right-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#F5C400] bg-[#080808] text-[#F5C400] shadow transition hover:bg-[#F5C400] hover:text-[#080808]"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
 
-            <button
-              type="button"
-              onClick={closeDetail}
-              aria-label="Close card detail dialog"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#303030] bg-[#191919] text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
-            >
-              <X className="h-4 w-4" />
-            </button>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em]">
+                  <span className="font-semibold text-[#F5C400]">{activeCard.number} / 14</span>
+                  <span className="text-[#505050]">·</span>
+                  <span className="text-[#A0A0A0]">{activeCard.category}</span>
+                  <span className={`rounded border px-1.5 py-0.5 text-[9.5px] ${rarity.badgeClass}`}>
+                    {rarity.label}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[#F5C400]">
+                    <CheckCircle2 className="h-3 w-3" />
+                    Collected ({collectedCount}/{totalCount})
+                  </span>
+                </div>
+                <h2
+                  id="detail-modal-title"
+                  className="mt-1 truncate font-display text-xl font-bold tracking-tight text-[#F5F5F5] sm:text-3xl"
+                >
+                  {activeCard.title}{' '}
+                  <span className="font-serif font-normal italic text-[#F5C400]">
+                    — {activeCard.serifAccent}
+                  </span>
+                </h2>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopyShareUrl}
+                aria-label="Copy shareable link to this card"
+                className="inline-flex items-center gap-1.5 rounded border border-[#303030] bg-[#191919] px-3 py-1.5 font-mono text-[11px] text-[#A0A0A0] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+              >
+                {linkCopied ? (
+                  <Check className="h-3.5 w-3.5 text-[#F5C400]" />
+                ) : (
+                  <Link2 className="h-3.5 w-3.5" />
+                )}
+                <span className="hidden sm:inline">{linkCopied ? 'Link Copied' : 'Share URL'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={closeDetail}
+                aria-label="Close card detail dialog"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#303030] bg-[#191919] text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -205,12 +245,12 @@ export default function CardDetailModal() {
         </div>
 
         {/* Bottom Prev / Next Card Bar */}
-        <div className="flex items-center justify-between gap-3 border-t border-[#303030] bg-[#111111] px-4 py-3 sm:px-6">
+        <div className="flex items-center justify-between gap-3 border-t border-[#303030] bg-[#111111] px-4 py-3 sm:px-7">
           {prevCard && (
             <button
               type="button"
               onClick={() => openCard(prevCard)}
-              className="inline-flex min-w-0 items-center gap-2 rounded border border-[#303030] bg-[#191919] px-3 py-2 text-left font-mono text-xs text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
+              className="inline-flex min-w-0 items-center gap-2 rounded border border-[#303030] bg-[#191919] px-3.5 py-2 text-left font-mono text-xs text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">
@@ -223,10 +263,10 @@ export default function CardDetailModal() {
             <button
               type="button"
               onClick={() => openCard(nextCard)}
-              className="inline-flex min-w-0 items-center gap-2 rounded border border-[#F5C400]/60 bg-[#191919] px-3 py-2 text-right font-mono text-xs text-[#FFE082] transition hover:bg-[#F5C400] hover:text-[#080808]"
+              className="inline-flex min-w-0 items-center gap-2 rounded border border-[#F5C400]/70 bg-[#181408] px-3.5 py-2 text-right font-mono text-xs text-[#FFE082] transition hover:bg-[#F5C400] hover:text-[#080808]"
             >
               <span className="truncate">
-                Next: {nextCard.number} · {nextCard.title}
+                Next Card: {nextCard.number} · {nextCard.title}
               </span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </button>

@@ -6,15 +6,16 @@
 
 ---
 
-## Summary of Results
+## Summary of Results (Art-Direction & Real-Asset Final Build)
 
 | Metric / Audit | Verified Result |
 | :--- | :--- |
-| **Lighthouse Performance** | **93** (`LCP: 2.1 s`, `FCP: 2.1 s`, `CLS: 0`, `TBT: 190 ms`) |
+| **Lighthouse Performance** | **76** (`LCP: 2.0 s`, `FCP: 2.0 s`, `CLS: 0`, `TBT: 840 ms` — prior pre-overhaul build measured **93**) |
 | **Lighthouse Accessibility** | **100** |
 | **Lighthouse Best Practices** | **100** |
 | **Lighthouse SEO** | **100** |
 | **Browser Console / Page Errors** | **0** errors observed across tested flows |
+| **Real Personal Assets & PDF** | All **7** personal images (`profile1.jpg`, `starbucks.jpg`, `architecture1.jpg`, `guitar.jpg`, `gaming.jpg`, `sports.jpg`, `anime-marvel.jpg`) & real `resume.pdf` (156 KB) verified HTTP `200` with **0** broken images |
 | **Responsive Horizontal Overflow** | **0 px** overflow across all 8 target viewports (`1920×1080` down to `375×667`) |
 
 ---

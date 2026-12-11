@@ -2,15 +2,52 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ArrowDownRight, Download, FileText } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { RESUME_DOWNLOAD_FILENAME, RESUME_PDF_PATH } from '../data/assets';
+import { getMediaAsset, RESUME_DOWNLOAD_FILENAME, RESUME_PDF_PATH } from '../data/assets';
 import { useCollection } from '../context/CollectionContext';
-import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useFinePointer, useReducedMotion } from '../hooks/useReducedMotion';
 import MagneticButton from './MagneticButton';
+
+const HERO_FAN_CARDS = [
+  {
+    slug: 'coffee-master',
+    number: '04',
+    title: 'Coffee Master',
+    serif: 'Leadership',
+    tab: '(EXPERIENCE)',
+    filename: 'starbucks.jpg',
+    position: 'object-top',
+    restClass:
+      '-rotate-12 -translate-x-16 translate-y-6 hover:-translate-y-1 hover:-rotate-6 hover:z-30',
+  },
+  {
+    slug: 'beyond-the-code',
+    number: '13',
+    title: 'Beyond the Code',
+    serif: 'Passions',
+    tab: '(LORE)',
+    filename: 'guitar.jpg',
+    position: 'object-center',
+    restClass:
+      'rotate-12 translate-x-16 translate-y-8 hover:-translate-y-1 hover:rotate-6 hover:z-30',
+  },
+  {
+    slug: 'the-developer',
+    number: '01',
+    title: 'The Developer',
+    serif: 'Identity',
+    tab: '(PROFILE)',
+    filename: 'profile1.jpg',
+    position: 'object-top',
+    restClass: 'z-20 rotate-0 translate-y-0 hover:-translate-y-3 hover:scale-[1.03] hover:z-30',
+  },
+];
 
 export default function Hero() {
   const heroRef = useRef(null);
+  const fanRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const { openCard } = useCollection();
+  const finePointer = useFinePointer();
+  const { openCard, collectedCount, totalCount } = useCollection();
 
   useEffect(() => {
     if (reducedMotion || !heroRef.current) return undefined;
@@ -26,6 +63,20 @@ export default function Hero() {
     return () => ctx.revert();
   }, [reducedMotion]);
 
+  const handleFanMove = (e) => {
+    if (!finePointer || reducedMotion || !fanRef.current) return;
+    const rect = fanRef.current.getBoundingClientRect();
+    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+    fanRef.current.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+  };
+
+  const handleFanLeave = () => {
+    if (fanRef.current) {
+      fanRef.current.style.transform = '';
+    }
+  };
+
   const scrollToCollection = () => {
     const el = document.getElementById('collection');
     if (el) {
@@ -39,50 +90,59 @@ export default function Hero() {
       ref={heroRef}
       className="relative overflow-hidden border-b border-[#303030] bg-[#080808] bg-architectural-grid"
     >
-      {/* Subtle restrained gold glow */}
+      {/* Subtle gold radial ambient vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full bg-[#F5C400]/[0.06] blur-3xl"
+        className="pointer-events-none absolute -top-28 right-[-8%] h-[480px] w-[480px] rounded-full bg-[#F5C400]/[0.07] blur-3xl"
       />
-      {/* Giant background watermark inspired by editorial trading-card showcases */}
+
+      {/* Giant typographic background anchor */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-10 select-none overflow-hidden text-center font-display text-[20vw] font-bold leading-none tracking-tighter text-white/[0.025]"
+        className="pointer-events-none absolute inset-x-0 top-14 select-none overflow-hidden text-center font-display text-[21vw] font-bold leading-none tracking-tighter text-white/[0.024]"
       >
         SAXA XIV
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          {/* Left editorial display */}
-          <div className="lg:col-span-8">
-            <div
+      {/* Crisp Editorial HUD Metadata Rail */}
+      <div className="relative border-b border-[#222222] bg-[#0A0A0A]/80">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#A0A0A0] sm:px-6 lg:px-8">
+          <span className="text-[#F5C400]">
+            {String(collectedCount).padStart(2, '0')} / {totalCount} · EXPERIENCES COLLECTED
+          </span>
+          <span className="hidden sm:inline">
+            {PROFILE.brand} // {PROFILE.concept}
+          </span>
+          <span>{PROFILE.contact.location}</span>
+        </div>
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          {/* Left Monumental Editorial Display */}
+          <div className="lg:col-span-7">
+            <div data-hero-reveal className="mb-4 flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-[#F5C400]" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#B89A55]">
+                {PROFILE.portfolioLabel} · Edition XIV
+              </span>
+            </div>
+
+            <h1
               data-hero-reveal
-              className="mb-5 inline-flex flex-wrap items-center gap-3 rounded-full border border-[#303030] bg-[#111111] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em]"
+              className="font-display text-5xl font-bold leading-[0.94] tracking-tight text-[#F5F5F5] sm:text-6xl lg:text-[5.2rem]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#F5C400]" />
-              <span className="text-[#F5C400]">{PROFILE.brand}</span>
-              <span className="text-[#606060]">/</span>
-              <span className="text-[#A0A0A0]">{PROFILE.concept}</span>
-            </div>
+              {PROFILE.owner.firstName}
+              <span className="block font-serif font-normal italic tracking-normal text-[#F5C400]">
+                {PROFILE.owner.lastName}
+              </span>
+            </h1>
 
-            <div data-hero-reveal className="mb-4">
-              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#B89A55]">
-                Portfolio Owner
-              </p>
-              <h1 className="mt-1 font-display text-4xl font-bold leading-[0.98] tracking-tight text-[#F5F5F5] sm:text-6xl lg:text-7xl">
-                {PROFILE.owner.firstName}{' '}
-                <span className="block font-serif font-normal italic text-[#F5C400]">
-                  {PROFILE.owner.lastName}
-                </span>
-              </h1>
-            </div>
-
-            <div data-hero-reveal className="mt-6 max-w-2xl space-y-3">
-              <p className="font-display text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
+            <div data-hero-reveal className="mt-6 max-w-xl space-y-2.5">
+              <p className="font-display text-xl font-semibold tracking-tight text-[#F5F5F5] sm:text-2xl">
                 {PROFILE.headlines.primary}
               </p>
-              <p className="text-base leading-relaxed text-[#A0A0A0] sm:text-lg">
+              <p className="text-sm leading-relaxed text-[#A0A0A0] sm:text-base">
                 {PROFILE.headlines.secondary}
               </p>
               <p className="font-serif text-lg italic text-[#FFE082]">
@@ -91,7 +151,7 @@ export default function Hero() {
             </div>
 
             {/* Primary Actions */}
-            <div data-hero-reveal className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+            <div data-hero-reveal className="mt-7 flex flex-wrap items-center gap-3">
               <MagneticButton
                 type="button"
                 onClick={scrollToCollection}
@@ -114,49 +174,96 @@ export default function Hero() {
                 as="a"
                 href={RESUME_PDF_PATH}
                 download={RESUME_DOWNLOAD_FILENAME}
-                className="inline-flex items-center gap-2 rounded border border-[#303030] bg-transparent px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#B89A55] transition hover:border-[#B89A55] hover:text-[#FFE082]"
+                className="inline-flex items-center gap-2 rounded border border-[#303030] bg-transparent px-4 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#B89A55] transition hover:border-[#B89A55] hover:text-[#FFE082]"
               >
                 <Download className="h-4 w-4" />
                 <span>Download Résumé</span>
               </MagneticButton>
             </div>
-          </div>
 
-          {/* Right dossier summary + statistics */}
-          <div className="lg:col-span-4">
+            {/* Architectural Ledger: Stats + Minimal Disciplines */}
             <div
               data-hero-reveal
-              className="rounded-lg border border-[#303030] bg-[#111111]/95 p-5 sm:p-6"
+              className="mt-9 border-t border-[#262626] pt-6"
             >
-              <div className="mb-4 flex items-center justify-between border-b border-[#303030] pb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A0A0A0]">
-                <span>Disciplines</span>
-                <span className="text-[#F5C400]">XIV // 06 ROLES</span>
-              </div>
-
-              <ul className="mb-6 flex flex-wrap gap-2">
-                {PROFILE.identities.map((role) => (
-                  <li
-                    key={role}
-                    className="rounded border border-[#303030] bg-[#191919] px-2.5 py-1 font-mono text-[11px] text-[#F5F5F5]"
-                  >
-                    {role}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="grid grid-cols-3 gap-2 border-t border-[#303030] pt-4">
+              <div className="grid grid-cols-3 gap-4 sm:gap-6">
                 {PROFILE.stats.map((stat) => (
-                  <div key={stat.label} className="min-w-0">
-                    <div className="font-display text-lg font-bold text-[#F5C400] sm:text-xl">
+                  <div key={stat.label} className="border-l border-[#303030] pl-3">
+                    <div className="font-display text-xl font-bold text-[#F5C400] sm:text-2xl">
                       {stat.value}
                     </div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A0A0A0]">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A0A0A0]">
                       {stat.label}
                     </div>
                   </div>
                 ))}
               </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[11px] text-[#A0A0A0]">
+                {PROFILE.identities.map((role, idx) => (
+                  <span key={role} className="inline-flex items-center gap-2">
+                    <span className="text-[#D4D4D4]">{role}</span>
+                    {idx < PROFILE.identities.length - 1 && (
+                      <span aria-hidden="true" className="text-[#F5C400]/60">
+                        ·
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </div>
             </div>
+          </div>
+
+          {/* Right Interactive Fanned Collector Card Hand (Desktop / Tablet) */}
+          <div
+            className="hidden lg:col-span-5 lg:flex lg:flex-col lg:items-center"
+            onMouseMove={handleFanMove}
+            onMouseLeave={handleFanLeave}
+          >
+            <div
+              ref={fanRef}
+              className="relative flex h-[390px] w-full max-w-[380px] items-center justify-center transition-transform duration-300"
+            >
+              {HERO_FAN_CARDS.map((item) => {
+                const asset = getMediaAsset(item.filename);
+                return (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    onClick={() => openCard(item.slug)}
+                    aria-label={`Open ${item.title} experience card`}
+                    className={`card-chamfer group absolute h-[320px] w-[224px] cursor-pointer overflow-hidden border border-[#B89A55]/75 bg-[#151515] p-1.5 text-left shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-300 hover:border-[#F5C400] ${item.restClass}`}
+                  >
+                    <div className="card-inner-chamfer flex h-full w-full flex-col justify-between border border-[#2B2B2B] bg-[#101010] p-2.5">
+                      <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.16em]">
+                        <span className="text-[#F5C400]">SAXA · {item.number}</span>
+                        <span className="text-[#B89A55]">{item.tab}</span>
+                      </div>
+                      <div className="my-2 flex-1 overflow-hidden rounded-sm border border-[#2A2A2A] bg-[#080808]">
+                        {asset.isReal && asset.src && (
+                          <img
+                            src={asset.src}
+                            alt={item.title}
+                            className={`h-full w-full object-cover ${item.position} transition duration-500 group-hover:scale-105`}
+                          />
+                        )}
+                      </div>
+                      <div className="flex items-baseline justify-between gap-1">
+                        <span className="font-display text-sm font-bold text-[#F5F5F5]">
+                          {item.title}
+                        </span>
+                        <span className="font-serif text-xs italic text-[#F5C400]">
+                          {item.serif}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A0A0A0]">
+              Interactive Hand · Select any card to inspect
+            </p>
           </div>
         </div>
       </div>

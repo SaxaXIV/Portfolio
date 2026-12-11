@@ -23,20 +23,19 @@ npm run preview  # Preview built production bundle locally
 
 ---
 
-## Adding Your Personal Photos & Résumé Assets
+## Personal Photos & Résumé Assets
 
-The repository started empty without existing image files, so the portfolio uses a safe auto-discovery loader (`src/data/assets.js` via `import.meta.glob`) and renders crisp black-and-gold architectural placeholders without triggering 404 errors.
+All 7 personal photographs are integrated in `src/assets/media/` and auto-loaded via `src/data/assets.js` (`import.meta.glob`):
+- `src/assets/media/profile1.jpg` (Hero fan, Card 01, Card 11)
+- `src/assets/media/starbucks.jpg` (Hero fan, Card 04, Card 11)
+- `src/assets/media/architecture1.jpg` (Card 11)
+- `src/assets/media/guitar.jpg` (Hero fan, Card 11, Card 13)
+- `src/assets/media/gaming.jpg` (Card 11, Card 13)
+- `src/assets/media/sports.jpg` (Card 13)
+- `src/assets/media/anime-marvel.jpg` (Card 13)
+- `public/resume.pdf` (your original uploaded PDF résumé)
 
-To display your real personal photographs:
-
-1. Create the folder `src/assets/media/` (if not already present).
-2. Drop your original files using these exact filenames:
-   - `src/assets/media/profile1.jpg` (used in Card 01 & Card 11)
-   - `src/assets/media/starbucks.jpg` (used in Card 04 & Card 11)
-   - `src/assets/media/architecture1.jpg` (used in Card 11)
-   - `src/assets/media/resume-preview.png` (used in Card 12)
-   - Any extra `.jpg` / `.png` / `.webp` photos placed in `src/assets/media/` also appear automatically in **Card 11 — Through My Lens**.
-3. Replace `public/resume.pdf` with your personal PDF résumé (keeping the filename `resume.pdf`). The currently bundled `public/resume.pdf` was generated strictly from the verified credentials in your project brief.
+To add an optional static screenshot image for Card 12 (`The Credentials`), drop `resume-preview.png` into `src/assets/media/`. Any additional `.jpg` / `.png` / `.webp` photos placed in `src/assets/media/` also appear automatically in **Card 11 — Through My Lens**.
 
 ---
 

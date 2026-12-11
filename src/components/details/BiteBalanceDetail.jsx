@@ -1,18 +1,31 @@
-import { AlertCircle, CheckCircle2, Layers } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ExternalLink, Layers } from 'lucide-react';
 
 export default function BiteBalanceDetail({ card }) {
-  const { project, type, summary, stack, sections, noteOnLinks } = card.detail;
+  const { project, type, liveUrl, summary, stack, sections, noteOnLinks } = card.detail;
 
   return (
     <div className="space-y-8">
       <div className="rounded-xl border border-[#F5C400]/60 bg-gradient-to-br from-[#19160A] to-[#111111] p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#F5C400]">
             {type} // EPIC CASE STUDY
           </span>
-          <span className="rounded border border-[#303030] bg-[#191919] px-2.5 py-1 font-mono text-[11px] text-[#FFE082]">
-            {stack.join(' · ')}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded border border-[#303030] bg-[#191919] px-2.5 py-1 font-mono text-[11px] text-[#FFE082]">
+              {stack.join(' · ')}
+            </span>
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded border border-[#F5C400] bg-[#F5C400] px-3 py-1 font-mono text-[11px] font-semibold text-[#080808] transition hover:bg-[#FFE082]"
+              >
+                <span>Visit Live Demo</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
+          </div>
         </div>
         <h3 className="mt-2 font-display text-2xl font-bold text-[#F5F5F5] sm:text-3xl">
           {project}

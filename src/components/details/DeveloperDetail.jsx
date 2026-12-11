@@ -17,7 +17,7 @@ export default function DeveloperDetail({ card }) {
               <img
                 src={portrait.src}
                 alt="Portrait of Joshua Kyle C. Dimayuga"
-                className="h-auto w-full object-cover"
+                className="aspect-[3/4] h-auto w-full object-cover object-top"
               />
             ) : (
               <div className="flex aspect-[3/4] flex-col items-center justify-center p-6 text-center">

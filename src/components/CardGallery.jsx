@@ -9,14 +9,14 @@ import ExperienceCard from './ExperienceCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Subtle curated offsets for desktop Deck View (inspired by editorial trading-card tables)
-const DECK_STAGGER_CLASSES = [
-  'lg:-rotate-[1.2deg] lg:translate-y-0',
-  'lg:rotate-[1deg] lg:translate-y-5',
-  'lg:-rotate-[0.6deg] lg:-translate-y-1',
-  'lg:rotate-[1.4deg] lg:translate-y-4',
-  'lg:-rotate-[1deg] lg:translate-y-2',
-  'lg:rotate-[0.7deg] lg:-translate-y-2',
+// Asymmetric spatial choreography inspired by curated collector exhibitions
+const DECK_CHOREOGRAPHY = [
+  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[2.2deg] lg:translate-y-0 lg:justify-self-start',
+  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[1.8deg] lg:translate-y-10 lg:justify-self-center',
+  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[1.4deg] lg:translate-y-4 lg:justify-self-end',
+  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[2.1deg] lg:translate-y-12 lg:justify-self-center',
+  'max-w-[330px] mr-auto sm:max-w-none lg:max-w-[320px] lg:-rotate-[1.9deg] lg:translate-y-2 lg:justify-self-start',
+  'max-w-[330px] ml-auto sm:max-w-none lg:max-w-[320px] lg:rotate-[1.4deg] lg:translate-y-14 lg:justify-self-end',
 ];
 
 export default function CardGallery() {
@@ -51,7 +51,7 @@ export default function CardGallery() {
     if (reducedMotion || !sectionRef.current) return undefined;
     const ctx = gsap.context(() => {
       gsap.from('[data-card-slot]', {
-        y: 26,
+        y: 28,
         opacity: 0,
         duration: 0.55,
         stagger: 0.045,
@@ -74,30 +74,38 @@ export default function CardGallery() {
       id="collection"
       ref={sectionRef}
       aria-labelledby="collection-heading"
-      className="relative border-b border-[#303030] bg-[#080808] py-14 sm:py-20"
+      className="relative overflow-hidden border-b border-[#303030] bg-[#080808] py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Subtle architectural watermark behind gallery stream */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none sticky top-28 select-none text-center font-display text-[22vw] font-bold leading-none tracking-tighter text-white/[0.018]"
+      >
+        COLLECTION
+      </div>
+
+      <div className="relative z-10 mx-auto -mt-[14vw] max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Collection Header & Progress HUD */}
         <div className="mb-8 flex flex-col gap-6 border-b border-[#303030] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#B89A55]">
-              Interactive Archive // XIV Cards
+              Collector Exhibition // XIV Cards
             </p>
             <h2
               id="collection-heading"
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-4xl"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-5xl"
             >
               The Experience{' '}
               <span className="font-serif font-normal italic text-[#F5C400]">Collection</span>
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#A0A0A0]">
-              Inspect any card to open its full dossier and register it in your collection. Hovering
-              lets you examine the foil finish without triggering collection.
+              Explore the tactile deck below. Hovering tilts each slab to catch the metallic foil;
+              selecting any card opens its full dossier and stamps it into your archive.
             </p>
           </div>
 
           {/* Progress Counter */}
-          <div className="w-full max-w-sm rounded-lg border border-[#303030] bg-[#111111] p-4">
+          <div className="w-full max-w-sm rounded-lg border border-[#303030] bg-[#111111]/95 p-4">
             <div className="mb-2 flex items-center justify-between font-mono text-xs">
               <span className="uppercase tracking-[0.16em] text-[#A0A0A0]">
                 Collection Progress
@@ -123,8 +131,7 @@ export default function CardGallery() {
         </div>
 
         {/* Controls Bar: Filters + View Mode Switch */}
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          {/* Discipline filter pills */}
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div
             role="group"
             aria-label="Filter experiences by discipline"
@@ -166,7 +173,6 @@ export default function CardGallery() {
             </button>
           </div>
 
-          {/* Deck vs Grid View Switch */}
           <div
             role="group"
             aria-label="Layout view mode"
@@ -203,7 +209,7 @@ export default function CardGallery() {
 
         {/* Golden XIV Secret Banner */}
         <div
-          className={`mb-10 rounded-lg border p-4 transition sm:p-5 ${
+          className={`mb-12 rounded-lg border p-4 transition sm:p-5 ${
             isGoldenUnlocked
               ? 'border-[#F5C400] bg-gradient-to-r from-[#1A1506] via-[#221A07] to-[#111111]'
               : 'border-[#303030] bg-[#111111]'
@@ -277,22 +283,24 @@ export default function CardGallery() {
             </button>
           </div>
         ) : viewMode === 'deck' ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-10 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-y-12 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-20 lg:pb-12">
             {filteredCards.map((card, index) => (
-              <div key={card.id} data-card-slot>
+              <div
+                key={card.id}
+                data-card-slot
+                className={`w-full ${DECK_CHOREOGRAPHY[index % DECK_CHOREOGRAPHY.length]}`}
+              >
                 <ExperienceCard
                   card={card}
                   isCollected={collectedIds.includes(card.id)}
                   onOpen={openCard}
-                  deckOffsetClass={`${
-                    DECK_STAGGER_CLASSES[index % DECK_STAGGER_CLASSES.length]
-                  } hover:z-20 hover:rotate-0 hover:translate-y-0`}
+                  deckOffsetClass="hover:z-30 lg:hover:rotate-0 lg:hover:translate-y-0"
                 />
               </div>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredCards.map((card) => (
               <div key={card.id} data-card-slot>
                 <ExperienceCard

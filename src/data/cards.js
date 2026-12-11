@@ -51,6 +51,8 @@ export const EXPERIENCE_CARDS = [
     rarity: 'STANDARD',
     disciplines: ['Web Development', 'Design'],
     mediaKey: 'profile1.jpg',
+    mediaPosition: 'object-top',
+    cardAccent: '#D8B45A',
     detail: {
       name: 'Joshua Kyle C. Dimayuga',
       summary:
@@ -183,6 +185,8 @@ export const EXPERIENCE_CARDS = [
     rarity: 'RARE',
     disciplines: ['Design'],
     mediaKey: 'starbucks.jpg',
+    mediaPosition: 'object-top',
+    cardAccent: '#C89B54',
     detail: {
       company: 'Starbucks Coffee Company',
       role: 'Coffee Master / Barista',
@@ -409,9 +413,11 @@ export const EXPERIENCE_CARDS = [
     rarity: 'EPIC',
     disciplines: ['Web Development', 'Design'],
     mediaKey: null,
+    cardAccent: '#F5C400',
     detail: {
       project: 'BiteBalance',
       type: 'Capstone Project',
+      liveUrl: 'https://bitebalancever17.netlify.app',
       summary:
         'A culturally-aware nutrition tracking application with real-time data sync. Implemented responsive frontend with React and backend services using Supabase.',
       stack: ['React', 'Node.js', 'Supabase', 'Netlify'],
@@ -453,7 +459,7 @@ export const EXPERIENCE_CARDS = [
         },
       ],
       noteOnLinks:
-        'Live demo and repository links are omitted until verified public URLs are provided.',
+        'Verified capstone live deployment linked above; source repository link omitted until a public URL is provided.',
     },
   },
   {
@@ -585,6 +591,8 @@ export const EXPERIENCE_CARDS = [
     rarity: 'STANDARD',
     disciplines: ['Design'],
     mediaKey: 'architecture1.jpg',
+    mediaPosition: 'object-center',
+    cardAccent: '#E2C066',
     detail: {
       intro:
         'A curated photography gallery honoring natural tones, composition, and personal milestones without artificial replacements.',
@@ -609,6 +617,20 @@ export const EXPERIENCE_CARDS = [
           title: 'Professional Portrait',
           caption: 'Joshua Kyle C. Dimayuga — developer, designer, and QA practitioner.',
           aspect: 'aspect-[3/4]',
+        },
+        {
+          id: 'guitar-live',
+          filename: 'guitar.jpg',
+          title: 'Late-Night Guitar Session',
+          caption: 'Self-taught guitarist exploring Japanese rock, anime openings, and worship arrangements.',
+          aspect: 'aspect-square',
+        },
+        {
+          id: 'gaming-shelf',
+          filename: 'gaming.jpg',
+          title: 'RPG & Model Kit Archive',
+          caption: 'Personal collection of console RPGs, artbooks, and Tamiya/Gundam model kits.',
+          aspect: 'aspect-[9/16]',
         },
       ],
     },
@@ -651,13 +673,16 @@ export const EXPERIENCE_CARDS = [
       'Four RPG-inspired personal subcards exploring music, tabletop/console RPGs, competitive sports, and storytelling.',
     rarity: 'STANDARD',
     disciplines: ['Design'],
-    mediaKey: null,
+    mediaKey: 'guitar.jpg',
+    mediaPosition: 'object-center',
+    cardAccent: '#D4A843',
     detail: {
       subcards: [
         {
           id: 'guitar',
           title: 'Guitar',
           slot: 'ITEM 01 // ACOUSTIC & ELECTRIC',
+          imageFile: 'guitar.jpg',
           description:
             'Self-taught guitarist who loves Japanese music and explores different genres, from worship songs to anime opening themes.',
         },
@@ -665,6 +690,7 @@ export const EXPERIENCE_CARDS = [
           id: 'gaming',
           title: 'Gaming',
           slot: 'ITEM 02 // RPG ARCHIVE',
+          imageFile: 'gaming.jpg',
           description:
             'Avid RPG gamer with an extensive collection of games and model kits. Always ready for the next adventure.',
         },
@@ -672,6 +698,7 @@ export const EXPERIENCE_CARDS = [
           id: 'sports',
           title: 'Sports',
           slot: 'ITEM 03 // ARENA',
+          imageFile: 'sports.jpg',
           description:
             'Enjoys basketball and table tennis. Competitive at heart and a team player by nature.',
         },
@@ -679,6 +706,7 @@ export const EXPERIENCE_CARDS = [
           id: 'anime-marvel',
           title: 'Anime and Marvel',
           slot: 'ITEM 04 // STORYTELLING',
+          imageFile: 'anime-marvel.jpg',
           description:
             'Passionate about anime series and the Marvel Cinematic Universe.',
         },

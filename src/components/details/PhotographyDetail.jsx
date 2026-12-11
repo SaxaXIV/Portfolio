@@ -20,6 +20,10 @@ export default function PhotographyDetail({ card }) {
       'profile1.jpg',
       'starbucks.jpg',
       'architecture1.jpg',
+      'guitar.jpg',
+      'gaming.jpg',
+      'sports.jpg',
+      'anime-marvel.jpg',
       'resume-preview.png',
     ]).map((item, i) => ({
       id: `extra-${i}`,
