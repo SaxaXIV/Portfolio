@@ -1,40 +1,94 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { Crown, Download, ExternalLink, Sparkles, X } from 'lucide-react';
 import { GOLDEN_XIV_CARD } from '../data/cards';
 import { PROFILE } from '../data/profile';
 import { useCollection } from '../context/CollectionContext';
+import { useCardTilt } from '../hooks/useCardTilt';
 import { useFinePointer, useReducedMotion } from '../hooks/useReducedMotion';
 import { downloadGoldenCardPng } from '../utils/goldenCardPng';
 
 export default function GoldenCardModal() {
   const { isGoldenOpen, isGoldenUnlocked, completedAt, closeDetail } = useCollection();
+  const backdropRef = useRef(null);
   const dialogRef = useRef(null);
-  const cardRef = useRef(null);
   const finePointer = useFinePointer();
   const reducedMotion = useReducedMotion();
   const [downloaded, setDownloaded] = useState(false);
+  const isClosingRef = useRef(false);
+
+  const { elementRef: cardRef, handlers } = useCardTilt({
+    enabled: finePointer && !reducedMotion && isGoldenOpen,
+    maxTilt: 10,
+    liftY: -4,
+    scale: 1.015,
+    damping: 0.14,
+  });
 
   const linkedin = PROFILE.contact.socials.find((s) => s.label === 'LinkedIn');
 
+  const handleClose = useCallback(() => {
+    if (isClosingRef.current) return;
+    if (reducedMotion || !dialogRef.current || !backdropRef.current) {
+      closeDetail();
+      return;
+    }
+    isClosingRef.current = true;
+    gsap.to(dialogRef.current, {
+      scale: 0.94,
+      y: 12,
+      opacity: 0,
+      duration: 0.2,
+      ease: 'power2.in',
+    });
+    gsap.to(backdropRef.current, {
+      opacity: 0,
+      duration: 0.2,
+      ease: 'power2.in',
+      onComplete: () => {
+        isClosingRef.current = false;
+        closeDetail();
+      },
+    });
+  }, [closeDetail, reducedMotion]);
+
   useEffect(() => {
-    if (!isGoldenOpen) return undefined;
+    if (!isGoldenOpen || !isGoldenUnlocked) return undefined;
+    isClosingRef.current = false;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const ctx = gsap.context(() => {
+      if (!reducedMotion && dialogRef.current && backdropRef.current) {
+        gsap.fromTo(
+          backdropRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.24, ease: 'power2.out', clearProps: 'opacity' }
+        );
+        gsap.fromTo(
+          dialogRef.current,
+          { opacity: 0, scale: 0.92, y: 18 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+      }
+    });
+
     const focusTimer = setTimeout(() => dialogRef.current?.focus(), 10);
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        closeDetail();
+        handleClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      ctx.revert();
       clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isGoldenOpen, closeDetail]);
+  }, [isGoldenOpen, isGoldenUnlocked, handleClose, reducedMotion]);
 
   if (!isGoldenOpen || !isGoldenUnlocked) return null;
 
@@ -50,24 +104,6 @@ export default function GoldenCardModal() {
         day: 'numeric',
       });
 
-  const handleMove = (e) => {
-    if (!finePointer || reducedMotion || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = ((e.clientX - rect.left) / rect.width) * 100;
-    const py = ((e.clientY - rect.top) / rect.height) * 100;
-    const ry = ((px - 50) / 50) * 7;
-    const rx = ((50 - py) / 50) * 7;
-    cardRef.current.style.setProperty('--px', `${px.toFixed(1)}%`);
-    cardRef.current.style.setProperty('--py', `${py.toFixed(1)}%`);
-    cardRef.current.style.transform = `perspective(900px) rotateX(${rx.toFixed(
-      2
-    )}deg) rotateY(${ry.toFixed(2)}deg)`;
-  };
-
-  const handleLeave = () => {
-    if (cardRef.current) cardRef.current.style.transform = '';
-  };
-
   const handleDownload = () => {
     const ok = downloadGoldenCardPng(completedAt);
     if (ok) {
@@ -78,9 +114,10 @@ export default function GoldenCardModal() {
 
   return (
     <div
+      ref={backdropRef}
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#080808]/92 p-4 backdrop-blur-md"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) closeDetail();
+        if (e.target === e.currentTarget) handleClose();
       }}
     >
       <div
@@ -98,25 +135,28 @@ export default function GoldenCardModal() {
           </span>
           <button
             type="button"
-            onClick={closeDetail}
+            onClick={handleClose}
             aria-label="Close The Golden XIV dialog"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#303030] bg-[#191919] text-[#F5F5F5] hover:border-[#F5C400] hover:text-[#F5C400]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#303030] bg-[#191919] text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Metallic Gold Collector Card */}
+        {/* Metallic Gold Collector Card with Inertial 3D Tilt */}
         <div
           ref={cardRef}
-          onMouseMove={handleMove}
-          onMouseLeave={handleLeave}
-          className="card-chamfer relative overflow-hidden border-2 border-[#F5C400] bg-gradient-to-br from-[#292009] via-[#15120B] to-[#231B07] p-6 text-center transition-transform duration-300 sm:p-8"
+          {...handlers}
+          className="card-slab-3d card-chamfer relative overflow-hidden border-2 border-[#F5C400] bg-gradient-to-br from-[#292009] via-[#15120B] to-[#231B07] p-6 text-center sm:p-8"
         >
           {/* Animated metallic light sweep */}
           <div
             aria-hidden="true"
             className="golden-sweep-line pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FFE082]/25 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="card-prism-foil pointer-events-none absolute inset-0"
           />
           <div
             aria-hidden="true"

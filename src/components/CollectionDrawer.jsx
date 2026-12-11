@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { CheckCircle2, Circle, Crown, RotateCcw, X } from 'lucide-react';
 import { useCollection } from '../context/CollectionContext';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export default function CollectionDrawer() {
   const {
@@ -16,31 +18,93 @@ export default function CollectionDrawer() {
     resetCollection,
   } = useCollection();
 
+  const reducedMotion = useReducedMotion();
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const backdropRef = useRef(null);
   const drawerRef = useRef(null);
+  const backCardLeftRef = useRef(null);
+  const backCardFrontRef = useRef(null);
+  const isClosingRef = useRef(false);
+
+  const handleClose = useCallback(() => {
+    if (isClosingRef.current) return;
+    if (reducedMotion || !drawerRef.current || !backdropRef.current) {
+      setIsDrawerOpen(false);
+      return;
+    }
+    isClosingRef.current = true;
+    gsap.to(drawerRef.current, {
+      y: 14,
+      scale: 0.97,
+      opacity: 0,
+      duration: 0.17,
+      ease: 'power2.in',
+    });
+    gsap.to(backdropRef.current, {
+      opacity: 0,
+      duration: 0.17,
+      ease: 'power2.in',
+      onComplete: () => {
+        isClosingRef.current = false;
+        setIsDrawerOpen(false);
+      },
+    });
+  }, [reducedMotion, setIsDrawerOpen]);
 
   useEffect(() => {
     if (!isDrawerOpen) {
       setConfirmingReset(false);
       return undefined;
     }
+    isClosingRef.current = false;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const ctx = gsap.context(() => {
+      if (!reducedMotion && drawerRef.current && backdropRef.current) {
+        gsap.fromTo(
+          backdropRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.22, ease: 'power2.out', clearProps: 'opacity' }
+        );
+        gsap.fromTo(
+          drawerRef.current,
+          { y: 20, scale: 0.97, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+        if (backCardLeftRef.current) {
+          gsap.fromTo(
+            backCardLeftRef.current,
+            { rotate: -4, x: -10, opacity: 0 },
+            { rotate: -12, x: -28, opacity: 1, duration: 0.42, delay: 0.08, ease: 'power3.out', clearProps: 'opacity' }
+          );
+        }
+        if (backCardFrontRef.current) {
+          gsap.fromTo(
+            backCardFrontRef.current,
+            { rotate: 0, y: 12, opacity: 0 },
+            { rotate: 6, y: 0, opacity: 1, duration: 0.42, delay: 0.12, ease: 'power3.out', clearProps: 'opacity' }
+          );
+        }
+      }
+    });
+
     const focusTimer = setTimeout(() => drawerRef.current?.focus(), 10);
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        setIsDrawerOpen(false);
+        handleClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      ctx.revert();
       clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isDrawerOpen, setIsDrawerOpen]);
+  }, [isDrawerOpen, handleClose, reducedMotion]);
 
   if (!isDrawerOpen) return null;
 
@@ -51,9 +115,10 @@ export default function CollectionDrawer() {
 
   return (
     <div
+      ref={backdropRef}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#080808]/90 p-3 backdrop-blur-md sm:p-6"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) setIsDrawerOpen(false);
+        if (e.target === e.currentTarget) handleClose();
       }}
     >
       <div
@@ -64,13 +129,13 @@ export default function CollectionDrawer() {
         tabIndex={-1}
         className="grid max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-xl border border-[#303030] bg-[#111111] shadow-2xl outline-none md:grid-cols-12"
       >
-        {/* Left Visual Panel (inspired by fanned card-back silhouette display) */}
+        {/* Left Visual Panel */}
         <div className="relative flex flex-col justify-between border-b border-[#303030] bg-[#080808] p-6 md:col-span-5 md:border-b-0 md:border-r">
           <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-[#B89A55]">
             <span>SAXA XIV // ARCHIVE</span>
             <button
               type="button"
-              onClick={() => setIsDrawerOpen(false)}
+              onClick={handleClose}
               aria-label="Close collection drawer"
               className="flex h-8 w-8 items-center justify-center rounded-full border border-[#303030] bg-[#191919] text-[#F5F5F5] hover:border-[#F5C400] hover:text-[#F5C400] md:hidden"
             >
@@ -80,10 +145,16 @@ export default function CollectionDrawer() {
 
           {/* Fanned card-back visual */}
           <div className="relative my-8 flex h-44 items-center justify-center sm:h-52">
-            <div className="absolute h-40 w-28 -translate-x-7 -rotate-12 rounded-lg border border-[#303030] bg-[#141414] p-3">
+            <div
+              ref={backCardLeftRef}
+              className="absolute h-40 w-28 -translate-x-7 -rotate-12 rounded-lg border border-[#303030] bg-[#141414] p-3"
+            >
               <span className="font-mono text-[10px] text-[#606060]">XIV</span>
             </div>
-            <div className="relative z-10 flex h-44 w-32 rotate-6 flex-col justify-between rounded-lg border border-[#F5C400]/70 bg-[#191919] p-3.5 shadow-xl">
+            <div
+              ref={backCardFrontRef}
+              className="relative z-10 flex h-44 w-32 rotate-6 flex-col justify-between rounded-lg border border-[#F5C400]/70 bg-[#191919] p-3.5 shadow-xl"
+            >
               <span className="font-mono text-[10px] uppercase tracking-widest text-[#F5C400]">
                 SAXA
               </span>
@@ -139,7 +210,7 @@ export default function CollectionDrawer() {
             </span>
             <button
               type="button"
-              onClick={() => setIsDrawerOpen(false)}
+              onClick={handleClose}
               aria-label="Close collection drawer"
               className="hidden h-8 w-8 items-center justify-center rounded-full border border-[#303030] bg-[#191919] text-[#F5F5F5] hover:border-[#F5C400] hover:text-[#F5C400] md:flex"
             >
@@ -154,7 +225,7 @@ export default function CollectionDrawer() {
                 <button
                   key={card.id}
                   type="button"
-                  onClick={() => openCard(card)}
+                  onClick={() => openCard(card, null, 'expand')}
                   className={`flex w-full items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-left transition ${
                     collected
                       ? 'border-[#F5C400]/50 bg-[#17150E] hover:border-[#F5C400]'

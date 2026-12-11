@@ -32,6 +32,10 @@ export function CollectionProvider({ children }) {
   const [onlyUncollected, setOnlyUncollected] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [transitionMeta, setTransitionMeta] = useState({
+    originRect: null,
+    direction: 'expand',
+  });
 
   const { route, navigateToCard, navigateToGolden, navigateHome } = useHashRoute();
 
@@ -77,12 +81,23 @@ export function CollectionProvider({ children }) {
   }, [activeCard, collectCard]);
 
   const openCard = useCallback(
-    (cardOrSlug) => {
+    (cardOrSlug, originRect = null, direction = 'expand') => {
       const slug = typeof cardOrSlug === 'string' ? cardOrSlug : cardOrSlug?.slug;
       const cardObj = EXPERIENCE_CARDS.find((c) => c.slug === slug);
       if (!cardObj) return;
       playCardOpen(soundEnabled);
       setIsDrawerOpen(false);
+      setTransitionMeta({
+        originRect: originRect
+          ? {
+              left: originRect.left,
+              top: originRect.top,
+              width: originRect.width,
+              height: originRect.height,
+            }
+          : null,
+        direction,
+      });
       collectCard(cardObj.id);
       navigateToCard(cardObj.slug);
     },
@@ -99,6 +114,7 @@ export function CollectionProvider({ children }) {
 
   const closeDetail = useCallback(() => {
     playUiTick(soundEnabled);
+    setTransitionMeta({ originRect: null, direction: 'expand' });
     navigateHome();
   }, [navigateHome, soundEnabled]);
 
@@ -140,6 +156,7 @@ export function CollectionProvider({ children }) {
     toggleSound,
     isDrawerOpen,
     setIsDrawerOpen,
+    transitionMeta,
     activeCard,
     isGoldenOpen,
     openCard,

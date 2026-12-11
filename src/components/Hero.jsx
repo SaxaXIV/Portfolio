@@ -16,8 +16,9 @@ const HERO_FAN_CARDS = [
     tab: '(EXPERIENCE)',
     filename: 'starbucks.jpg',
     position: 'object-top',
+    depth: 0.65,
     restClass:
-      '-rotate-12 -translate-x-16 translate-y-6 hover:-translate-y-1 hover:-rotate-6 hover:z-30',
+      '-rotate-12 -translate-x-16 translate-y-6 hover:-translate-y-2 hover:-rotate-6 hover:z-30',
   },
   {
     slug: 'beyond-the-code',
@@ -27,8 +28,9 @@ const HERO_FAN_CARDS = [
     tab: '(LORE)',
     filename: 'guitar.jpg',
     position: 'object-center',
+    depth: 0.95,
     restClass:
-      'rotate-12 translate-x-16 translate-y-8 hover:-translate-y-1 hover:rotate-6 hover:z-30',
+      'rotate-12 translate-x-16 translate-y-8 hover:-translate-y-2 hover:rotate-6 hover:z-30',
   },
   {
     slug: 'the-developer',
@@ -38,13 +40,17 @@ const HERO_FAN_CARDS = [
     tab: '(PROFILE)',
     filename: 'profile1.jpg',
     position: 'object-top',
+    depth: 1.35,
     restClass: 'z-20 rotate-0 translate-y-0 hover:-translate-y-3 hover:scale-[1.03] hover:z-30',
   },
 ];
 
 export default function Hero() {
   const heroRef = useRef(null);
-  const fanRef = useRef(null);
+  const fanContainerRef = useRef(null);
+  const cardSlotRefs = useRef([]);
+  const fanRafRef = useRef(null);
+  const fanStateRef = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
   const reducedMotion = useReducedMotion();
   const finePointer = useFinePointer();
   const { openCard, collectedCount, totalCount } = useCollection();
@@ -55,25 +61,69 @@ export default function Hero() {
       gsap.from('[data-hero-reveal]', {
         opacity: 0,
         duration: 0.55,
-        stagger: 0.06,
-        ease: 'power2.out',
+        stagger: 0.055,
+        ease: 'power3.out',
         clearProps: 'opacity',
+      });
+      gsap.from('[data-hero-fan-card]', {
+        opacity: 0,
+        y: 26,
+        scale: 0.94,
+        duration: 0.65,
+        stagger: 0.09,
+        delay: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
     }, heroRef);
     return () => ctx.revert();
   }, [reducedMotion]);
 
+  useEffect(() => {
+    return () => {
+      if (fanRafRef.current) cancelAnimationFrame(fanRafRef.current);
+    };
+  }, []);
+
+  const runFanParallax = () => {
+    if (fanRafRef.current) return;
+    const tick = () => {
+      const s = fanStateRef.current;
+      s.x += (s.tx - s.x) * 0.12;
+      s.y += (s.ty - s.y) * 0.12;
+
+      cardSlotRefs.current.forEach((wrapper, idx) => {
+        if (!wrapper) return;
+        const depth = HERO_FAN_CARDS[idx]?.depth || 1;
+        wrapper.style.transform = `translate3d(${(s.x * depth).toFixed(2)}px, ${(
+          s.y * depth
+        ).toFixed(2)}px, 0)`;
+      });
+
+      if (Math.abs(s.tx - s.x) < 0.05 && Math.abs(s.ty - s.y) < 0.05) {
+        s.x = s.tx;
+        s.y = s.ty;
+        fanRafRef.current = null;
+        return;
+      }
+      fanRafRef.current = requestAnimationFrame(tick);
+    };
+    fanRafRef.current = requestAnimationFrame(tick);
+  };
+
   const handleFanMove = (e) => {
-    if (!finePointer || reducedMotion || !fanRef.current) return;
-    const rect = fanRef.current.getBoundingClientRect();
-    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
-    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
-    fanRef.current.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    if (!finePointer || reducedMotion || !fanContainerRef.current) return;
+    const rect = fanContainerRef.current.getBoundingClientRect();
+    fanStateRef.current.tx = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
+    fanStateRef.current.ty = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
+    runFanParallax();
   };
 
   const handleFanLeave = () => {
-    if (fanRef.current) {
-      fanRef.current.style.transform = '';
+    fanStateRef.current.tx = 0;
+    fanStateRef.current.ty = 0;
+    if (finePointer && !reducedMotion) {
+      runFanParallax();
     }
   };
 
@@ -182,10 +232,7 @@ export default function Hero() {
             </div>
 
             {/* Architectural Ledger: Stats + Minimal Disciplines */}
-            <div
-              data-hero-reveal
-              className="mt-9 border-t border-[#262626] pt-6"
-            >
+            <div data-hero-reveal className="mt-9 border-t border-[#262626] pt-6">
               <div className="grid grid-cols-3 gap-4 sm:gap-6">
                 {PROFILE.stats.map((stat) => (
                   <div key={stat.label} className="border-l border-[#303030] pl-3">
@@ -214,50 +261,59 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Interactive Fanned Collector Card Hand (Desktop / Tablet) */}
+          {/* Right Interactive Fanned Collector Card Hand with Multi-Depth Parallax */}
           <div
+            ref={fanContainerRef}
             className="hidden lg:col-span-5 lg:flex lg:flex-col lg:items-center"
             onMouseMove={handleFanMove}
             onMouseLeave={handleFanLeave}
           >
-            <div
-              ref={fanRef}
-              className="relative flex h-[390px] w-full max-w-[380px] items-center justify-center transition-transform duration-300"
-            >
-              {HERO_FAN_CARDS.map((item) => {
+            <div className="relative flex h-[390px] w-full max-w-[380px] items-center justify-center">
+              {HERO_FAN_CARDS.map((item, idx) => {
                 const asset = getMediaAsset(item.filename);
                 return (
-                  <button
+                  <div
                     key={item.slug}
-                    type="button"
-                    onClick={() => openCard(item.slug)}
-                    aria-label={`Open ${item.title} experience card`}
-                    className={`card-chamfer group absolute h-[320px] w-[224px] cursor-pointer overflow-hidden border border-[#B89A55]/75 bg-[#151515] p-1.5 text-left shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-300 hover:border-[#F5C400] ${item.restClass}`}
+                    ref={(el) => {
+                      cardSlotRefs.current[idx] = el;
+                    }}
+                    data-hero-fan-card
+                    className="absolute flex items-center justify-center"
                   >
-                    <div className="card-inner-chamfer flex h-full w-full flex-col justify-between border border-[#2B2B2B] bg-[#101010] p-2.5">
-                      <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.16em]">
-                        <span className="text-[#F5C400]">SAXA · {item.number}</span>
-                        <span className="text-[#B89A55]">{item.tab}</span>
+                    <button
+                      type="button"
+                      onClick={(e) =>
+                        openCard(item.slug, e.currentTarget.getBoundingClientRect(), 'expand')
+                      }
+                      aria-label={`Open ${item.title} experience card`}
+                      style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                      className={`card-chamfer group h-[320px] w-[224px] cursor-pointer overflow-hidden border border-[#B89A55]/75 bg-[#151515] p-1.5 text-left shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-300 hover:border-[#F5C400] ${item.restClass}`}
+                    >
+                      <div className="card-inner-chamfer flex h-full w-full flex-col justify-between border border-[#2B2B2B] bg-[#101010] p-2.5">
+                        <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.16em]">
+                          <span className="text-[#F5C400]">SAXA · {item.number}</span>
+                          <span className="text-[#B89A55]">{item.tab}</span>
+                        </div>
+                        <div className="my-2 flex-1 overflow-hidden rounded-sm border border-[#2A2A2A] bg-[#080808]">
+                          {asset.isReal && asset.src && (
+                            <img
+                              src={asset.src}
+                              alt={item.title}
+                              className={`h-full w-full object-cover ${item.position} transition duration-500 group-hover:scale-105`}
+                            />
+                          )}
+                        </div>
+                        <div className="flex items-baseline justify-between gap-1">
+                          <span className="font-display text-sm font-bold text-[#F5F5F5]">
+                            {item.title}
+                          </span>
+                          <span className="font-serif text-xs italic text-[#F5C400]">
+                            {item.serif}
+                          </span>
+                        </div>
                       </div>
-                      <div className="my-2 flex-1 overflow-hidden rounded-sm border border-[#2A2A2A] bg-[#080808]">
-                        {asset.isReal && asset.src && (
-                          <img
-                            src={asset.src}
-                            alt={item.title}
-                            className={`h-full w-full object-cover ${item.position} transition duration-500 group-hover:scale-105`}
-                          />
-                        )}
-                      </div>
-                      <div className="flex items-baseline justify-between gap-1">
-                        <span className="font-display text-sm font-bold text-[#F5F5F5]">
-                          {item.title}
-                        </span>
-                        <span className="font-serif text-xs italic text-[#F5C400]">
-                          {item.serif}
-                        </span>
-                      </div>
-                    </div>
-                  </button>
+                    </button>
+                  </div>
                 );
               })}
             </div>

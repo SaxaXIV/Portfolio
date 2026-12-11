@@ -81,36 +81,64 @@
   );
 }
 
-/* Multi-layer physical trading-card glare + prism foil */
+/* GPU-composited inertial 3D slab driven by useCardTilt CSS variables */
+.card-slab-3d {
+  transform-style: preserve-3d;
+  transform: perspective(1100px)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg))
+    translate3d(0, var(--lift, 0px), 0)
+    scale(var(--scale, 1));
+  will-change: transform;
+}
+
+/* Recessed inner artwork parallax opposing the card tilt */
+.card-artwork-parallax {
+  transform: translate3d(calc(var(--tx, 0) * -6px), calc(var(--ty, 0) * -6px), 0) scale(1.03);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* GPU-composited elevation aura shifting slightly beneath tilted card */
+.card-elevation-aura {
+  transform: translate3d(calc(var(--tx, 0) * -10px), calc(var(--ty, 0) * -8px + 14px), 0)
+    scale(0.96);
+  opacity: calc(0.35 + var(--foil-opacity, 0) * 0.65);
+  will-change: transform, opacity;
+}
+
+/* Multi-layer physical trading-card glare + directional holographic reflection */
 .card-foil-sheen {
   background: radial-gradient(
-    320px circle at var(--px, 50%) var(--py, 50%),
-    rgba(255, 224, 130, 0.24),
-    rgba(245, 196, 0, 0.08) 38%,
-    transparent 72%
+    280px circle at var(--px, 50%) var(--py, 50%),
+    rgba(255, 224, 130, 0.25),
+    rgba(245, 196, 0, 0.08) 40%,
+    transparent 74%
   );
+  opacity: var(--foil-opacity, 0);
 }
 
 .card-prism-foil {
   background:
     repeating-linear-gradient(
-      118deg,
+      var(--foil-angle, 122deg),
       transparent 0px,
-      transparent 12px,
-      rgba(245, 196, 0, 0.035) 13px,
-      rgba(255, 224, 130, 0.07) 16px,
-      transparent 19px
+      transparent 11px,
+      rgba(245, 196, 0, 0.045) 12px,
+      rgba(255, 224, 130, 0.085) 15px,
+      transparent 18px
     ),
     linear-gradient(
-      125deg,
-      transparent 18%,
-      rgba(245, 196, 0, 0.1) 36%,
-      rgba(255, 224, 130, 0.18) 48%,
-      rgba(184, 154, 85, 0.09) 60%,
-      transparent 78%
+      var(--foil-angle, 122deg),
+      transparent 15%,
+      rgba(245, 196, 0, 0.1) 34%,
+      rgba(255, 224, 130, 0.2) 48%,
+      rgba(184, 154, 85, 0.09) 62%,
+      transparent 82%
     );
   background-size: 100% 100%, 240% 240%;
   background-position: 0 0, var(--px, 50%) var(--py, 50%);
+  opacity: calc(0.28 + var(--foil-opacity, 0) * 0.68);
 }
 
 @keyframes goldSweep {
@@ -126,26 +154,28 @@
   animation: goldSweep 3.8s ease-in-out infinite;
 }
 
-@keyframes veilReveal {
+@keyframes progressShimmer {
   0% {
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
+    transform: translateX(-100%);
   }
   100% {
-    opacity: 0;
+    transform: translateX(250%);
   }
 }
 
-.detail-transition-veil {
-  animation: veilReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.progress-gold-shimmer {
+  animation: progressShimmer 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .golden-sweep-line,
-  .detail-transition-veil {
+  .progress-gold-shimmer {
     animation: none !important;
+  }
+  .card-slab-3d,
+  .card-artwork-parallax {
+    transform: none !important;
+    will-change: auto;
   }
   *,
   *::before,

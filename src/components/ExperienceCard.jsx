@@ -1,6 +1,6 @@
-import { useRef } from 'react';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 import { RARITY_CONFIG } from '../data/cards';
+import { useCardTilt } from '../hooks/useCardTilt';
 import { useFinePointer, useReducedMotion } from '../hooks/useReducedMotion';
 import CardVisual from './CardVisual';
 
@@ -11,68 +11,52 @@ export default function ExperienceCard({
   deckOffsetClass = '',
   className = '',
 }) {
-  const slabRef = useRef(null);
   const finePointer = useFinePointer();
   const reducedMotion = useReducedMotion();
   const rarity = RARITY_CONFIG[card.rarity] || RARITY_CONFIG.STANDARD;
 
   const enableTilt = finePointer && !reducedMotion;
+  const { elementRef: slabRef, handlers } = useCardTilt({
+    enabled: enableTilt,
+    maxTilt: 9,
+    liftY: -10,
+    scale: 1.02,
+    damping: 0.14,
+  });
 
-  const handlePointerMove = (e) => {
-    if (!enableTilt || !slabRef.current) return;
-    const rect = slabRef.current.getBoundingClientRect();
-    const px = ((e.clientX - rect.left) / rect.width) * 100;
-    const py = ((e.clientY - rect.top) / rect.height) * 100;
-    const rotateY = ((px - 50) / 50) * 8.5;
-    const rotateX = ((50 - py) / 50) * 8.5;
-    const shadowX = ((50 - px) / 50) * 18;
-    const shadowY = ((50 - py) / 50) * 18 + 20;
-
-    slabRef.current.style.setProperty('--px', `${px.toFixed(1)}%`);
-    slabRef.current.style.setProperty('--py', `${py.toFixed(1)}%`);
-    slabRef.current.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(
-      2
-    )}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-10px) scale(1.015)`;
-    slabRef.current.style.boxShadow = `${shadowX.toFixed(0)}px ${shadowY.toFixed(
-      0
-    )}px 42px rgba(0, 0, 0, 0.72), 0 0 28px rgba(245, 196, 0, 0.14)`;
-  };
-
-  const handlePointerLeave = () => {
-    if (!slabRef.current) return;
-    slabRef.current.style.transform = '';
-    slabRef.current.style.boxShadow = '';
+  const handleClick = () => {
+    const rect = slabRef.current?.getBoundingClientRect() || null;
+    onOpen(card, rect, 'expand');
   };
 
   return (
-    <article className={`group relative transition-transform duration-500 ${deckOffsetClass} ${className}`}>
+    <article
+      className={`group relative transition-transform duration-500 ${deckOffsetClass} ${className}`}
+      style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+    >
       <button
         ref={slabRef}
         type="button"
-        onClick={() => onOpen(card)}
-        onMouseMove={handlePointerMove}
-        onMouseLeave={handlePointerLeave}
+        onClick={handleClick}
+        {...handlers}
         aria-label={`Inspect ${card.title} (${card.number} of 14, ${rarity.label})`}
-        className={`card-chamfer card-stock-texture relative flex aspect-[5/7] min-h-[430px] w-full flex-col overflow-hidden border bg-[#151515] p-2 text-left transition-all duration-300 sm:min-h-[460px] ${
+        className={`card-slab-3d card-chamfer card-stock-texture relative flex aspect-[5/7] min-h-[430px] w-full flex-col overflow-hidden border bg-[#151515] p-2 text-left transition-colors duration-300 sm:min-h-[460px] ${
           isCollected
             ? 'border-[#F5C400]/80'
             : `${rarity.borderClass} hover:border-[#F5C400]`
-        } shadow-[0_18px_36px_rgba(0,0,0,0.55)]`}
-        style={{
-          transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
+        } shadow-[0_22px_40px_rgba(0,0,0,0.65)]`}
       >
         {/* Specular pointer light reflection */}
         <div
           aria-hidden="true"
-          className="card-foil-sheen pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="card-foil-sheen pointer-events-none absolute inset-0 z-20"
         />
 
         {/* Iridescent prism foil sheen for RARE and EPIC physical slabs */}
         {(card.rarity === 'RARE' || card.rarity === 'EPIC') && (
           <div
             aria-hidden="true"
-            className="card-prism-foil pointer-events-none absolute inset-0 z-20 opacity-45 transition-opacity duration-300 group-hover:opacity-95"
+            className="card-prism-foil pointer-events-none absolute inset-0 z-20"
           />
         )}
 
@@ -103,9 +87,11 @@ export default function ExperienceCard({
             </span>
           </div>
 
-          {/* Full-Bleed Artwork / Portrait Stage */}
+          {/* Full-Bleed Artwork / Portrait Stage with subtle recessed depth */}
           <div className="relative z-10 flex-1 overflow-hidden rounded-sm border border-[#2B2B2B] bg-[#0B0B0B]">
-            <CardVisual card={card} className="h-full w-full" />
+            <div className="card-artwork-parallax h-full w-full">
+              <CardVisual card={card} className="h-full w-full" />
+            </div>
 
             {/* Subtle Corner Registration Ticks */}
             <span

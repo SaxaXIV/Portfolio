@@ -1,34 +1,57 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+
+const INTRO_SESSION_KEY = 'saxa_xiv_intro_seen';
+
+function hasSeenIntro() {
+  try {
+    return window.sessionStorage.getItem(INTRO_SESSION_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markIntroSeen() {
+  try {
+    window.sessionStorage.setItem(INTRO_SESSION_KEY, '1');
+  } catch {
+    // Ignore storage unavailability
+  }
+}
 
 export default function Preloader({ onComplete }) {
   const reducedMotion = useReducedMotion();
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
 
+  const finishIntro = useCallback(() => {
+    markIntroSeen();
+    setExiting(true);
+    setTimeout(onComplete, 180);
+  }, [onComplete]);
+
   useEffect(() => {
-    if (reducedMotion) {
+    if (reducedMotion || hasSeenIntro()) {
       onComplete();
       return undefined;
     }
 
     let step = 0;
-    const totalSteps = 10;
+    const totalSteps = 8;
     const intervalId = setInterval(() => {
       step += 1;
-      const pct = Math.min(100, step * 10);
-      setProgress(pct);
+      setProgress(Math.min(100, Math.round((step / totalSteps) * 100)));
       if (step >= totalSteps) {
         clearInterval(intervalId);
-        setExiting(true);
-        setTimeout(onComplete, 200);
+        finishIntro();
       }
-    }, 65);
+    }, 50);
 
     return () => clearInterval(intervalId);
-  }, [onComplete, reducedMotion]);
+  }, [finishIntro, onComplete, reducedMotion]);
 
   const handleSkip = () => {
+    markIntroSeen();
     setExiting(true);
     onComplete();
   };

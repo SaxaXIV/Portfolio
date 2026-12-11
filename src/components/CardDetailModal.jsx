@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Link2, X } from 'lucide-react';
 import { EXPERIENCE_CARDS, RARITY_CONFIG } from '../data/cards';
 import { getMediaAsset } from '../data/assets';
@@ -37,12 +38,16 @@ const DETAIL_COMPONENT_BY_ID = {
 };
 
 export default function CardDetailModal() {
-  const { activeCard, closeDetail, openCard, collectedCount, totalCount } = useCollection();
+  const { activeCard, closeDetail, openCard, transitionMeta, collectedCount, totalCount } =
+    useCollection();
   const reducedMotion = useReducedMotion();
+  const backdropRef = useRef(null);
   const dialogRef = useRef(null);
   const bodyRef = useRef(null);
+  const miniCardRef = useRef(null);
+  const prevCardIdRef = useRef(null);
+  const isClosingRef = useRef(false);
   const [linkCopied, setLinkCopied] = useState(false);
-  const [veilKey, setVeilKey] = useState(0);
 
   const currentIdx = activeCard
     ? EXPERIENCE_CARDS.findIndex((c) => c.id === activeCard.id)
@@ -54,16 +59,164 @@ export default function CardDetailModal() {
   const nextCard =
     currentIdx >= 0 ? EXPERIENCE_CARDS[(currentIdx + 1) % EXPERIENCE_CARDS.length] : null;
 
-  useEffect(() => {
-    if (activeCard) {
-      if (bodyRef.current) bodyRef.current.scrollTop = 0;
-      setVeilKey((k) => k + 1);
+  const handleClose = useCallback(() => {
+    if (isClosingRef.current) return;
+    if (reducedMotion || !dialogRef.current || !backdropRef.current) {
+      closeDetail();
+      return;
+    }
+    isClosingRef.current = true;
+    gsap.to(dialogRef.current, {
+      scale: 0.96,
+      y: 12,
+      opacity: 0,
+      duration: 0.18,
+      ease: 'power2.in',
+    });
+    gsap.to(backdropRef.current, {
+      opacity: 0,
+      duration: 0.18,
+      ease: 'power2.in',
+      onComplete: () => {
+        isClosingRef.current = false;
+        closeDetail();
+      },
+    });
+  }, [closeDetail, reducedMotion]);
+
+  // Reset scroll & run FLIP expansion (on initial open) or directional slide (on Next/Prev)
+  useLayoutEffect(() => {
+    if (!activeCard) {
+      prevCardIdRef.current = null;
+      return undefined;
+    }
+
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
     }
     setLinkCopied(false);
-  }, [activeCard]);
+
+    const isInitialOpen = prevCardIdRef.current === null;
+    const isCardSwitch = prevCardIdRef.current !== null && prevCardIdRef.current !== activeCard.id;
+    prevCardIdRef.current = activeCard.id;
+
+    if (reducedMotion) return undefined;
+
+    const ctx = gsap.context(() => {
+      if (isInitialOpen && dialogRef.current && backdropRef.current) {
+        gsap.fromTo(
+          backdropRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.24, ease: 'power2.out', clearProps: 'opacity' }
+        );
+
+        const origin = transitionMeta?.originRect;
+        const target = dialogRef.current.getBoundingClientRect();
+
+        if (origin && target.width > 0 && target.height > 0) {
+          const originCx = origin.left + origin.width / 2;
+          const originCy = origin.top + origin.height / 2;
+          const targetCx = target.left + target.width / 2;
+          const targetCy = target.top + target.height / 2;
+          const dx = originCx - targetCx;
+          const dy = originCy - targetCy;
+          const sx = Math.max(0.28, Math.min(0.85, origin.width / target.width));
+          const sy = Math.max(0.32, Math.min(0.85, origin.height / target.height));
+
+          gsap.fromTo(
+            dialogRef.current,
+            { x: dx, y: dy, scaleX: sx, scaleY: sy, opacity: 0.45 },
+            {
+              x: 0,
+              y: 0,
+              scaleX: 1,
+              scaleY: 1,
+              opacity: 1,
+              duration: 0.36,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            }
+          );
+        } else {
+          gsap.fromTo(
+            dialogRef.current,
+            { y: 18, scale: 0.95, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.32,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            }
+          );
+        }
+
+        if (bodyRef.current) {
+          gsap.fromTo(
+            bodyRef.current,
+            { y: 12, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.28,
+              delay: 0.08,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            }
+          );
+        }
+
+        if (miniCardRef.current) {
+          gsap.fromTo(
+            miniCardRef.current,
+            { rotate: -14, scale: 0.82, opacity: 0 },
+            {
+              rotate: -6,
+              scale: 1,
+              opacity: 1,
+              duration: 0.36,
+              delay: 0.08,
+              ease: 'power3.out',
+              clearProps: 'scale,opacity',
+            }
+          );
+        }
+      } else if (isCardSwitch && bodyRef.current) {
+        const dir = transitionMeta?.direction === 'prev' ? -1 : 1;
+        gsap.fromTo(
+          bodyRef.current,
+          { x: dir * 26, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.24,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+        if (miniCardRef.current) {
+          gsap.fromTo(
+            miniCardRef.current,
+            { rotate: dir === -1 ? -14 : 4, scale: 0.92 },
+            {
+              rotate: -6,
+              scale: 1,
+              duration: 0.28,
+              ease: 'power2.out',
+              clearProps: 'scale',
+            }
+          );
+        }
+      }
+    });
+
+    return () => ctx.revert();
+  }, [activeCard, reducedMotion, transitionMeta]);
 
   useEffect(() => {
     if (!activeCard) return undefined;
+    isClosingRef.current = false;
     const prevFocused = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -75,7 +228,7 @@ export default function CardDetailModal() {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        closeDetail();
+        handleClose();
         return;
       }
 
@@ -105,7 +258,7 @@ export default function CardDetailModal() {
         prevFocused.focus();
       }
     };
-  }, [activeCard, closeDetail]);
+  }, [activeCard, handleClose]);
 
   if (!activeCard) return null;
 
@@ -125,10 +278,11 @@ export default function CardDetailModal() {
 
   return (
     <div
+      ref={backdropRef}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#060606]/92 p-2 backdrop-blur-md sm:p-5"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) {
-          closeDetail();
+          handleClose();
         }
       }}
     >
@@ -140,26 +294,16 @@ export default function CardDetailModal() {
         tabIndex={-1}
         className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#0B0B0B] shadow-[0_30px_90px_rgba(0,0,0,0.9)] outline-none"
       >
-        {/* Editorial Reveal Veil (260ms, skipped under reduced-motion) */}
-        {!reducedMotion && (
-          <div
-            key={veilKey}
-            aria-hidden="true"
-            className="detail-transition-veil pointer-events-none absolute inset-0 z-40 flex items-center justify-center bg-[#080808]"
-          >
-            <span className="font-display text-xl font-bold tracking-[0.22em] text-[#F5C400]">
-              SAXA XIV <span className="font-serif font-normal italic text-[#F5F5F5]">Collect</span>
-            </span>
-          </div>
-        )}
-
         {/* Top Docked Physical Mini-Card Chrome */}
         <div className="relative border-b border-[#303030] bg-gradient-to-r from-[#16130B] via-[#111111] to-[#111111] px-4 py-4 sm:px-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-4">
               {/* Docked Tilted Miniature Physical Card Replica */}
               <div className="relative hidden shrink-0 sm:block">
-                <div className="card-chamfer h-16 w-12 -rotate-6 overflow-hidden border border-[#F5C400] bg-[#191919] p-1 shadow-lg">
+                <div
+                  ref={miniCardRef}
+                  className="card-chamfer h-16 w-12 -rotate-6 overflow-hidden border border-[#F5C400] bg-[#191919] p-1 shadow-lg"
+                >
                   {miniAsset.isReal && miniAsset.src ? (
                     <img
                       src={miniAsset.src}
@@ -179,7 +323,7 @@ export default function CardDetailModal() {
                 </div>
                 <button
                   type="button"
-                  onClick={closeDetail}
+                  onClick={handleClose}
                   aria-label="Close card detail dialog"
                   className="absolute -bottom-1.5 -right-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#F5C400] bg-[#080808] text-[#F5C400] shadow transition hover:bg-[#F5C400] hover:text-[#080808]"
                 >
@@ -229,7 +373,7 @@ export default function CardDetailModal() {
 
               <button
                 type="button"
-                onClick={closeDetail}
+                onClick={handleClose}
                 aria-label="Close card detail dialog"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-[#303030] bg-[#191919] text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
               >
@@ -249,7 +393,7 @@ export default function CardDetailModal() {
           {prevCard && (
             <button
               type="button"
-              onClick={() => openCard(prevCard)}
+              onClick={() => openCard(prevCard, null, 'prev')}
               className="inline-flex min-w-0 items-center gap-2 rounded border border-[#303030] bg-[#191919] px-3.5 py-2 text-left font-mono text-xs text-[#F5F5F5] transition hover:border-[#F5C400] hover:text-[#F5C400]"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
@@ -262,7 +406,7 @@ export default function CardDetailModal() {
           {nextCard && (
             <button
               type="button"
-              onClick={() => openCard(nextCard)}
+              onClick={() => openCard(nextCard, null, 'next')}
               className="inline-flex min-w-0 items-center gap-2 rounded border border-[#F5C400]/70 bg-[#181408] px-3.5 py-2 text-right font-mono text-xs text-[#FFE082] transition hover:bg-[#F5C400] hover:text-[#080808]"
             >
               <span className="truncate">
