@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Crown, X } from 'lucide-react';
 import { CollectionProvider, useCollection } from './context/CollectionContext';
 import Preloader from './components/Preloader';
@@ -8,9 +8,10 @@ import Hero from './components/Hero';
 import CardGallery from './components/CardGallery';
 import QuickSections from './components/QuickSections';
 import FloatingDock from './components/FloatingDock';
-import CardDetailModal from './components/CardDetailModal';
-import CollectionDrawer from './components/CollectionDrawer';
-import GoldenCardModal from './components/GoldenCardModal';
+
+const CardDetailModal = lazy(() => import('./components/CardDetailModal'));
+const CollectionDrawer = lazy(() => import('./components/CollectionDrawer'));
+const GoldenCardModal = lazy(() => import('./components/GoldenCardModal'));
 
 function PortfolioShell() {
   const [preloaderDone, setPreloaderDone] = useState(false);
@@ -37,9 +38,12 @@ function PortfolioShell() {
       </main>
 
       <FloatingDock />
-      <CardDetailModal />
-      <CollectionDrawer />
-      <GoldenCardModal />
+
+      <Suspense fallback={null}>
+        <CardDetailModal />
+        <CollectionDrawer />
+        <GoldenCardModal />
+      </Suspense>
 
       {/* Celebratory Golden XIV Unlock Notification */}
       {justUnlockedGolden && (

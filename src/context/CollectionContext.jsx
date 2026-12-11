@@ -2,57 +2,26 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { EXPERIENCE_CARDS } from '../data/cards';
 import { useHashRoute } from '../hooks/useHashRoute';
 import { playCardCollect, playCardOpen, playGoldenUnlock, playUiTick } from '../utils/sound';
+import { readPersistedCollection, writePersistedCollection } from '../utils/collectionStorage';
 
-const STORAGE_KEY = 'saxa_xiv_collection_v1';
 const VALID_IDS = new Set(EXPERIENCE_CARDS.map((card) => card.id));
 
-function readPersistedState() {
-  const fallback = { collectedIds: [], completedAt: null, storageHealthy: true };
-  if (typeof window === 'undefined') return fallback;
+function getSafeStorage() {
+  if (typeof window === 'undefined') return null;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.collectedIds)) {
-      return fallback;
-    }
-    const cleanIds = Array.from(
-      new Set(
-        parsed.collectedIds.filter(
-          (id) => typeof id === 'number' && Number.isInteger(id) && VALID_IDS.has(id)
-        )
-      )
-    );
-    const completedAt =
-      cleanIds.length === EXPERIENCE_CARDS.length && typeof parsed.completedAt === 'string'
-        ? parsed.completedAt
-        : null;
-    return { collectedIds: cleanIds, completedAt, storageHealthy: true };
+    return window.localStorage;
   } catch {
-    return { collectedIds: [], completedAt: null, storageHealthy: false };
-  }
-}
-
-function writePersistedState(collectedIds, completedAt) {
-  if (typeof window === 'undefined') return false;
-  try {
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        collectedIds,
-        completedAt,
-      })
-    );
-    return true;
-  } catch {
-    return false;
+    return null;
   }
 }
 
 const CollectionContext = createContext(null);
 
 export function CollectionProvider({ children }) {
-  const initial = useMemo(() => readPersistedState(), []);
+  const initial = useMemo(
+    () => readPersistedCollection(getSafeStorage(), VALID_IDS, EXPERIENCE_CARDS.length),
+    []
+  );
   const [collectedIds, setCollectedIds] = useState(initial.collectedIds);
   const [completedAt, setCompletedAt] = useState(initial.completedAt);
   const [storageHealthy, setStorageHealthy] = useState(initial.storageHealthy);
@@ -75,7 +44,7 @@ export function CollectionProvider({ children }) {
   const isGoldenUnlocked = collectedIds.length === EXPERIENCE_CARDS.length;
 
   useEffect(() => {
-    const ok = writePersistedState(collectedIds, completedAt);
+    const ok = writePersistedCollection(getSafeStorage(), collectedIds, completedAt);
     setStorageHealthy(ok);
   }, [collectedIds, completedAt]);
 
@@ -137,7 +106,7 @@ export function CollectionProvider({ children }) {
     setCollectedIds([]);
     setCompletedAt(null);
     setJustUnlockedGolden(false);
-    writePersistedState([], null);
+    writePersistedCollection(getSafeStorage(), [], null);
     playUiTick(soundEnabled);
   }, [soundEnabled]);
 

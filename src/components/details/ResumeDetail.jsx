@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Download, Eye, Maximize2, X } from 'lucide-react';
 import { getMediaAsset, RESUME_DOWNLOAD_FILENAME, RESUME_PDF_PATH } from '../../data/assets';
 
@@ -7,6 +7,19 @@ export default function ResumeDetail({ card }) {
   const previewAsset = getMediaAsset('resume-preview.png');
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
   const sheetRef = useRef(null);
+
+  useEffect(() => {
+    if (!fullscreenOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setFullscreenOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [fullscreenOpen]);
 
   const scrollToSheet = () => {
     sheetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });

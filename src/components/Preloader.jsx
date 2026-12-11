@@ -12,26 +12,20 @@ export default function Preloader({ onComplete }) {
       return undefined;
     }
 
-    const start = performance.now();
-    const duration = 1150; // Crisp, non-blocking intro (~1.15s)
-    let rafId = null;
-
-    const tick = (now) => {
-      const elapsed = now - start;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+    let step = 0;
+    const totalSteps = 10;
+    const intervalId = setInterval(() => {
+      step += 1;
+      const pct = Math.min(100, step * 10);
       setProgress(pct);
-      if (pct < 100) {
-        rafId = requestAnimationFrame(tick);
-      } else {
+      if (step >= totalSteps) {
+        clearInterval(intervalId);
         setExiting(true);
-        setTimeout(onComplete, 260);
+        setTimeout(onComplete, 200);
       }
-    };
+    }, 65);
 
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-    };
+    return () => clearInterval(intervalId);
   }, [onComplete, reducedMotion]);
 
   const handleSkip = () => {
@@ -43,7 +37,7 @@ export default function Preloader({ onComplete }) {
     <div
       role="status"
       aria-label="Loading SAXA XIV portfolio"
-      className={`fixed inset-0 z-[100] flex flex-col justify-between bg-[#080808] px-6 py-8 transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[100] flex flex-col justify-between bg-[#080808] px-6 py-8 transition-opacity duration-200 ${
         exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >

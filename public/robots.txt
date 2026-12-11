@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Update sitemap URL after deploying to your production domain
-Sitemap: /sitemap.xml
+# After deploying to Netlify or Vercel, replace with your live absolute sitemap URL:
+# Sitemap: https://your-domain.example/sitemap.xml

@@ -61,19 +61,19 @@ export default function Navbar() {
               {PROFILE.brand}
             </span>
           </a>
-          <span className="hidden border-l border-[#303030] pl-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A0A0A0] sm:inline-block">
+          <span className="hidden whitespace-nowrap border-l border-[#303030] pl-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A0A0A0] xl:inline-block">
             {PROFILE.portfolioLabel}
           </span>
         </div>
 
         {/* Desktop navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.label}
               type="button"
               onClick={() => handleNavClick(item)}
-              className="font-mono text-xs uppercase tracking-[0.16em] text-[#A0A0A0] transition hover:text-[#F5C400]"
+              className="whitespace-nowrap font-mono text-xs uppercase tracking-[0.16em] text-[#A0A0A0] transition hover:text-[#F5C400]"
             >
               {item.label}
             </button>
@@ -81,14 +81,14 @@ export default function Navbar() {
         </nav>
 
         {/* Right utility controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={toggleSound}
             aria-pressed={soundEnabled}
             aria-label={soundEnabled ? 'Mute interface sound effects' : 'Enable interface sound effects'}
             title={soundEnabled ? 'Sound On' : 'Sound Off'}
-            className={`flex h-9 w-9 items-center justify-center rounded border transition ${
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded border transition ${
               soundEnabled
                 ? 'border-[#F5C400] bg-[#F5C400]/10 text-[#F5C400]'
                 : 'border-[#303030] bg-[#111111] text-[#A0A0A0] hover:border-[#B89A55] hover:text-[#F5F5F5]'
@@ -100,8 +100,8 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
-            aria-label={`Open collection drawer (${collectedCount} of ${totalCount} collected)`}
-            className={`group relative flex items-center gap-2 overflow-hidden rounded border px-3 py-1.5 font-mono text-xs transition ${
+            aria-label={`${String(collectedCount).padStart(2, '0')} / ${totalCount} Experiences Collected — Open Drawer`}
+            className={`group relative flex shrink-0 items-center gap-2 overflow-hidden whitespace-nowrap rounded border px-3 py-1.5 font-mono text-xs transition ${
               isGoldenUnlocked
                 ? 'border-[#F5C400] bg-[#F5C400]/15 text-[#FFE082]'
                 : 'border-[#303030] bg-[#111111] text-[#F5F5F5] hover:border-[#F5C400]'

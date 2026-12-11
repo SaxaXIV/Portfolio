@@ -16,12 +16,11 @@ export default function Hero() {
     if (reducedMotion || !heroRef.current) return undefined;
     const ctx = gsap.context(() => {
       gsap.from('[data-hero-reveal]', {
-        y: 24,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        duration: 0.55,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'opacity',
       });
     }, heroRef);
     return () => ctx.revert();
