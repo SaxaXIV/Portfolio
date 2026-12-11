@@ -123,7 +123,8 @@ export default function GoldenCardModal() {
   return (
     <div
       ref={backdropRef}
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#040404]/92 p-3 py-6 backdrop-blur-md sm:items-center sm:p-6"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-[#040404]/92 p-3 py-6 backdrop-blur-md sm:items-center sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}

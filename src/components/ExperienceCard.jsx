@@ -261,7 +261,7 @@ export default function ExperienceCard({
                   onPointerUp={handleSliderPointerUp}
                   onPointerCancel={handleSliderPointerUp}
                   onKeyDown={handleSliderKeyDown}
-                  className="relative flex h-10 w-full touch-none cursor-grab items-center rounded-full border border-[#F5C400]/65 bg-[#16130B] px-1 active:cursor-grabbing sm:h-8"
+                  className="relative flex h-10 w-full touch-pan-y cursor-grab items-center rounded-full border border-[#F5C400]/65 bg-[#16130B] px-1 active:cursor-grabbing sm:h-8"
                 >
                   <span className="pointer-events-none w-full pl-8 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFE082] sm:pl-6 sm:text-[9.5px]">
                     {isRipping

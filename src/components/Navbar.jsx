@@ -178,7 +178,7 @@ export default function Navbar() {
           backgroundColor: 'color-mix(in srgb, var(--bg-page) 94%, transparent)',
         }}
       >
-        <div className="flex w-full items-center justify-between gap-1 overflow-x-auto px-1 no-scrollbar sm:justify-around sm:gap-4">
+        <div className="flex w-full flex-wrap items-center justify-around gap-x-2 gap-y-0.5 px-1 sm:gap-4">
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.label;
             return (

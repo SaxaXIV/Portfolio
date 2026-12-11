@@ -287,6 +287,7 @@ export default function CardDetailModal() {
   return (
     <div
       ref={backdropRef}
+      data-lenis-prevent
       className="fixed inset-0 z-50 flex items-end justify-center bg-[#030303]/70 p-0 backdrop-blur-md sm:items-center sm:p-5"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) {
@@ -391,7 +392,13 @@ export default function CardDetailModal() {
         </div>
 
         {/* Scrollable Card Dossier Content */}
-        <div ref={bodyRef} className="flex-1 overflow-y-auto bg-[#FFFFFF] px-4 py-6 sm:px-8 sm:py-8">
+        <div
+          ref={bodyRef}
+          data-lenis-prevent
+          tabIndex={0}
+          aria-label="Experience card dossier details"
+          className="flex-1 overflow-y-auto overscroll-contain bg-[#FFFFFF] px-4 py-6 focus:outline-none sm:px-8 sm:py-8"
+        >
           {DetailView && <DetailView card={activeCard} />}
         </div>
 

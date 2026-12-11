@@ -116,6 +116,7 @@ export default function CollectionDrawer() {
   return (
     <div
       ref={backdropRef}
+      data-lenis-prevent
       className="fixed inset-0 z-50 flex items-end justify-center bg-[#030303]/72 p-0 backdrop-blur-md sm:items-center sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) handleClose();
@@ -127,7 +128,8 @@ export default function CollectionDrawer() {
         aria-modal="true"
         aria-labelledby="drawer-title"
         tabIndex={-1}
-        className="grid max-h-[92dvh] w-full max-w-5xl overflow-y-auto rounded-t-2xl border border-black/20 bg-white shadow-2xl outline-none sm:rounded-none md:max-h-[92vh] md:grid-cols-12 md:overflow-hidden"
+        data-lenis-prevent
+        className="grid max-h-[92dvh] w-full max-w-5xl overflow-y-auto overscroll-contain rounded-t-2xl border border-black/20 bg-white shadow-2xl outline-none sm:rounded-none md:max-h-[92vh] md:grid-cols-12 md:overflow-hidden"
       >
         {/* Left Dark Fanned Card-Back Panel (Reference B Aside aesthetic) */}
         <div className="relative flex flex-col justify-between border-b border-black/10 bg-[#111111] p-6 text-white md:col-span-5 md:border-b-0 md:border-r">
@@ -216,7 +218,10 @@ export default function CollectionDrawer() {
             </button>
           </div>
 
-          <div className="flex-1 space-y-2 overflow-y-auto p-5">
+          <div
+            data-lenis-prevent
+            className="flex-1 space-y-2 overflow-y-auto overscroll-contain p-5"
+          >
             {cards.map((card) => {
               const collected = collectedIds.includes(card.id);
               return (

@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export default function FloatingScrollbar() {
   const [progress, setProgress] = useState(0);
   const [isScrollable, setIsScrollable] = useState(false);
+  const trackRef = useRef(null);
+  const draggingRef = useRef(false);
 
   useEffect(() => {
     const update = () => {
@@ -21,12 +23,48 @@ export default function FloatingScrollbar() {
     };
   }, []);
 
+  const scrollToClientY = useCallback((clientY) => {
+    if (!trackRef.current) return;
+    const rect = trackRef.current.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientY - rect.top) / Math.max(1, rect.height)));
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo({ top: ratio * maxScroll, behavior: 'auto' });
+  }, []);
+
   if (!isScrollable) return null;
 
   return (
     <div
-      aria-hidden="true"
-      className="pointer-events-none fixed right-3.5 top-1/2 z-30 hidden h-36 w-[5px] -translate-y-1/2 overflow-hidden rounded-full bg-black/10 transition-all duration-200 md:block"
+      ref={trackRef}
+      role="scrollbar"
+      aria-label="Page vertical scroll position"
+      aria-orientation="vertical"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(progress * 100)}
+      tabIndex={0}
+      onPointerDown={(e) => {
+        draggingRef.current = true;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        scrollToClientY(e.clientY);
+      }}
+      onPointerMove={(e) => {
+        if (draggingRef.current) scrollToClientY(e.clientY);
+      }}
+      onPointerUp={(e) => {
+        draggingRef.current = false;
+        e.currentTarget.releasePointerCapture?.(e.pointerId);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          window.scrollBy({ top: window.innerHeight * 0.5, behavior: 'smooth' });
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          window.scrollBy({ top: -window.innerHeight * 0.5, behavior: 'smooth' });
+        }
+      }}
+      className="fixed right-3 top-1/2 z-30 hidden h-36 w-[5px] -translate-y-1/2 cursor-pointer overflow-hidden rounded-full bg-black/15 transition-all duration-200 hover:w-[8px] md:block"
     >
       <div
         className="w-full rounded-full transition-colors duration-500"
