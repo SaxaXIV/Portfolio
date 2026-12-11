@@ -44,7 +44,7 @@ export default function ExperienceCard({
             ? `Inspect ${card.title} (${card.number} of 14, ${rarity.label}, Collected)`
             : `Rip sealed pack for ${card.title} (${card.number} of 14, ${rarity.label})`
         }
-        className={`card-slab-3d card-chamfer card-stock-texture relative flex aspect-[5/7] min-h-[430px] w-full flex-col overflow-hidden border bg-[#151515] p-2 text-left transition-colors duration-300 sm:min-h-[460px] ${
+        className={`card-slab-3d card-chamfer card-stock-texture relative flex min-h-[452px] w-full flex-col overflow-hidden border bg-[#151515] p-2 text-left transition-colors duration-300 sm:min-h-[480px] ${
           isCollected
             ? 'border-[#F5C400]/85'
             : `${rarity.borderClass} hover:border-[#F5C400]`
@@ -64,22 +64,20 @@ export default function ExperienceCard({
           />
         )}
 
-        {/* Sealed Booster Pack Crimp Header for Uncollected Cards */}
-        {!isCollected && (
-          <div
-            aria-hidden="true"
-            className="relative z-20 mb-1.5 flex items-center justify-between border-b border-dashed border-[#F5C400]/45 bg-[#1B1609]/90 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-[#FFE082]"
-          >
-            <span className="inline-flex items-center gap-1">
-              <Scissors className="h-2.5 w-2.5 text-[#F5C400]" />
-              Sealed Pack
-            </span>
-            <span className="text-[#F5C400]">Slide to Rip</span>
-          </div>
-        )}
-
         {/* Inner Double-Bevel Frame */}
-        <div className="card-inner-chamfer relative flex h-full w-full flex-col justify-between border border-[#2C2C2C] bg-[#121212] p-3">
+        <div className="card-inner-chamfer relative flex flex-1 w-full flex-col justify-between border border-[#2C2C2C] bg-[#121212] p-3">
+          {/* Sealed Pack Micro Strip for Uncollected Cards (safely inside inner frame away from chamfer notch) */}
+          {!isCollected && (
+            <div
+              aria-hidden="true"
+              className="relative z-10 mb-2 flex items-center justify-between border-b border-dashed border-[#F5C400]/40 bg-[#1B1609]/85 px-2 py-1 pr-16 font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#FFE082]"
+            >
+              <span className="inline-flex items-center gap-1">
+                <Scissors className="h-2.5 w-2.5 text-[#F5C400]" />
+                Sealed Pack · Slide to Rip
+              </span>
+            </div>
+          )}
           {/* Top Metallic Card Rail */}
           <div className="relative z-10 mb-2 flex items-start justify-between gap-2">
             <div>
