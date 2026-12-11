@@ -1,0 +1,310 @@
+import { useEffect, useMemo, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Crown, Filter, Grid3X3, Layers, RotateCcw, Sparkles } from 'lucide-react';
+import { DISCIPLINE_FILTERS } from '../data/cards';
+import { useCollection } from '../context/CollectionContext';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import ExperienceCard from './ExperienceCard';
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Subtle curated offsets for desktop Deck View (inspired by editorial trading-card tables)
+const DECK_STAGGER_CLASSES = [
+  'lg:-rotate-[1.2deg] lg:translate-y-0',
+  'lg:rotate-[1deg] lg:translate-y-5',
+  'lg:-rotate-[0.6deg] lg:-translate-y-1',
+  'lg:rotate-[1.4deg] lg:translate-y-4',
+  'lg:-rotate-[1deg] lg:translate-y-2',
+  'lg:rotate-[0.7deg] lg:-translate-y-2',
+];
+
+export default function CardGallery() {
+  const sectionRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const {
+    cards,
+    collectedIds,
+    collectedCount,
+    totalCount,
+    isGoldenUnlocked,
+    viewMode,
+    setViewMode,
+    activeFilter,
+    setActiveFilter,
+    onlyUncollected,
+    setOnlyUncollected,
+    openCard,
+    openGoldenCard,
+  } = useCollection();
+
+  const filteredCards = useMemo(() => {
+    return cards.filter((card) => {
+      const matchesDiscipline =
+        activeFilter === 'All' || card.disciplines.includes(activeFilter);
+      const matchesUncollected = !onlyUncollected || !collectedIds.includes(card.id);
+      return matchesDiscipline && matchesUncollected;
+    });
+  }, [cards, activeFilter, onlyUncollected, collectedIds]);
+
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.from('[data-card-slot]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.045,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, [reducedMotion, viewMode]);
+
+  const progressPct = Math.round((collectedCount / totalCount) * 100);
+
+  return (
+    <section
+      id="collection"
+      ref={sectionRef}
+      aria-labelledby="collection-heading"
+      className="relative border-b border-[#303030] bg-[#080808] py-14 sm:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Collection Header & Progress HUD */}
+        <div className="mb-8 flex flex-col gap-6 border-b border-[#303030] pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#B89A55]">
+              Interactive Archive // XIV Cards
+            </p>
+            <h2
+              id="collection-heading"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-4xl"
+            >
+              The Experience{' '}
+              <span className="font-serif font-normal italic text-[#F5C400]">Collection</span>
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#A0A0A0]">
+              Inspect any card to open its full dossier and register it in your collection. Hovering
+              lets you examine the foil finish without triggering collection.
+            </p>
+          </div>
+
+          {/* Progress Counter */}
+          <div className="w-full max-w-sm rounded-lg border border-[#303030] bg-[#111111] p-4">
+            <div className="mb-2 flex items-center justify-between font-mono text-xs">
+              <span className="uppercase tracking-[0.16em] text-[#A0A0A0]">
+                Collection Progress
+              </span>
+              <span className="font-semibold text-[#F5C400]">
+                {String(collectedCount).padStart(2, '0')} / {totalCount} Experiences Collected
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-valuenow={collectedCount}
+              aria-valuemin={0}
+              aria-valuemax={totalCount}
+              aria-label="Experiences collected"
+              className="h-2 w-full overflow-hidden rounded-full bg-[#191919]"
+            >
+              <div
+                className="h-full rounded-full bg-[#F5C400] transition-all duration-500"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Controls Bar: Filters + View Mode Switch */}
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          {/* Discipline filter pills */}
+          <div
+            role="group"
+            aria-label="Filter experiences by discipline"
+            className="flex flex-wrap items-center gap-2"
+          >
+            <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#A0A0A0]">
+              <Filter className="h-3.5 w-3.5 text-[#F5C400]" />
+              Filter:
+            </span>
+            {DISCIPLINE_FILTERS.map((filter) => {
+              const active = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setActiveFilter(filter)}
+                  aria-pressed={active}
+                  className={`rounded border px-3 py-1.5 font-mono text-xs transition ${
+                    active
+                      ? 'border-[#F5C400] bg-[#F5C400] font-semibold text-[#080808]'
+                      : 'border-[#303030] bg-[#111111] text-[#A0A0A0] hover:border-[#B89A55] hover:text-[#F5F5F5]'
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setOnlyUncollected((prev) => !prev)}
+              aria-pressed={onlyUncollected}
+              className={`rounded border px-3 py-1.5 font-mono text-xs transition ${
+                onlyUncollected
+                  ? 'border-[#FFE082] bg-[#FFE082]/15 text-[#FFE082]'
+                  : 'border-[#303030] bg-[#111111] text-[#A0A0A0] hover:border-[#B89A55] hover:text-[#F5F5F5]'
+              }`}
+            >
+              Uncollected Only
+            </button>
+          </div>
+
+          {/* Deck vs Grid View Switch */}
+          <div
+            role="group"
+            aria-label="Layout view mode"
+            className="inline-flex self-start rounded border border-[#303030] bg-[#111111] p-1"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode('deck')}
+              aria-pressed={viewMode === 'deck'}
+              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition ${
+                viewMode === 'deck'
+                  ? 'bg-[#F5C400] font-semibold text-[#080808]'
+                  : 'text-[#A0A0A0] hover:text-[#F5F5F5]'
+              }`}
+            >
+              <Layers className="h-3.5 w-3.5" />
+              Deck View
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('grid')}
+              aria-pressed={viewMode === 'grid'}
+              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition ${
+                viewMode === 'grid'
+                  ? 'bg-[#F5C400] font-semibold text-[#080808]'
+                  : 'text-[#A0A0A0] hover:text-[#F5F5F5]'
+              }`}
+            >
+              <Grid3X3 className="h-3.5 w-3.5" />
+              Grid View
+            </button>
+          </div>
+        </div>
+
+        {/* Golden XIV Secret Banner */}
+        <div
+          className={`mb-10 rounded-lg border p-4 transition sm:p-5 ${
+            isGoldenUnlocked
+              ? 'border-[#F5C400] bg-gradient-to-r from-[#1A1506] via-[#221A07] to-[#111111]'
+              : 'border-[#303030] bg-[#111111]'
+          }`}
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <div
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded border ${
+                  isGoldenUnlocked
+                    ? 'border-[#F5C400] bg-[#F5C400] text-[#080808]'
+                    : 'border-[#303030] bg-[#191919] text-[#B89A55]'
+                }`}
+              >
+                <Crown className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em]">
+                  <span className={isGoldenUnlocked ? 'text-[#F5C400]' : 'text-[#B89A55]'}>
+                    {isGoldenUnlocked ? 'Legendary Reward Unlocked' : 'Secret Card · XIV / XIV'}
+                  </span>
+                </div>
+                <h3 className="mt-0.5 font-display text-lg font-bold text-[#F5F5F5]">
+                  {isGoldenUnlocked ? 'THE GOLDEN XIV is Ready' : 'Unlock THE GOLDEN XIV'}
+                </h3>
+                <p className="text-xs text-[#A0A0A0] sm:text-sm">
+                  {isGoldenUnlocked
+                    ? 'You have collected all 14 experience cards. Open your collector edition card to download it as a PNG.'
+                    : `Collect all 14 experience cards (${totalCount - collectedCount} remaining) to reveal the downloadable Legendary Collector Edition card.`}
+                </p>
+              </div>
+            </div>
+
+            {isGoldenUnlocked && (
+              <button
+                type="button"
+                onClick={openGoldenCard}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded border border-[#FFE082] bg-[#F5C400] px-4 py-2.5 font-display text-sm font-semibold text-[#080808] transition hover:bg-[#FFE082]"
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Open Golden XIV</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Cards Display or Filtered Empty State */}
+        {filteredCards.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-[#303030] bg-[#111111] px-6 py-16 text-center">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B89A55]">
+              0 Matching Cards
+            </p>
+            <h3 className="mt-2 font-display text-2xl font-bold text-[#F5F5F5]">
+              No experiences match the active filter.
+            </h3>
+            <p className="mx-auto mt-2 max-w-md text-sm text-[#A0A0A0]">
+              {onlyUncollected
+                ? 'You may have already collected every card in this category, or try clearing the filters to view the full XIV collection.'
+                : 'Try selecting another discipline or returning to the full collection.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveFilter('All');
+                setOnlyUncollected(false);
+              }}
+              className="mt-6 inline-flex items-center gap-2 rounded border border-[#F5C400] bg-[#F5C400] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080808] transition hover:bg-[#FFE082]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset Filters
+            </button>
+          </div>
+        ) : viewMode === 'deck' ? (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-10 xl:grid-cols-4">
+            {filteredCards.map((card, index) => (
+              <div key={card.id} data-card-slot>
+                <ExperienceCard
+                  card={card}
+                  isCollected={collectedIds.includes(card.id)}
+                  onOpen={openCard}
+                  deckOffsetClass={`${
+                    DECK_STAGGER_CLASSES[index % DECK_STAGGER_CLASSES.length]
+                  } hover:z-20 hover:rotate-0 hover:translate-y-0`}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filteredCards.map((card) => (
+              <div key={card.id} data-card-slot>
+                <ExperienceCard
+                  card={card}
+                  isCollected={collectedIds.includes(card.id)}
+                  onOpen={openCard}
+                />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

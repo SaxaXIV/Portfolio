@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3799 >>
+stream
+BT /F2 20 Tf 54 750 Td (JOSHUA KYLE C. DIMAYUGA) Tj ET
+BT /F1 10.5 Tf 54 732 Td (Web Developer | UI/UX Designer | Quality Assurance Tester) Tj ET
+BT /F1 9.5 Tf 54 716 Td (Mandaluyong City, Philippines  |  kyle.dimayuga18@gmail.com  |  +63 977 019 1183) Tj ET
+BT /F1 9 Tf 54 702 Td (GitHub: github.com/SaxaXIV  |  LinkedIn: linkedin.com/in/kyledimayuga) Tj ET
+0.85 0.72 0.25 RG 1.2 w 54 690 m 558 690 l S
+BT /F2 11 Tf 54 670 Td (SUMMARY) Tj ET
+BT /F1 9.5 Tf 54 654 Td (Adaptable and detail-oriented professional with a strong foundation in Information Technology) Tj ET
+BT /F1 9.5 Tf 54 641 Td (and a background in creative problem-solving. Experienced in bridging technical systems and) Tj ET
+BT /F1 9.5 Tf 54 628 Td (user-centered design in fast-paced retail, studio, and software QA environments.) Tj ET
+BT /F2 11 Tf 54 602 Td (EDUCATION & HONORS) Tj ET
+BT /F2 9.5 Tf 54 586 Td (De La Salle-College of Saint Benilde -- BS Information Technology \(2018-2026\)) Tj ET
+BT /F1 9.5 Tf 64 572 Td (- Consistent Dean's Lister for three consecutive semesters) Tj ET
+BT /F1 9.5 Tf 64 559 Td (- GPA 3.700 \(1st Sem 2024-2025\) | GPA 3.470 \(3rd Sem 2023-2024\) | GPA 3.416 \(2nd Sem 2024-2025\)) Tj ET
+BT /F2 9.5 Tf 54 541 Td (Toon City Academy -- Basic Animation Workshop \(2013-2014\)) Tj ET
+BT /F2 11 Tf 54 514 Td (EXPERIENCE) Tj ET
+BT /F2 9.5 Tf 54 498 Td (Techedify -- Quality Assurance Intern \(Application Under Test: SparkEd\)) Tj ET
+BT /F1 9.5 Tf 64 484 Td (- Executed manual, regression, smoke, sanity, and exploratory testing on SparkEd.) Tj ET
+BT /F1 9.5 Tf 64 471 Td (- Validated administrator and student flows; logged Passed, Failed, or Blocked results in TestRail.) Tj ET
+BT /F1 9.5 Tf 64 458 Td (- Documented bugs and retest findings in Jira; inspected API/JSON responses via Chrome DevTools.) Tj ET
+BT /F2 9.5 Tf 54 438 Td (Starbucks Coffee Company -- Coffee Master / Barista \(2020-2026\)) Tj ET
+BT /F1 9.5 Tf 64 424 Td (- Earned Coffee Master certification demonstrating advanced product knowledge and leadership.) Tj ET
+BT /F1 9.5 Tf 64 411 Td (- Managed high-volume transactions and inventory while maintaining strict quality standards.) Tj ET
+BT /F1 9.5 Tf 64 398 Td (- Resolved customer conflict and optimized workflow efficiency during peak hours.) Tj ET
+BT /F2 9.5 Tf 54 378 Td (Professional Animation & Media -- Animator / Technical Artist) Tj ET
+BT /F1 9.5 Tf 64 364 Td (- TV Shows: Star vs. the Forces of Evil, Tom and Jerry \(Traditional\), Kronk.) Tj ET
+BT /F1 9.5 Tf 64 351 Td (- TV Commercials: Bear Brand - Generation, Tang Fruit Teaz, Hi-Smart Multivitamins.) Tj ET
+BT /F2 11 Tf 54 324 Td (FEATURED PROJECTS) Tj ET
+BT /F2 9.5 Tf 54 308 Td (BiteBalance \(Capstone Project\) -- React, Node.js, Supabase, Netlify) Tj ET
+BT /F1 9.5 Tf 64 294 Td (- Culturally-aware nutrition tracking application with responsive frontend and real-time sync.) Tj ET
+BT /F2 9.5 Tf 54 276 Td (SAXA XIV Portfolio -- React, Vite, Tailwind CSS, GSAP, UI/UX Design) Tj ET
+BT /F1 9.5 Tf 64 262 Td (- Interactive collectible-card portfolio with 14 experiences, persistence, and accessibility.) Tj ET
+BT /F2 11 Tf 54 235 Td (TECHNICAL SKILLS & TOOLS) Tj ET
+BT /F1 9.5 Tf 54 219 Td (Frontend: HTML5, CSS3, JavaScript ES6+, React.js, Tailwind CSS, Bootstrap) Tj ET
+BT /F1 9.5 Tf 54 205 Td (Backend & Data: Node.js, Express.js, Django, REST APIs, Supabase, Firebase, SQL Management) Tj ET
+BT /F1 9.5 Tf 54 191 Td (QA & Deployment: TestRail, Jira, Google Chrome, Chrome DevTools, Netlify, Vercel) Tj ET
+BT /F1 9.5 Tf 54 177 Td (Creative & Programming: UI/UX Design, Digital Animation, Traditional Animation, C#) Tj ET
+0.3 0.3 0.3 RG 0.6 w 54 90 m 558 90 l S
+BT /F1 8 Tf 54 74 Td (SAXA XIV -- Generated strictly from verified portfolio records. Replace public/resume.pdf with your personal PDF anytime.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4247
+%%EOF
